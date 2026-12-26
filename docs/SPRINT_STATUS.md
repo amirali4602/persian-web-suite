@@ -45,7 +45,7 @@ GitHub Actions validates the repository, builds all five frontends, runs each AP
 - Add Docker Compose and documented simultaneous local run commands.
 - Review npm audit findings across all five backend dependencies and remediate/justify.
 - Add basic frontend tests and Playwright smoke coverage.
-- Perform visual/manual acceptance with the user.
+- Defer visual/manual acceptance and Figma-to-implementation review until late QA/polish sprints; the user will review then.
 - Update docs and CI on exact final PR head before automatic merge eligibility review.
 
 ## Mandatory handoff rule
