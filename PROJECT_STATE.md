@@ -11,8 +11,9 @@
 - CI run [52014235763](https://github.com/amirali4602/persian-web-suite/actions/runs/52014235763) passed on that exact head; all six jobs succeeded.
 - PR #4 and #5 are closed as superseded and were not merged.
 - Issues #1 (Sprint 0) and #2 (Sprint 1) remain open.
-- PR #6 merged successfully at `4ea0eeaded0f469ac5d4a8789f54b02fb0bcd8b6`. PR #7 is superseded by this conflict-resolution refresh and will be closed after replacement PR #8 is opened.
-- PR #7 (`docs/sprint-01-handoff-refresh`) is stale/conflicted because PR #6 merged after its base snapshot. This replacement branch is based on the updated main.
+- PR #6 merged successfully at `4ea0eeaded0f469ac5d4a8789f54b02fb0bcd8b6`.
+- PR #7 (`docs/sprint-01-handoff-refresh`) is closed unmerged as superseded because it was stale/conflicted after PR #6 merged.
+- Replacement PR #8: https://github.com/amirali4602/persian-web-suite/pull/8 — open, branch `docs/sprint-01-handoff-refresh-v2`, head `8b42e361ea2f32fea26aba05fe4690fd0a8a5a6c`, mergeable; CI run `52018311448` passed on that exact head before the final handoff wording corrections. Recheck the latest head and CI before merge.
 
 ## Product and architecture
 Five independent Persian-first JavaScript apps: چاشنی (restaurant), کافه‌نگار (café), کتاب‌خانه (bookstore), پوشاک (fashion), رویدادینو (events/ticketing). React + Vite frontend, Node.js 22+ + Express backend, PostgreSQL + Prisma, REST/OpenAPI, JWT/secure password hashing, Vitest/RTL, Node tests/Supertest, Playwright, ESLint/Prettier, Docker Compose and GitHub Actions. JavaScript ES modules only; no TypeScript. Each app owns its UI, backend/domain, Prisma schema, tests, styles, docs and Figma file. No shared business UI/domain abstractions. Persian RTL, accessibility and responsive behavior are core requirements. Read `docs/PROJECT_CONTEXT.md` for full app-by-app scope.
