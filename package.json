@@ -10,6 +10,11 @@
   },
   "scripts": {
     "validate": "node scripts/validate-repo.mjs",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "test:e2e": "playwright test",
+    "dev": "node scripts/dev.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
   }
 }

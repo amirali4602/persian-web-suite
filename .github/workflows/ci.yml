@@ -47,17 +47,75 @@ jobs:
       - name: Install frontend dependencies
         working-directory: apps/${{ matrix.app }}/frontend
         run: npm install
+      - name: Run frontend component tests
+        working-directory: apps/${{ matrix.app }}/frontend
+        run: npm test
       - name: Build frontend
         working-directory: apps/${{ matrix.app }}/frontend
         run: npm run build
+      - name: Audit frontend dependencies
+        working-directory: apps/${{ matrix.app }}/frontend
+        run: npm audit --audit-level=high
       - name: Install backend dependencies
         working-directory: apps/${{ matrix.app }}/backend
         run: npm install
-      - name: Test API
+      - name: Start PostgreSQL with isolated app schemas
+        run: docker compose up -d postgres
+      - name: Wait for PostgreSQL and app schema initialization
+        env:
+          APP_SCHEMA: ${{ matrix.app }}
+        run: |
+          for attempt in $(seq 1 60); do
+            if docker compose exec -T postgres pg_isready -U postgres -d persian_suite >/dev/null 2>&1; then
+              schema_exists=$(docker compose exec -T postgres psql -U postgres -d persian_suite -tAc "SELECT 1 FROM pg_namespace WHERE nspname = '${APP_SCHEMA}'" | tr -d '[:space:]')
+              if [ "$schema_exists" = "1" ]; then
+                exit 0
+              fi
+            fi
+            sleep 2
+          done
+          docker compose logs postgres
+          exit 1
+      - name: Test API, including real PostgreSQL readiness
         working-directory: apps/${{ matrix.app }}/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=${{ matrix.app }}
+          RUN_DATABASE_INTEGRATION: "true"
         run: npm test
+      - name: Audit backend dependencies
+        working-directory: apps/${{ matrix.app }}/backend
+        run: npm audit --audit-level=high
       - name: Validate Prisma schema
         working-directory: apps/${{ matrix.app }}/backend
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ci_db?schema=public
         run: npx prisma validate
+
+  browser-smoke:
+    name: Playwright smoke tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install
+      - name: Install all five frontend dependencies
+        run: |
+          for app in restaurant cafe bookstore fashion events; do
+            npm --prefix apps/$app/frontend install
+          done
+      - name: Install all five backend dependencies
+        run: |
+          for app in restaurant cafe bookstore fashion events; do
+            (cd apps/$app/backend && npm install && npx prisma generate)
+          done
+      - name: Audit root tooling dependencies
+        run: npm audit --audit-level=high
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run five-app browser smoke tests
+        run: npm run test:e2e

@@ -9,7 +9,8 @@ Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests
 
 - Frontend: `cd frontend && npm install && npm run dev` (Vite).
 - API: `cd backend && npm install && npm run dev` (Express).
-- API health: `GET http://localhost:41001/api/health`.
+- API liveness: `GET http://localhost:41001/api/health`.
+- PostgreSQL readiness: `GET http://localhost:41001/api/health/ready` (real `SELECT 1`; 503 if unavailable).
 - Tests: `cd backend && npm test`.
 - Database schema: `backend/prisma/schema.prisma` (PostgreSQL).
 - OpenAPI: `backend/openapi.yaml`.
