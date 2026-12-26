@@ -27,5 +27,37 @@ jobs:
           node-version: 22
       - name: Validate required files and Figma handoffs
         run: npm run validate
-      - name: Run Node test suite
+      - name: Run repository tests
         run: npm test
+
+  app-foundations:
+    name: ${{ matrix.app }} frontend, API and Prisma checks
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [restaurant, cafe, bookstore, fashion, events]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install frontend dependencies
+        working-directory: apps/${{ matrix.app }}/frontend
+        run: npm install
+      - name: Build frontend
+        working-directory: apps/${{ matrix.app }}/frontend
+        run: npm run build
+      - name: Install backend dependencies
+        working-directory: apps/${{ matrix.app }}/backend
+        run: npm install
+      - name: Test API
+        working-directory: apps/${{ matrix.app }}/backend
+        run: npm test
+      - name: Validate Prisma schema
+        working-directory: apps/${{ matrix.app }}/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ci_db?schema=public
+        run: npx prisma validate

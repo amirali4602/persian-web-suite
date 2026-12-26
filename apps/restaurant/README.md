@@ -5,3 +5,14 @@ Restaurant discovery and operations: menus, table reservations, customer orderin
 Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests and docs. No imports from other app domains. Setup instructions will be completed with the Sprint 1 scaffold.
 
 **Design:** [Figma handoff](design/figma/README.md).
+## Runtime foundations
+
+- Frontend: `cd frontend && npm install && npm run dev` (Vite).
+- API: `cd backend && npm install && npm run dev` (Express).
+- API health: `GET http://localhost:41001/api/health`.
+- Tests: `cd backend && npm test`.
+- Database schema: `backend/prisma/schema.prisma` (PostgreSQL).
+- OpenAPI: `backend/openapi.yaml`.
+- Environment template: `backend/.env.example`.
+
+This is the independent Sprint 1 foundation. Product workflows and database-backed persistence are subsequent milestones.

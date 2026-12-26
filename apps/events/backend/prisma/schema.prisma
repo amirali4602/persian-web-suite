@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Organizer {
+  id     String  @id @default(cuid())
+  name   String
+  email  String  @unique
+  events Event[]
+}
+model Venue {
+  id      String  @id @default(cuid())
+  name    String
+  address String
+  events  Event[]
+}
+model Event {
+  id          String       @id @default(cuid())
+  title       String
+  slug        String       @unique
+  startsAt    DateTime
+  organizerId String
+  organizer   Organizer    @relation(fields: [organizerId], references: [id])
+  venueId     String
+  venue       Venue        @relation(fields: [venueId], references: [id])
+  ticketTypes TicketType[]
+}
+model TicketType {
+  id      String @id @default(cuid())
+  eventId String
+  event   Event  @relation(fields: [eventId], references: [id])
+  title   String
+  price   Int
+  capacity Int
+}
+model Booking {
+  id            String   @id @default(cuid())
+  eventId       String
+  customerEmail String
+  status        String   @default("reserved")
+  qrToken       String   @unique
+  createdAt     DateTime @default(now())
+}
