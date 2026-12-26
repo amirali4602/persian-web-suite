@@ -11,6 +11,8 @@ Build five distinct Persian-first full-stack web apps in https://github.com/amir
 - Update persistent docs after every completed task.
 - Never merge a PR without explicit user approval.
 - Refresh live GitHub state and read current docs before continuing; do not rely on stale SHAs.
+- **Every assistant development session/sprint MUST end with a complete, ready-to-copy prompt for the next ChatGPT session.** This is a project deliverable, not an optional conversational extra.
+- The continuation prompt MUST also be saved/updated in this repository, especially this file and `PROJECT_STATE.md`; include current main SHA, active branch/PR, completed work, exact CI evidence, blockers, next actions, Figma links/status, and approval constraints.
 
 ## Products
 - restaurant / چاشنی: discovery, menu, reservation, ordering, kitchen operations.
@@ -24,18 +26,25 @@ Node.js 22+, JavaScript ES modules, React + Vite, Express, PostgreSQL, Prisma, O
 
 ## State at last update
 - Repository: amirali4602/persian-web-suite; default branch main.
-- Last observed main SHA before state/handoff update: 3fcfec570dbfc3771460d11819698b2d256bb154. Refresh it.
+- Last observed main SHA: 7f37b4b33f86a5c62c0b591ec24f98196bfb942b. Refresh it before any work.
 - Sprint 0 and Sprint 1 issues are #1 and #2.
 - Root docs, five app READMEs, five per-app Figma handoff files, ADR, validation script, Node test and CI workflow are committed.
-- Actual Figma files are NOT created or linked. Figma connector has been suggested but not confirmed connected; ask the user to connect it, then use it.
-- CI passed on 6aa1ed81cffb7b35d48a2ce8bcab3a1018d417d3 (run 52006698160, including repo validation and Node test suite). Later commits added test/ADR/state updates; no run was returned for latest SHA 3fcfec570dbfc3771460d11819698b2d256bb154, so revalidate latest head.
+- Figma is now connected to the authenticated account (Figma team: Amirali Mhdypr's team). Five dedicated design-file creation calls were made for the five app identities. However, canonical file URLs/keys were not surfaced in the returned tool output available to this session; verify each file in Figma and record its actual URL before claiming its design deliverable complete.
+- CI passed on main SHA 7f37b4b33f86a5c62c0b591ec24f98196bfb942b (run 52006851671, conclusion success).
 - Runtime scaffolds are not implemented.
 - No PR merge approval has been given.
 
-## Next session
+## Mandatory session closeout
+At the end of EVERY session, even when work is partially complete:
+1. Update `PROJECT_STATE.md`, this handoff, and `docs/SPRINT_STATUS.md` with verified current facts.
+2. Provide the user a copy-paste continuation prompt that starts by refreshing live GitHub state and reading the source-of-truth docs.
+3. Put that same continuation prompt (or an exact current prompt file referenced here) in the repository so the requirement survives a new chat.
+4. Never invent SHA values, CI results, Figma URLs, or completion status.
+
+## Next session procedure
 1. Inspect latest main SHA, open PRs/issues, branches and Actions.
 2. Read README, PROJECT_STATE, SPRINT_STATUS, ROADMAP, ARCHITECTURE, ADR and this handoff.
-3. Confirm Figma is connected. Create five distinct editable design files, add their real URLs to their respective app folders, and design key flows.
+3. Verify the five created Figma files in the connected account; capture canonical URLs/keys and build distinct brand, IA, user-flow, desktop/mobile RTL, and design-system pages in each.
 4. Get CI passing on exact current main SHA.
 5. Close Sprint 0 only after all acceptance criteria pass.
 6. Start Sprint 1 app-specific scaffolds.
