@@ -54,3 +54,9 @@ At the end of EVERY session, even when work is partially complete:
 5. Close Sprint 0 only after all acceptance criteria pass.
 6. Start Sprint 1 app-specific scaffolds.
 7. At each checkpoint report exact SHAs, CI evidence, changed files, remaining work, manual acceptance steps and a copy-paste continuation prompt.
+
+
+## Complete durable context
+Before starting work, also read [docs/PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). It preserves the detailed product scope for all five apps, JavaScript-only technology decisions, architecture boundaries, per-app domain starting points, visual identities, Figma requirements/page checklists, sprint exit criteria, user collaboration preferences, GitHub workflow and next-session procedure. Treat it as required source-of-truth context, not optional background.
+
+If the next-session prompt is copied into a new chat, explicitly instruct that session to read `docs/PROJECT_CONTEXT.md` before making decisions. At closeout, update this file and the project context when decisions or constraints change, and always provide the full copy-paste prompt to the user.
