@@ -1,61 +1,81 @@
 # Project State
 
-## Repository
+## Verified GitHub snapshot
 - Repository: https://github.com/amirali4602/persian-web-suite
 - Default branch: `main`
-- Last verified main SHA: `7f37b4b33f86a5c62c0b591ec24f98196bfb942b` (refresh before the next operation; this state update is being prepared on a documentation branch).
-- GitHub Actions: CI run [52006851671](https://github.com/amirali4602/persian-web-suite/actions/runs/52006851671) passed for main SHA `7f37b4b33f86a5c62c0b591ec24f98196bfb942b`.
+- Verified main SHA: `7f37b4b33f86a5c62c0b591ec24f98196bfb942b`
+- Main CI: run [52006851671](https://github.com/amirali4602/persian-web-suite/actions/runs/52006851671) — success on that exact SHA.
+- Active PR #3: [docs: persist continuation prompt and Figma workflow](https://github.com/amirali4602/persian-web-suite/pull/3)
+- PR branch: `docs/continuation-prompt-and-figma-policy`
+- Latest verified PR head: `d69b1660c430344ec5f7f34ef59ecc35f2bd7078`
+- PR CI: run [52011731225](https://github.com/amirali4602/persian-web-suite/actions/runs/52011731225) — success on exact PR head `d69b1660c430344ec5f7f34ef59ecc35f2bd7078`.
+- Earlier PR CI run [52011411488](https://github.com/amirali4602/persian-web-suite/actions/runs/52011411488) failed because the repository test expected the old Figma handoff wording. The assertion was corrected in `test/repository.test.js`; run 52011731225 passed all steps.
+- PR #3 is open and unmerged. The user has NOT approved merging. Do not merge.
+- Issues [#1 Sprint 0](https://github.com/amirali4602/persian-web-suite/issues/1) and [#2 Sprint 1](https://github.com/amirali4602/persian-web-suite/issues/2) are open.
+- Only branches observed: `main` and `docs/continuation-prompt-and-figma-policy`.
 
-## Product scope
-Five independent Persian-first JavaScript applications: چاشنی (restaurant), کافه‌نگار (café), کتاب‌خانه (bookstore), پوشاک (fashion), رویدادینو (events/ticketing). React + Vite frontends, Node.js + Express APIs, PostgreSQL + Prisma, OpenAPI, tests, Docker and GitHub Actions. No TypeScript and no shared business UI/domain abstractions.
+## Product and architecture
+Five independent Persian-first JavaScript apps: چاشنی (restaurant), کافه‌نگار (café), کتاب‌خانه (bookstore), پوشاک (fashion), رویدادینو (events/ticketing). React + Vite frontend, Node.js 22+ + Express backend, PostgreSQL + Prisma, REST/OpenAPI, JWT/password hashing, Vitest/RTL, Node test runner/Supertest, Playwright, ESLint/Prettier, Docker Compose and GitHub Actions. JavaScript ES modules only; no TypeScript. Each app owns its UI, backend/domain, Prisma schema, tests, styles, docs and Figma file. No shared business UI/domain abstractions. Persian RTL, accessibility and responsive behavior are core requirements. Read `docs/PROJECT_CONTEXT.md` for complete scope and per-app details.
 
-## Figma requirement and current state
-Each app must have a distinct editable Figma design file. The Figma integration is connected to the authenticated user's team. Five file-creation operations were issued for the five app identities. The returned data available to this session did not expose canonical file URLs or file keys, so do not mark Figma deliverables complete yet. Next session must locate/verify all five files in Figma, record their canonical URLs in each `apps/<app>/design/figma/README.md`, then build out each distinct design.
+## Current implementation state
+- Main tree has the root README/package/CI/validation/test, documentation, five app READMEs and five Figma handoff READMEs.
+- No `frontend/`, `backend/`, runtime app scaffolds or app Prisma schemas exist yet in the verified main tree.
+- The PR branch adds durable context, Figma policy and mandatory next-session prompt requirements.
+- The PR branch updates `test/repository.test.js` so it accepts the current explicit Figma verification-pending status. CI is green on the exact head.
+- Sprint 0 is not yet closed; Sprint 1 has not started.
 
-| App | Required file | Canonical URL |
-|---|---|---|
-| restaurant / چاشنی | Dedicated editable design | Pending verification |
-| cafe / کافه‌نگار | Dedicated editable design | Pending verification |
-| bookstore / کتاب‌خانه | Dedicated editable design | Pending verification |
-| fashion / پوشاک | Dedicated editable design | Pending verification |
-| events / رویدادینو | Dedicated editable design | Pending verification |
+## Figma status
+Figma `whoami` confirms the authenticated account and the team `Amirali Mhdypr's team` are connected, with Full seat/admin access. Prior file-creation operations were reported for five app identities, but canonical URLs/keys are still not verified. The available Weave workspace search reports that the Figma account is not linked to Weave; this does not establish whether files exist. Do not create duplicates blindly. Verify files using a supported Figma file/workspace listing/search capability or ask the user to reconnect the required integration if necessary. Record each real URL/key in its app's `design/figma/README.md`.
 
-## Active documentation PR
-- PR #3: https://github.com/amirali4602/persian-web-suite/pull/3
-- Branch: `docs/continuation-prompt-and-figma-policy`
-- Last verified PR head at creation: `4e76de4cd6e44f04a9d776eae7cbbc15771422cc` (refresh after any further edits).
-- PR is open and unmerged. Do not merge without explicit user approval.
+| App | Figma file |
+|---|---|
+| restaurant / چاشنی | Pending canonical URL/key verification |
+| cafe / کافه‌نگار | Pending canonical URL/key verification |
+| bookstore / کتاب‌خانه | Pending canonical URL/key verification |
+| fashion / پوشاک | Pending canonical URL/key verification |
+| events / رویدادینو | Pending canonical URL/key verification |
 
-## Delivery state
-- Sprint 0: In progress.
-- Sprint 1: Not started; independent app runtime scaffolds remain unimplemented.
-- No PR has been merged and no merge approval has been granted.
-- Issues #1 and #2 track Sprint 0 and Sprint 1; refresh their live status.
+## Next action / approval gate
+PR #3 is documentation-only and its latest CI run is green. Ask the user for explicit approval to merge PR #3 before merging. The word “continue” is not merge approval. Once approved and merged, refresh main SHA and CI, then begin Sprint 1 on a new branch from the updated main. Do not close issues #1/#2 until their acceptance criteria are actually met.
 
-## Mandatory assistant closeout requirement
-**Every session/sprint MUST end with a ready-to-copy prompt for the next ChatGPT session.** This requirement is part of the project, not just chat etiquette. Update this file, `docs/CHATGPT_HANDOFF.md`, and `docs/SPRINT_STATUS.md` whenever state changes. The prompt must preserve exact verified SHAs, PR/branch state, CI evidence, Figma URLs/status, completed work, blockers, next tasks, and the no-merge-without-approval rule.
+## Mandatory continuation prompt
+Copy the following prompt into the next ChatGPT session. Refresh all facts before acting.
 
-## Copy-paste prompt for the next session
 ```text
-Continue development of Persian Web Suite:
+Continue Persian Web Suite development:
 https://github.com/amirali4602/persian-web-suite
 
-First refresh live GitHub state; do not trust any SHA or status in this prompt until verified. Inspect current main SHA, recent commits, branches, open PRs, issues #1/#2, and GitHub Actions for the exact current commit and PR head SHAs. Confirm whether PR #3 actually exists. Read README.md, PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/ROADMAP.md, docs/ARCHITECTURE.md, docs/SPRINT_STATUS.md, CONTRIBUTING.md, relevant ADR/sprint docs, all five app READMEs and all five app Figma README files. Inspect the actual repository tree before deciding what is missing.
+First refresh live GitHub state; never trust historical hashes/statuses without checking. Verify main SHA, recent commits, branches, open PRs, issues #1 and #2, and Actions for the exact main SHA and every active PR head. Read README.md, PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/ROADMAP.md, docs/ARCHITECTURE.md, docs/SPRINT_STATUS.md, docs/CONTRIBUTING.md, the ADRs, all five app READMEs and all five app Figma READMEs. Inspect the repository tree before implementation.
 
-Project constraints:
-- Five independent Persian-first apps: restaurant (چاشنی), cafe (کافه‌نگار), bookstore (کتاب‌خانه), fashion (پوشاک), events (رویدادینو). Read docs/PROJECT_CONTEXT.md for complete feature scope, per-app domains, distinct visual identities, Figma page checklists, RTL/accessibility details, architecture boundaries, sprint exit criteria and user workflow expectations.
-- JavaScript only: React + Vite, Node.js + Express, PostgreSQL + Prisma, OpenAPI, tests, Docker, GitHub Actions. No TypeScript.
-- Each app must have its own distinct editable Figma file and its actual URL recorded in apps/<app>/design/figma/README.md. Figma is connected; verify the five file-creation results and canonical URLs rather than creating duplicates blindly.
-- Keep each app's business logic, UI, and visual identity independent.
-- Work in a focused branch and PR; verify CI against the exact PR head SHA.
-- Never merge without explicit user approval.
-- At the end of this session, update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md and docs/PROJECT_CONTEXT.md as needed, and ALWAYS give the user a complete copy-paste prompt for the following session. Include all exact SHAs, PR/CI evidence, decisions, changed paths, tests, Figma links/status, blockers and next acceptance criteria. Never merge without explicit user approval.
+Current verified snapshot to re-check:
+- main: 7f37b4b33f86a5c62c0b591ec24f98196bfb942b; CI run 52006851671 passed on this exact SHA.
+- PR #3: https://github.com/amirali4602/persian-web-suite/pull/3
+- PR branch: docs/continuation-prompt-and-figma-policy
+- PR head: d69b1660c430344ec5f7f34ef59ecc35f2bd7078
+- PR CI run 52011731225 passed on that exact head. Earlier run 52011411488 failed due a stale Figma handoff test assertion; test/repository.test.js was fixed and the later run passed.
+- PR #3 remains open and unmerged. No merge approval has been given. Do NOT merge until the user explicitly approves.
+- Issues #1 and #2 remain open.
+- No frontend/backend runtime scaffolds exist in main yet; inspect to confirm.
+- Figma account is connected to the team, but canonical URLs/keys for the five previously requested design files remain unverified. Do not create duplicates blindly. Verify each file and record its actual URL/key.
 
-Known baseline to verify: main was observed at 7f37b4b33f86a5c62c0b591ec24f98196bfb942b; CI push run 52006851671 passed for that SHA. Runtime app scaffolds remain unimplemented. Figma file URLs/keys remain unverified in repository docs. Continue by verifying Figma file links and closing Sprint 0 gaps, then begin Sprint 1 scaffolds. Do not assume any of these facts remain current.
+Non-negotiable project requirements:
+- Five independent Persian-first apps: restaurant (چاشنی), café (کافه‌نگار), bookstore (کتاب‌خانه), fashion (پوشاک), events/ticketing (رویدادینو).
+- JavaScript ES modules only; no TypeScript. React + Vite, Node.js 22+ + Express, PostgreSQL + Prisma, REST/OpenAPI, JWT/secure password hashing, Vitest/RTL, Node tests/Supertest, Playwright, ESLint/Prettier, Docker Compose and GitHub Actions.
+- Each app owns its UI, API, domain logic, Prisma schema, tests, styles, README and distinct editable Figma file. Shared packages are generic infrastructure only; no shared business UI/domain abstractions.
+- Persian is default. RTL, accessibility, keyboard use and responsive mobile/desktop behavior are mandatory.
+- چاشنی: restaurant discovery, menu, reservations, orders, tracking, reviews and kitchen operations; premium dark/food-led visual identity.
+- کافه‌نگار: QR table menu, mobile ordering, drink modifiers, barista queue, table operations and loyalty; warm minimal tactile identity.
+- کتاب‌خانه: catalog/search, authors/publishers, cart/checkout, inventory, reading lists and reviews; literary/editorial identity.
+- پوشاک: collections, campaigns, product galleries, size/color variants, stock, cart/checkout and order management; bold fashion-editorial identity.
+- رویدادینو: event discovery, venue/seat selection, ticket booking, QR tickets, organizer dashboard and check-in; vibrant event-led identity.
+- Every app must have a separate editable Figma file with IA, core flows, desktop/mobile layouts, design system, RTL/responsive/accessibility states. Record exact canonical URLs/keys; never invent them.
+
+Workflow:
+1. Ask for explicit approval before merging PR #3. If approval is not provided, do not merge; you may continue non-conflicting work only if branch strategy is safe.
+2. After any merge, refresh main SHA and verify Actions on the exact SHA.
+3. Start Sprint 1 on a clean branch from updated main. Build each app independently: React/Vite frontend, Express API, Prisma/PostgreSQL schema, health/database checks, .env.example, OpenAPI docs, initial app-specific tests and distinct design tokens. Verify independent start/build/test commands and CI.
+4. Work in focused PRs; never merge without explicit approval.
+5. Update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md after meaningful work; update docs/PROJECT_CONTEXT.md if decisions change.
+6. At the end of EVERY session provide a complete ready-to-copy next-session prompt and save the current prompt/context in the repository. Include exact SHAs, PR/CI evidence, changed paths, tests, Figma URLs or blockers, known issues, manual acceptance steps, ordered next tasks and no-merge rule.
 ```
 
-
-## Complete persistent context
-Read [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) before implementation. It contains the detailed product requirements, app-by-app feature scope, technical stack and restrictions, RTL/accessibility requirements, independent architecture boundaries, domain model starting points, distinct visual directions, Figma page checklists, sprint exit criteria, user workflow preferences and next-session procedure.
-
-The copy-paste prompt below is the required handoff. Always refresh its historical SHA/status values before acting, and update this prompt and this file at the end of every session.
