@@ -1,7 +1,42 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") }
-model Cafe { id String @id @default(cuid()) name String slug String @unique tables CafeTable[] menuItems CafeMenuItem[] }
-model CafeTable { id String @id @default(cuid()) cafeId String cafe Cafe @relation(fields:[cafeId], references:[id]) label String qrToken String @unique orders CafeOrder[] }
-model CafeMenuItem { id String @id @default(cuid()) name String category String price Int isAvailable Boolean @default(true) }
-model Modifier { id String @id @default(cuid()) name String priceDelta Int }
-model CafeOrder { id String @id @default(cuid()) tableId String table CafeTable @relation(fields:[tableId], references:[id]) status String @default("queued") total Int createdAt DateTime @default(now()) }
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Cafe {
+  id        String      @id @default(cuid())
+  name      String
+  slug      String      @unique
+  tables    CafeTable[]
+  menuItems CafeMenuItem[]
+}
+model CafeTable {
+  id      String      @id @default(cuid())
+  cafeId  String
+  cafe    Cafe        @relation(fields: [cafeId], references: [id])
+  label   String
+  qrToken String      @unique
+  orders  CafeOrder[]
+}
+model CafeMenuItem {
+  id          String  @id @default(cuid())
+  name        String
+  category    String
+  price       Int
+  isAvailable Boolean @default(true)
+}
+model Modifier {
+  id         String @id @default(cuid())
+  name       String
+  priceDelta Int
+}
+model CafeOrder {
+  id        String    @id @default(cuid())
+  tableId   String
+  table     CafeTable @relation(fields: [tableId], references: [id])
+  status    String    @default("queued")
+  total     Int
+  createdAt DateTime  @default(now())
+}
