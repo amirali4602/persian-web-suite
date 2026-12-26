@@ -53,3 +53,9 @@ Project constraints:
 
 Known baseline to verify: main was observed at 7f37b4b33f86a5c62c0b591ec24f98196bfb942b; CI push run 52006851671 passed for that SHA. Runtime app scaffolds remain unimplemented. Figma file URLs/keys remain unverified in repository docs. Continue by verifying Figma file links and closing Sprint 0 gaps, then begin Sprint 1 scaffolds. Do not assume any of these facts remain current.
 ```
+
+
+## Complete persistent context
+Read [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) before implementation. It contains the detailed product requirements, app-by-app feature scope, technical stack and restrictions, RTL/accessibility requirements, independent architecture boundaries, domain model starting points, distinct visual directions, Figma page checklists, sprint exit criteria, user workflow preferences and next-session procedure.
+
+The copy-paste prompt below is the required handoff. Always refresh its historical SHA/status values before acting, and update this prompt and this file at the end of every session.
