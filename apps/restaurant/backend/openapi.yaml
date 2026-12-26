@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: چاشنی API
+  version: 0.1.0
+  description: API پایه‌ی چاشنی با پاسخ‌های فارسی و پشتیبانی از RTL.
+servers:
+  - url: http://localhost:41001
+paths:
+  /api/health:
+    get:
+      summary: بررسی سلامت سرویس
+      responses:
+        "200":
+          description: سرویس فعال است
+  /api/v1:
+    get:
+      summary: دریافت اطلاعات پایه‌ی برنامه
+      responses:
+        "200":
+          description: اطلاعات برنامه
