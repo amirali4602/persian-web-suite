@@ -108,6 +108,11 @@ jobs:
           for app in restaurant cafe bookstore fashion events; do
             npm --prefix apps/$app/frontend install
           done
+      - name: Install all five backend dependencies
+        run: |
+          for app in restaurant cafe bookstore fashion events; do
+            npm --prefix apps/$app/backend install
+          done
       - name: Audit root tooling dependencies
         run: npm audit --audit-level=high
       - name: Install Chromium
