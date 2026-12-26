@@ -28,7 +28,8 @@ export function createApp({ prismaClient = prisma } = {}) {
         database: "connected",
         timestamp: new Date().toISOString()
       });
-    } catch {
+    } catch (error) {
+      console.error("restaurant PostgreSQL readiness check failed:", error);
       return res.status(503).json({
         status: "not_ready",
         application: "restaurant",

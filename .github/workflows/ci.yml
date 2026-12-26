@@ -61,6 +61,21 @@ jobs:
         run: npm install
       - name: Start PostgreSQL with isolated app schemas
         run: docker compose up -d postgres
+      - name: Wait for PostgreSQL and app schema initialization
+        env:
+          APP_SCHEMA: ${{ matrix.app }}
+        run: |
+          for attempt in $(seq 1 60); do
+            if docker compose exec -T postgres pg_isready -U postgres -d persian_suite >/dev/null 2>&1; then
+              schema_exists=$(docker compose exec -T postgres psql -U postgres -d persian_suite -tAc "SELECT 1 FROM pg_namespace WHERE nspname = '${APP_SCHEMA}'" | tr -d '[:space:]')
+              if [ "$schema_exists" = "1" ]; then
+                exit 0
+              fi
+            fi
+            sleep 2
+          done
+          docker compose logs postgres
+          exit 1
       - name: Test API, including real PostgreSQL readiness
         working-directory: apps/${{ matrix.app }}/backend
         env:
