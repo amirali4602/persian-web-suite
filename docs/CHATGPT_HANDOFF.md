@@ -22,21 +22,21 @@ Build five distinct Persian-first full-stack web apps in https://github.com/amir
 ## Stack
 Node.js 22+, JavaScript ES modules, React + Vite, Express, PostgreSQL, Prisma, OpenAPI, Vitest, React Testing Library, Supertest, Playwright, ESLint, Prettier, Docker Compose.
 
-## Current state at last update
+## State at last update
 - Repository: amirali4602/persian-web-suite; default branch main.
-- Last observed main SHA before state/handoff updates: 6aa1ed81cffb7b35d48a2ce8bcab3a1018d417d3. Refresh current SHA.
-- Sprint 0 in progress; issues #1 and #2 track Sprint 0 and Sprint 1.
-- Root docs, app READMEs, five Figma handoff files, ADR, validation script, Node test and CI workflow are committed.
-- Actual Figma files are NOT created or linked yet. Figma connector was suggested; verify connected status before using it.
-- Last observed CI push run on SHA 6aa1ed81cffb7b35d48a2ce8bcab3a1018d417d3 was queued. Recheck on exact current main SHA.
+- Last observed main SHA before state/handoff update: 3fcfec570dbfc3771460d11819698b2d256bb154. Refresh it.
+- Sprint 0 and Sprint 1 issues are #1 and #2.
+- Root docs, five app READMEs, five per-app Figma handoff files, ADR, validation script, Node test and CI workflow are committed.
+- Actual Figma files are NOT created or linked. Figma connector has been suggested but not confirmed connected; ask the user to connect it, then use it.
+- CI passed on 6aa1ed81cffb7b35d48a2ce8bcab3a1018d417d3 (run 52006698160, including repo validation and Node test suite). Later commits added test/ADR/state updates; no run was returned for latest SHA 3fcfec570dbfc3771460d11819698b2d256bb154, so revalidate latest head.
 - Runtime scaffolds are not implemented.
 - No PR merge approval has been given.
 
-## Next session procedure
-1. Inspect repo main SHA, open PRs/issues, branches and latest Actions.
+## Next session
+1. Inspect latest main SHA, open PRs/issues, branches and Actions.
 2. Read README, PROJECT_STATE, SPRINT_STATUS, ROADMAP, ARCHITECTURE, ADR and this handoff.
-3. Check Figma connection. If connected, create five distinct editable design files, add their actual URLs to their respective app folders, and design the required flows. If not connected, tell the user the single action needed to connect Figma and continue independent engineering work.
-4. Verify CI for exact current main SHA; repair failures.
-5. Close Sprint 0 only after its acceptance criteria are met.
-6. Start Sprint 1 app-specific foundations and five Figma designs.
+3. Confirm Figma is connected. Create five distinct editable design files, add their real URLs to their respective app folders, and design key flows.
+4. Get CI passing on exact current main SHA.
+5. Close Sprint 0 only after all acceptance criteria pass.
+6. Start Sprint 1 app-specific scaffolds.
 7. At each checkpoint report exact SHAs, CI evidence, changed files, remaining work, manual acceptance steps and a copy-paste continuation prompt.
