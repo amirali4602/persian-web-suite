@@ -23,6 +23,12 @@ One Git monorepo containing five independently developed, independently runnable
 - Quality and delivery: ESLint, Prettier, Docker, Docker Compose, GitHub Actions.
 - Use environment variables and .env.example files; never commit secrets.
 
+## Local development orchestration
+- Docker Compose starts PostgreSQL 16 and initializes five isolated schemas in one local database.
+- Each app's backend connects through its own schema-specific DATABASE_URL.
+- Root `npm run dev` starts all five frontends and all five APIs with prefixed logs; Ctrl+C stops the process group.
+- `/api/health` is liveness; `/api/health/ready` runs a real PostgreSQL `SELECT 1` and returns 503 when unavailable.
+
 ## Persian-first UX requirements
 Persian is the default language. Correct RTL is a core requirement. Set document language/direction, use CSS logical properties, ensure accessible semantic controls and keyboard operation, support responsive mobile/desktop layouts, and handle bidi/mixed Persian and Latin identifiers, email, phone, numbers, prices, forms and tables deliberately.
 
@@ -78,7 +84,8 @@ A sprint is complete only when explicit acceptance criteria are met, automated c
 - Read source-of-truth docs and relevant app/sprint/ADR docs before coding. Never trust stale chat summaries or hashes.
 - Use focused branches and PRs. Parallel app work is welcome when practical, but avoid conflicting root-file edits.
 - Verify CI on the exact SHA under review, not merely the branch name or an earlier commit.
-- Never merge or close a PR as complete without explicit user approval. The word 'continue' is not merge approval.
+- Merge PRs automatically only when the latest exact PR head has passing CI, review is clean, GitHub confirms mergeability/no conflicts, and the PR is not draft or stale. Never merge a failing, stale, draft, conflicted, or unverified PR.
+- Visual/manual acceptance is reserved for the late QA/polish sprint; the user will review all five apps then. Do not block early implementation PRs on visual acceptance. The word 'continue' is not merge approval.
 - Prefer incremental sprint-by-sprint work, concrete file paths, complete implementation steps and honest validation evidence.
 - Do not ask the user to repeat details already present in repository docs or retrievable connected tools.
 - Do not require manual testing after every tiny edit; provide a concise acceptance checklist when a feature is ready or when requested.

@@ -47,17 +47,45 @@ jobs:
       - name: Install frontend dependencies
         working-directory: apps/${{ matrix.app }}/frontend
         run: npm install
+      - name: Run frontend component tests
+        working-directory: apps/${{ matrix.app }}/frontend
+        run: npm test
       - name: Build frontend
         working-directory: apps/${{ matrix.app }}/frontend
         run: npm run build
+      - name: Audit frontend dependencies
+        working-directory: apps/${{ matrix.app }}/frontend
+        run: npm audit --audit-level=high
       - name: Install backend dependencies
         working-directory: apps/${{ matrix.app }}/backend
         run: npm install
       - name: Test API
         working-directory: apps/${{ matrix.app }}/backend
         run: npm test
+      - name: Audit backend dependencies
+        working-directory: apps/${{ matrix.app }}/backend
+        run: npm audit --audit-level=high
       - name: Validate Prisma schema
         working-directory: apps/${{ matrix.app }}/backend
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/ci_db?schema=public
         run: npx prisma validate
+
+  browser-smoke:
+    name: Playwright smoke tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install
+      - name: Audit root tooling dependencies
+        run: npm audit --audit-level=high
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run five-app browser smoke tests
+        run: npm run test:e2e
