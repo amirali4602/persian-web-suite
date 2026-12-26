@@ -40,16 +40,16 @@ Each app must have a distinct editable Figma design file. The Figma integration 
 Continue development of Persian Web Suite:
 https://github.com/amirali4602/persian-web-suite
 
-First refresh live GitHub state; do not trust any SHA or status in this prompt until verified. Inspect current main SHA, branches, open PRs, issues #1/#2, and GitHub Actions for the exact current commit. Read README.md, PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md, docs/ROADMAP.md, docs/ARCHITECTURE.md, docs/SPRINT_STATUS.md, CONTRIBUTING.md, and all relevant app Figma README files.
+First refresh live GitHub state; do not trust any SHA or status in this prompt until verified. Inspect current main SHA, recent commits, branches, open PRs, issues #1/#2, and GitHub Actions for the exact current commit and PR head SHAs. Confirm whether PR #3 actually exists. Read README.md, PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/ROADMAP.md, docs/ARCHITECTURE.md, docs/SPRINT_STATUS.md, CONTRIBUTING.md, relevant ADR/sprint docs, all five app READMEs and all five app Figma README files. Inspect the actual repository tree before deciding what is missing.
 
 Project constraints:
-- Five independent Persian-first apps: restaurant (چاشنی), cafe (کافه‌نگار), bookstore (کتاب‌خانه), fashion (پوشاک), events (رویدادینو).
+- Five independent Persian-first apps: restaurant (چاشنی), cafe (کافه‌نگار), bookstore (کتاب‌خانه), fashion (پوشاک), events (رویدادینو). Read docs/PROJECT_CONTEXT.md for complete feature scope, per-app domains, distinct visual identities, Figma page checklists, RTL/accessibility details, architecture boundaries, sprint exit criteria and user workflow expectations.
 - JavaScript only: React + Vite, Node.js + Express, PostgreSQL + Prisma, OpenAPI, tests, Docker, GitHub Actions. No TypeScript.
 - Each app must have its own distinct editable Figma file and its actual URL recorded in apps/<app>/design/figma/README.md. Figma is connected; verify the five file-creation results and canonical URLs rather than creating duplicates blindly.
 - Keep each app's business logic, UI, and visual identity independent.
 - Work in a focused branch and PR; verify CI against the exact PR head SHA.
 - Never merge without explicit user approval.
-- At the end of this session, update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md, and docs/SPRINT_STATUS.md, and ALWAYS give the user a complete copy-paste prompt for the following session.
+- At the end of this session, update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md and docs/PROJECT_CONTEXT.md as needed, and ALWAYS give the user a complete copy-paste prompt for the following session. Include all exact SHAs, PR/CI evidence, decisions, changed paths, tests, Figma links/status, blockers and next acceptance criteria. Never merge without explicit user approval.
 
 Known baseline to verify: main was observed at 7f37b4b33f86a5c62c0b591ec24f98196bfb942b; CI push run 52006851671 passed for that SHA. Runtime app scaffolds remain unimplemented. Figma file URLs/keys remain unverified in repository docs. Continue by verifying Figma file links and closing Sprint 0 gaps, then begin Sprint 1 scaffolds. Do not assume any of these facts remain current.
 ```
