@@ -20,6 +20,12 @@ Each app must have a distinct editable Figma design file. The Figma integration 
 | fashion / پوشاک | Dedicated editable design | Pending verification |
 | events / رویدادینو | Dedicated editable design | Pending verification |
 
+## Active documentation PR
+- PR #3: https://github.com/amirali4602/persian-web-suite/pull/3
+- Branch: `docs/continuation-prompt-and-figma-policy`
+- Last verified PR head at creation: `4e76de4cd6e44f04a9d776eae7cbbc15771422cc` (refresh after any further edits).
+- PR is open and unmerged. Do not merge without explicit user approval.
+
 ## Delivery state
 - Sprint 0: In progress.
 - Sprint 1: Not started; independent app runtime scaffolds remain unimplemented.
