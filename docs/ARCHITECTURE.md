@@ -12,6 +12,9 @@ Persian is the default locale. Use correct document lang/dir, CSS logical proper
 ## Required Figma deliverables
 Each application MUST have its own editable Figma design file. The actual editable file is hosted in Figma; its canonical URL, status, page inventory, decisions and handoff notes must be recorded inside that app at `design/figma/README.md`. Approved exports, screenshots and design tokens belong under the app's `design/` directory. Do not invent URLs or claim creation until verified. Sprint 1 is not complete until all five distinct files exist and main customer flows plus responsive RTL states have been reviewed.
 
+## Mandatory continuation prompts
+Every assistant development session/sprint must end with a ready-to-copy next-session prompt. The same prompt or its current authoritative contents must be stored in `PROJECT_STATE.md` and `docs/CHATGPT_HANDOFF.md`. It must instruct the next session to refresh live GitHub state and read repository docs first, and carry forward exact SHAs, PR/CI evidence, Figma URLs/status, blockers, and approval requirements.
+
 ## Independent domain boundaries
 - restaurant: Restaurant, Branch, MenuCategory, MenuItem, Reservation, Order, OrderItem, KitchenTicket, Review.
 - cafe: Cafe, Table, MenuItem, ModifierGroup, Modifier, TableOrder, BaristaTicket, LoyaltyAccount.
