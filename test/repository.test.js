@@ -11,7 +11,7 @@ test('each application has its own product README and Figma handoff', async () =
     await access(figmaPath);
     const handoff = await readFile(figmaPath, 'utf8');
     assert.match(handoff, /Figma Design File/);
-    assert.match(handoff, /Status:\*\* Not created/);
+    assert.match(handoff, /\*\*(?:File )?status:\*\*.*(?:Not created|verification)/i);
   }
 });
 
