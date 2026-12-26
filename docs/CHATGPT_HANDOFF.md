@@ -13,6 +13,8 @@ Read `docs/PROJECT_CONTEXT.md`, `PROJECT_STATE.md`, `docs/ROADMAP.md`, `docs/ARC
 - PR #6 exact head: `ada985d50bbb29abf302f7907800d3221a443fdd`.
 - CI run [52014235763](https://github.com/amirali4602/persian-web-suite/actions/runs/52014235763) passed on that exact PR head. All six jobs succeeded.
 - PR #4 and #5 were closed as superseded, not merged.
+- PR #7 was closed unmerged as stale/conflicted and superseded by PR #8.
+- PR #8 is the replacement documentation PR; refresh its live head and exact-head CI before merging.
 - Issues #1 and #2 remain open.
 - PR #6 is merged at `4ea0eeaded0f469ac5d4a8789f54b02fb0bcd8b6`. Merge policy: ChatGPT may merge a PR automatically after reviewing its changes and confirming that the exact current head has passing CI, is conflict-free, and has no unresolved risks. Never merge a failing, stale, draft, conflicted, or unverified PR. Visual/manual acceptance is deferred to late QA/polish sprints for user review.
 
