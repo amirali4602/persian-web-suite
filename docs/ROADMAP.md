@@ -9,7 +9,7 @@
 
 ## Sprints
 0. Foundation: repository standards, architecture, CI, docs, tracking, design workflow.
-1. Five independent app foundations: React/Vite, Express, Prisma/PostgreSQL, tests, app-specific design systems, and **five individual Figma files**.
+1. Five independent app foundations: React/Vite, Express, Prisma/PostgreSQL, tests, app-specific design systems, and five individual editable Figma files.
 2. Customer-facing MVP journeys for each product.
 3. Domain workflows: ordering, reservations, inventory, ticketing and business rules.
 4. App-specific administration and operations dashboards.
@@ -18,4 +18,7 @@
 7. Delivery: documentation, demo data, deployment guides, releases and portfolio presentation.
 
 ## Definition of done
-Automated checks pass on the exact PR head SHA; UI is Persian-first, RTL-correct, responsive and accessible; implementation is checked against the app's approved Figma; docs and manual acceptance steps are updated. Every session closes with a copy-paste next-session prompt saved in repository docs. Never merge without explicit user approval.
+Automated checks pass on the exact PR head SHA; UI is Persian-first, RTL-correct, responsive and accessible; documentation and acceptance evidence are current. Visual/manual acceptance is reserved for the late QA/polish sprint, when the user reviews all five applications together. Sprint 1 remains open until five distinct editable Figma files are verified and their actual design contents are inspected.
+
+## Merge policy
+The user authorizes automatic PR merging only when the latest exact PR head has passing CI, review is clean, no unresolved review threads/material risks remain, GitHub confirms mergeability/no conflicts, and the PR is not draft or stale. Never merge a failing, stale, conflicted, draft or unverified PR.

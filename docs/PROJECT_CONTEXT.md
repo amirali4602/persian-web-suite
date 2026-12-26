@@ -80,41 +80,27 @@ apps/<app>/{frontend,backend,tests,design/figma}; packages/ for generic tooling 
 A sprint is complete only when explicit acceptance criteria are met, automated checks pass on the exact relevant commit/PR head, docs are updated, and requested manual/visual acceptance is complete. Do not equate code generation with completion.
 
 ## Working agreement with the user
-- Refresh live GitHub state before every session: main SHA, recent commits, branches, open PRs, issues, Actions and exact PR head SHAs.
-- Read source-of-truth docs and relevant app/sprint/ADR docs before coding. Never trust stale chat summaries or hashes.
-- Use focused branches and PRs. Parallel app work is welcome when practical, but avoid conflicting root-file edits.
-- Verify CI on the exact SHA under review, not merely the branch name or an earlier commit.
-- Merge PRs automatically only when the latest exact PR head has passing CI, review is clean, GitHub confirms mergeability/no conflicts, and the PR is not draft or stale. Never merge a failing, stale, draft, conflicted, or unverified PR.
-- Visual/manual acceptance is reserved for the late QA/polish sprint; the user will review all five apps then. Do not block early implementation PRs on visual acceptance. The word 'continue' is not merge approval.
-- Prefer incremental sprint-by-sprint work, concrete file paths, complete implementation steps and honest validation evidence.
-- Do not ask the user to repeat details already present in repository docs or retrievable connected tools.
-- Do not require manual testing after every tiny edit; provide a concise acceptance checklist when a feature is ready or when requested.
-- At checkpoints, report changed files, commit SHA, PR, CI run/result, remaining work, blockers and manual acceptance steps.
+- Refresh live GitHub state and Actions before every session; verify exact PR head SHAs.
+- Read source-of-truth docs, relevant ADRs, all app READMEs and Figma handoffs before coding.
+- Use focused branches and PRs; update durable state docs after meaningful milestones.
+- User authorizes automatic merging only when the latest exact PR head has passing CI, review is clean, no unresolved review threads/material risks remain, GitHub confirms mergeability/no conflicts, and the PR is not draft or stale. Never merge failing or unverified work.
+- Visual/manual acceptance is reserved for late QA/polish; user reviews all five apps together.
+- Do not ask the user to repeat details already in repository docs or retrievable connected tools.
+- Keep all handoff evidence factual: exact SHAs, run IDs, changed paths, tests and known blockers.
+
+## Current verified GitHub and Figma state (2026-12-27)
+- Main SHA: `e2ac0477b60dd6a04fc5627394f55e00b6aaab1d`.
+- PR #8 merged at `3ac82cec0bc285d6d5ca899e9c281dab97099e7f`; PR #9 merged at current main.
+- PR #9 exact head: `8bc55af8a5c73d40c4c9b363c2be65d81168dd63`; run `52022138141` passed all seven jobs on that exact SHA.
+- Post-merge main run `52022386662` succeeded on `e2ac0477b60dd6a04fc5627394f55e00b6aaab1d`.
+- Issue #1 closed; issue #2 open; no open PRs at last verification.
+- Sprint 1 engineering foundation is complete. Five Figma files remain unverified: the connected tools did not expose workspace file search/listing and no canonical keys/URLs or creation receipts were available. Do not create duplicates; obtain real file URLs/project link and inspect each file.
+- Next work: Figma verification, review test/audit evidence, revalidate Docker/runtime paths where possible, then close issue #2 only when all criteria pass.
 
 ## Mandatory continuation-prompt policy
 At the end of EVERY assistant development session or sprint, always provide a complete ready-to-copy prompt for the next ChatGPT session, even if work is partial or blocked. This is a hard project requirement.
 
-The same prompt/context must be persisted in PROJECT_STATE.md and docs/CHATGPT_HANDOFF.md. Update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md after meaningful work. The next-session prompt must include repository URL; exact verified main SHA; active branch/PR/state/head SHA; issues; exact CI run IDs, SHAs and conclusions; completed tasks and changed paths; architecture/API/domain decisions; tests; all five Figma URLs/keys or explicit verification blockers; known bugs/limitations; environment/dependency requirements; manual acceptance steps; ordered next tasks and acceptance criteria; and the no-merge-without-explicit-approval rule.
+The same prompt/context must be persisted in PROJECT_STATE.md and docs/CHATGPT_HANDOFF.md. Update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md after meaningful work. The next-session prompt must include repository URL; exact verified main SHA; active branch/PR/state/head SHA; issues; exact CI run IDs, SHAs and conclusions; completed tasks and changed paths; architecture/API/domain decisions; tests; all five Figma URLs/keys or explicit verification blockers; known bugs/limitations; environment/dependency requirements; manual acceptance steps; ordered next tasks and acceptance criteria; and the automatic-merge eligibility rule (exact-head CI, clean review/no unresolved threads, GitHub mergeability, non-draft/non-stale).
 
 Do not fabricate links, SHA values, CI results, Figma URLs or completion claims. Mark unknowns as pending verification. Keep personal information unrelated to this software project out of the project handoff.
 
-## Historical baseline to re-check
-- Main was last observed at 7f37b4b33f86a5c62c0b591ec24f98196bfb942b.
-- CI run 52006851671 passed on that SHA.
-- Issues #1 (Sprint 0) and #2 (Sprint 1) were last observed open.
-- Branch docs/continuation-prompt-and-figma-policy exists.
-- A previous session reported PR #3, but later live issue search did not confirm it. Verify whether PR #3 exists and its actual state/head before treating it as active.
-- Five Figma creation operations were issued; canonical URLs/keys still need verification.
-- Runtime app scaffolds were last reported not implemented. Inspect the tree to confirm.
-- No explicit merge approval had been given.
-
-## Next-session procedure
-1. Refresh live GitHub repository metadata, main SHA, recent commits, branches, PRs, issues and Actions.
-2. Confirm any reported PR #3 exists; inspect current head and CI on exact SHA.
-3. Read README, PROJECT_STATE, CHATGPT_HANDOFF, ROADMAP, ARCHITECTURE, SPRINT_STATUS, CONTRIBUTING, ADRs, sprint docs, all app READMEs and all Figma READMEs.
-4. Inspect the actual repository tree and reconcile contradictory/stale docs.
-5. Verify the five Figma files in the connected workspace, record exact URLs/keys and avoid duplicates.
-6. Verify current main CI; close Sprint 0 only when its acceptance criteria genuinely pass.
-7. Start/continue Sprint 1 with independently runnable app foundations, using separate app-specific workstreams where feasible.
-8. Update durable state and handoff docs after meaningful checkpoints.
-9. End the response with a complete copy-paste prompt for the following session and update the repository copy.
