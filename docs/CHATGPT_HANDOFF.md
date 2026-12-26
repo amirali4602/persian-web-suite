@@ -22,13 +22,21 @@ Build five distinct Persian-first full-stack web apps in https://github.com/amir
 ## Stack
 Node.js 22+, JavaScript ES modules, React + Vite, Express, PostgreSQL, Prisma, OpenAPI, Vitest, React Testing Library, Supertest, Playwright, ESLint, Prettier, Docker Compose.
 
-## Known state
-Initial README commit: bf30e737a6298aa2caf23c41f9e8cc53f350bb99. Sprint 0 in progress. Confirm live main SHA before changes. No app Figma links have been verified. No merge approval exists.
+## Current state at last update
+- Repository: amirali4602/persian-web-suite; default branch main.
+- Last observed main SHA before state/handoff updates: 6aa1ed81cffb7b35d48a2ce8bcab3a1018d417d3. Refresh current SHA.
+- Sprint 0 in progress; issues #1 and #2 track Sprint 0 and Sprint 1.
+- Root docs, app READMEs, five Figma handoff files, ADR, validation script, Node test and CI workflow are committed.
+- Actual Figma files are NOT created or linked yet. Figma connector was suggested; verify connected status before using it.
+- Last observed CI push run on SHA 6aa1ed81cffb7b35d48a2ce8bcab3a1018d417d3 was queued. Recheck on exact current main SHA.
+- Runtime scaffolds are not implemented.
+- No PR merge approval has been given.
 
-## Next session
-1. Inspect main SHA, open PRs/issues, branches and latest Actions.
-2. Read README, PROJECT_STATE, SPRINT_STATUS, ROADMAP, ARCHITECTURE and this file.
-3. Verify all app readmes and Figma handoff folders.
-4. Finish Sprint 0 gaps, create/verify CI and issues.
-5. Start Sprint 1 app-specific scaffolds and five independent Figma designs.
-6. Report exact SHAs, CI results, changed files, remaining work, manual acceptance steps and a copy-paste continuation prompt.
+## Next session procedure
+1. Inspect repo main SHA, open PRs/issues, branches and latest Actions.
+2. Read README, PROJECT_STATE, SPRINT_STATUS, ROADMAP, ARCHITECTURE, ADR and this handoff.
+3. Check Figma connection. If connected, create five distinct editable design files, add their actual URLs to their respective app folders, and design the required flows. If not connected, tell the user the single action needed to connect Figma and continue independent engineering work.
+4. Verify CI for exact current main SHA; repair failures.
+5. Close Sprint 0 only after its acceptance criteria are met.
+6. Start Sprint 1 app-specific foundations and five Figma designs.
+7. At each checkpoint report exact SHAs, CI evidence, changed files, remaining work, manual acceptance steps and a copy-paste continuation prompt.
