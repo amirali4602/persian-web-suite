@@ -1,0 +1,21 @@
+# Roadmap
+
+## Products
+- **چاشنی / restaurant:** discovery, menus, reservations, orders, kitchen operations. Premium, dark and food-led.
+- **کافه‌نگار / cafe:** QR menus, table ordering, drink modifiers, barista queue, loyalty. Warm, minimal and editorial.
+- **کتاب‌خانه / bookstore:** catalog, discovery, author/publisher profiles, cart, reading lists, reviews, inventory. Literary/editorial.
+- **پوشاک / fashion:** collections, galleries, size/color variants, cart, campaigns, inventory. Fashion-editorial.
+- **رویدادینو / events:** event discovery, ticketing, seat selection, QR tickets, organizer tools, check-in. Vibrant and event-led.
+
+## Sprints
+0. Foundation: repository standards, architecture, CI, docs, tracking, design workflow.
+1. Five independent app foundations: React/Vite, Express, Prisma/PostgreSQL, tests, app-specific design systems, and **five individual Figma files**.
+2. Customer-facing MVP journeys for each product.
+3. Domain workflows: ordering, reservations, inventory, ticketing and business rules.
+4. App-specific administration and operations dashboards.
+5. Advanced features: simulated payments, notifications, analytics and loyalty where appropriate.
+6. QA: responsive RTL, accessibility, security, integration and Playwright E2E; review against Figma.
+7. Delivery: documentation, demo data, deployment guides, releases and portfolio presentation.
+
+## Definition of done
+Automated checks pass on the exact PR head SHA; UI is Persian-first, RTL-correct, responsive and accessible; implementation is checked against the app's approved Figma; docs and manual acceptance steps are updated. Never merge without explicit user approval.
