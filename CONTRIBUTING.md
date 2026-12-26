@@ -10,3 +10,7 @@
 
 ## Required next-session prompt
 Every assistant development session/sprint MUST finish with a complete copy-paste prompt for the next session. Save/update the prompt in `PROJECT_STATE.md` and `docs/CHATGPT_HANDOFF.md`. Include repository URL, exact verified main SHA, active branch/PR, completed work, changed files, exact CI run and result, Figma file links/status for all five apps, blockers, next tasks, manual acceptance requirements, and a reminder not to merge without approval. Do not provide a generic prompt or omit it because the sprint is incomplete.
+
+
+## Full project context
+Before contributing, read `docs/PROJECT_CONTEXT.md`. It is the durable reference for the five product scopes, per-app independence, stack constraints, RTL/accessibility, visual identities, Figma deliverables, sprint acceptance criteria and user workflow expectations. Keep it synchronized when project decisions materially change.
