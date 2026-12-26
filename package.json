@@ -1,0 +1,9 @@
+{
+  "name": "persian-web-suite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Five independent Persian-first JavaScript web applications",
+  "type": "module",
+  "engines": { "node": ">=22.0.0", "npm": ">=10.0.0" },
+  "scripts": { "validate": "node scripts/validate-repo.mjs", "test": "node --test" }
+}
