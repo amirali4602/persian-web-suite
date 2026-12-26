@@ -21,7 +21,7 @@
 - Head: `ada985d50bbb29abf302f7907800d3221a443fdd`
 - CI run [52014235763](https://github.com/amirali4602/persian-web-suite/actions/runs/52014235763): all six jobs passed on exact head.
 - PR #4 and #5 are closed as superseded, not merged.
-- PR #6 remains open/unmerged. Safe PRs may be merged automatically after exact-head CI and code review pass.
+- PR #6 is merged at `4ea0eeaded0f469ac5d4a8789f54b02fb0bcd8b6`. Safe PRs may be merged automatically after exact-head CI and code review pass.
 
 ## App matrix
 
