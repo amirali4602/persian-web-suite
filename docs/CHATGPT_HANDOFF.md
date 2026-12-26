@@ -24,6 +24,11 @@ Build five distinct Persian-first full-stack web apps in https://github.com/amir
 ## Stack
 Node.js 22+, JavaScript ES modules, React + Vite, Express, PostgreSQL, Prisma, OpenAPI, Vitest, React Testing Library, Supertest, Playwright, ESLint, Prettier, Docker Compose.
 
+## Active PR
+- Documentation policy PR #3: https://github.com/amirali4602/persian-web-suite/pull/3
+- Branch: `docs/continuation-prompt-and-figma-policy`; last known head at PR creation `4e76de4cd6e44f04a9d776eae7cbbc15771422cc`. Refresh current head and CI.
+- Open, unmerged; explicit user approval is required before merge.
+
 ## State at last update
 - Repository: amirali4602/persian-web-suite; default branch main.
 - Last observed main SHA: 7f37b4b33f86a5c62c0b591ec24f98196bfb942b. Refresh it before any work.
