@@ -2,8 +2,8 @@
 
 | Sprint | Status | Summary |
 |---|---|---|
-| 0 — Foundation | Completed baseline; follow-up hardening may continue | Root docs, repo validation, contribution standards and CI established. PR #3 merged. |
-| 1 — App foundations + Figma | In progress | Independent frontend/API foundations are being added for all five apps. Figma URL verification remains outstanding. |
+| 0 — Foundation | Baseline completed | Root docs, repository validation, contribution standards and CI established; PR #3 merged. |
+| 1 — App foundations + Figma | In progress | Five independent React/Vite + Express + Prisma foundations are implemented and CI-validated in PR #6. Figma verification, DB readiness and local orchestration remain outstanding. |
 | 2 — Customer MVP | Not started | Distinct customer journeys. |
 | 3 — Domain workflows | Not started | App-specific business rules and persistence. |
 | 4 — Admin/operations | Not started | Independent dashboards and permissions. |
@@ -12,33 +12,40 @@
 | 7 — Delivery | Not started | Deployment, demos and releases. |
 
 ## Merged foundation
-- PR #3 merged: https://github.com/amirali4602/persian-web-suite/pull/3
-- Merge commit: `0784d5254af37d2b602ee5fc0f33d2adf0f450ac`
-- CI run `52013294027` passed on that exact merge commit.
+- PR #3 merged at `4ea0eeaded0f469ac5d4a8789f54b02fb0bcd8b6`.
+- Main CI run [52014917979](https://github.com/amirali4602/persian-web-suite/actions/runs/52014917979) passed on that exact SHA.
 
-## Sprint 1 implementation
-Branch: `feat/sprint-01-five-app-foundations` (refresh current head before reporting).
-
-Expected foundation files per app:
-- React/Vite: `frontend/package.json`, `index.html`, `src/main.jsx`, `src/App.jsx`, `src/styles.css`
-- Express: `backend/package.json`, `src/server.js`, `test/server.test.js`
-- PostgreSQL/Prisma: `backend/prisma/schema.prisma`
-- Operations: `backend/.env.example`, `backend/openapi.yaml`, app README
-
-The backend starter health route reports service status and whether DATABASE_URL is configured; it does not yet verify a live PostgreSQL connection. Prisma schema drafts need validation. Full persistence, auth, domain endpoints and user workflows remain future tasks.
+## Sprint 1 PR
+- PR #6: https://github.com/amirali4602/persian-web-suite/pull/6
+- Branch: `feat/sprint-01-five-app-foundations-verified`
+- Head: `ada985d50bbb29abf302f7907800d3221a443fdd`
+- CI run [52014235763](https://github.com/amirali4602/persian-web-suite/actions/runs/52014235763): all six jobs passed on exact head.
+- PR #4 and #5 are closed as superseded, not merged.
+- PR #6 remains open/unmerged. Safe PRs may be merged automatically after exact-head CI and code review pass.
 
 ## App matrix
 
-| App | Frontend identity | API | Prisma draft | API test | Figma canonical URL |
-|---|---|---|---|---|---|
-| restaurant / چاشنی | Premium dark, food-led | 41001 | Restaurant/branch/menu/reservation/order | Health + locale | Pending verification |
-| cafe / کافه‌نگار | Warm, minimal, QR-first | 41002 | Cafe/table/menu/modifier/order | Health + locale | Pending verification |
-| bookstore / کتاب‌خانه | Literary/editorial | 41003 | Author/publisher/book/reading list/review | Health + locale | Pending verification |
-| fashion / پوشاک | Bold fashion-editorial | 41004 | Collection/product/variant/campaign/order | Health + locale | Pending verification |
-| events / رویدادینو | Vibrant event-led | 41005 | Organizer/venue/event/ticket type/booking | Health + locale | Pending verification |
+| App | Frontend identity | API | Prisma schema | API tests | Figma canonical URL |
+|---|---|---:|---|---|---|
+| restaurant / چاشنی | Premium dark/food-led | 41001 | Validated | 2 passed | Pending verification |
+| cafe / کافه‌نگار | Warm QR café | 41002 | Validated after reverse relation fix | 2 passed | Pending verification |
+| bookstore / کتاب‌خانه | Literary/editorial | 41003 | Validated | 2 passed | Pending verification |
+| fashion / پوشاک | Bold fashion-editorial | 41004 | Validated | 2 passed | Pending verification |
+| events / رویدادینو | Vibrant event-led | 41005 | Validated | 2 passed | Pending verification |
 
-## CI
-The workflow now has a five-app matrix intended to install each frontend/backend, build each frontend, run each API test suite and validate each Prisma schema. Confirm the result on the exact latest PR head; no passing result is claimed until the run completes.
+Frontend ports are 5173–5177 in app order. Each app has an independent React/Vite frontend, Express API, health and localized metadata endpoints, Node tests, `.env.example`, OpenAPI starter and separate Prisma schema.
+
+## CI scope
+GitHub Actions validates the repository, builds all five frontends, runs each API test suite and validates all five Prisma schemas. Final verified PR #6 run: 52014235763, all jobs success on head ada985d50bbb29abf302f7907800d3221a443fdd.
+
+## Remaining Sprint 1 acceptance
+- Verify five separate editable Figma files, capture canonical URLs/keys and build/review core flows.
+- Add database readiness checks that actually connect to PostgreSQL; keep liveness separate.
+- Add Docker Compose and documented simultaneous local run commands.
+- Review npm audit findings across all five backend dependencies and remediate/justify.
+- Add basic frontend tests and Playwright smoke coverage.
+- Perform visual/manual acceptance with the user.
+- Update docs and CI on exact final PR head before automatic merge eligibility review.
 
 ## Mandatory handoff rule
-Every development session/sprint must end with a complete ready-to-copy continuation prompt for the next ChatGPT session. The authoritative current prompt is in root `PROJECT_STATE.md`. Keep it current and provide it to the user.
+Every development session/sprint must end with a complete ready-to-copy continuation prompt for the next ChatGPT session. The authoritative current prompt is in root `PROJECT_STATE.md`. Keep it current and provide it to the user. Merge policy: ChatGPT may merge a PR automatically after reviewing its changes and confirming that the exact current head has passing CI, is conflict-free, and has no unresolved risks. Never merge a failing, stale, draft, conflicted, or unverified PR. Visual/manual acceptance is deferred to late QA/polish sprints for user review.
