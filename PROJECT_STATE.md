@@ -60,7 +60,8 @@ Current snapshot to re-check:
 - PR #3 merged at 4ea0eeaded0f469ac5d4a8789f54b02fb0bcd8b6.
 - PR #6: https://github.com/amirali4602/persian-web-suite/pull/6 — merged at `4ea0eeaded0f469ac5d4a8789f54b02fb0bcd8b6`.
 - PR #6 head `ada985d50bbb29abf302f7907800d3221a443fdd`; CI run 52014235763 passed on that exact head (all six jobs).
-- PR #7: https://github.com/amirali4602/persian-web-suite/pull/7 — open but conflicted/stale; replacement docs branch and PR #8 are being prepared from current main.
+- PR #7: https://github.com/amirali4602/persian-web-suite/pull/7 — closed unmerged as superseded.
+- PR #8: https://github.com/amirali4602/persian-web-suite/pull/8 — replacement documentation PR; refresh live state and exact-head CI before acting.
 - PR #4 and #5 are closed as superseded, not merged.
 - Issues #1 and #2 remain open.
 - PR #6 is merged at `4ea0eeaded0f469ac5d4a8789f54b02fb0bcd8b6`.
