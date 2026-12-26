@@ -1,7 +1,46 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") }
-model Collection { id String @id @default(cuid()) title String slug String @unique products FashionProduct[] }
-model FashionProduct { id String @id @default(cuid()) title String slug String @unique description String? collectionId String? collection Collection? @relation(fields:[collectionId], references:[id]) variants ProductVariant[] }
-model ProductVariant { id String @id @default(cuid()) productId String product FashionProduct @relation(fields:[productId], references:[id]) sku String @unique size String color String price Int stock Int @default(0) }
-model Campaign { id String @id @default(cuid()) title String discountPercent Int startsAt DateTime endsAt DateTime }
-model FashionOrder { id String @id @default(cuid()) customerEmail String status String @default("pending") total Int createdAt DateTime @default(now()) }
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Collection {
+  id       String           @id @default(cuid())
+  title    String
+  slug     String           @unique
+  products FashionProduct[]
+}
+model FashionProduct {
+  id           String           @id @default(cuid())
+  title        String
+  slug         String           @unique
+  description  String?
+  collectionId String?
+  collection   Collection?      @relation(fields: [collectionId], references: [id])
+  variants     ProductVariant[]
+}
+model ProductVariant {
+  id        String         @id @default(cuid())
+  productId String
+  product   FashionProduct @relation(fields: [productId], references: [id])
+  sku       String         @unique
+  size      String
+  color     String
+  price     Int
+  stock     Int            @default(0)
+}
+model Campaign {
+  id              String   @id @default(cuid())
+  title           String
+  discountPercent Int
+  startsAt        DateTime
+  endsAt          DateTime
+}
+model FashionOrder {
+  id            String   @id @default(cuid())
+  customerEmail String
+  status        String   @default("pending")
+  total         Int
+  createdAt     DateTime @default(now())
+}
