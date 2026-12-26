@@ -13,8 +13,11 @@
 
 | App | Scaffold | Dedicated Figma | MVP | Tests |
 |---|---|---|---|---|
-| restaurant | Pending | Required / not linked | Pending | Pending |
-| cafe | Pending | Required / not linked | Pending | Pending |
-| bookstore | Pending | Required / not linked | Pending | Pending |
-| fashion | Pending | Required / not linked | Pending | Pending |
-| events | Pending | Required / not linked | Pending | Pending |
+| restaurant | Pending | Creation requested; canonical URL/key verification pending | Pending | Pending |
+| cafe | Pending | Creation requested; canonical URL/key verification pending | Pending | Pending |
+| bookstore | Pending | Creation requested; canonical URL/key verification pending | Pending | Pending |
+| fashion | Pending | Creation requested; canonical URL/key verification pending | Pending | Pending |
+| events | Pending | Creation requested; canonical URL/key verification pending | Pending | Pending |
+
+## Mandatory handoff rule
+Every development session/sprint must end with a copy-paste continuation prompt for the next ChatGPT session. The prompt must also be maintained in `PROJECT_STATE.md` and `docs/CHATGPT_HANDOFF.md`. This is a project acceptance requirement.
