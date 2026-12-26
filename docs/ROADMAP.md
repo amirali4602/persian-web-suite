@@ -18,4 +18,4 @@
 7. Delivery: documentation, demo data, deployment guides, releases and portfolio presentation.
 
 ## Definition of done
-Automated checks pass on the exact PR head SHA; UI is Persian-first, RTL-correct, responsive and accessible; implementation is checked against the app's approved Figma; docs and manual acceptance steps are updated. Never merge without explicit user approval.
+Automated checks pass on the exact PR head SHA; UI is Persian-first, RTL-correct, responsive and accessible; implementation is checked against the app's approved Figma; docs and manual acceptance steps are updated. Every session closes with a copy-paste next-session prompt saved in repository docs. Never merge without explicit user approval.
