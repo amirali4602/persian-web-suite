@@ -1,6 +1,7 @@
 # رویدادینو — Figma Design File
 
 **Figma connection:** Authenticated.  
+**File status:** Not verified — canonical URL/key verification pending.  
 **Canonical URL:** Pending verification. **File key:** Pending verification.  
 **Editable file existence:** Unverified. **Page/layer inspection:** Not performed.
 
