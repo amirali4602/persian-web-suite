@@ -95,7 +95,7 @@ Next ordered tasks:
 4. Review dependency audit results and fix or justify findings.
 5. Add frontend tests and Playwright smoke journeys for all apps.
 6. Defer visual/manual acceptance and Figma-to-implementation visual review until late QA/polish sprints; the user will review then.
-7. Update docs, verify CI against exact final PR head, and ask user approval before any merge.
+7. Update docs and verify CI against the exact final PR head. ChatGPT is authorized to merge automatically when review is clean, CI passes on the exact head, and GitHub confirms the PR is conflict-free; otherwise fix blockers first.
 
 At the end of every session, update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md; update docs/PROJECT_CONTEXT.md if decisions change; provide a complete ready-to-copy next-session prompt and save it in the repository. Merge policy: ChatGPT may merge a PR automatically after reviewing its changes and confirming that the exact current head has passing CI, is conflict-free, and has no unresolved risks. Never merge a failing, stale, draft, conflicted, or unverified PR. Visual/manual acceptance is deferred to late QA/polish sprints for user review.
 ```
