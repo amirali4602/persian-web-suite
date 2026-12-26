@@ -21,3 +21,7 @@
 
 ## Mandatory handoff rule
 Every development session/sprint must end with a copy-paste continuation prompt for the next ChatGPT session. The prompt must also be maintained in `PROJECT_STATE.md` and `docs/CHATGPT_HANDOFF.md`. This is a project acceptance requirement.
+
+
+## Required reading for next session
+Read `docs/PROJECT_CONTEXT.md` for full app-by-app scope, technical constraints, Figma deliverables, workflow expectations and acceptance criteria. Read `PROJECT_STATE.md` and `docs/CHATGPT_HANDOFF.md` for the latest verified state and next-session prompt.
