@@ -1,6 +1,7 @@
 # چاشنی — Figma Design File
 
 **Figma integration:** Account connection verified.  
+**File status:** Not verified — canonical URL/key verification pending.  
 **Canonical URL:** Pending verification.  
 **File key:** Pending verification.  
 **Editable file existence:** Not verified.  
