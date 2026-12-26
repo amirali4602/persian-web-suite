@@ -57,7 +57,7 @@ Figma account/team access is connected, but canonical URLs/keys for the five pre
 3. Add Docker Compose and documented simultaneous local run commands.
 4. Review npm audit findings across all five backend dependencies and remediate/justify; café backend install reported 4 high-severity findings.
 5. Add frontend tests and Playwright smoke coverage.
-6. Perform visual/manual acceptance with the user.
+6. Defer visual/manual acceptance and Figma-to-implementation visual review until late QA/polish sprints; the user will review all five apps then.
 7. Update docs and CI on the exact final PR head before automatic merge eligibility review.
 
 ## Mandatory closeout
