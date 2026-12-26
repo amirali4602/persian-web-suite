@@ -22,6 +22,8 @@ model CafeTable {
 }
 model CafeMenuItem {
   id          String  @id @default(cuid())
+  cafeId      String?
+  cafe        Cafe?   @relation(fields: [cafeId], references: [id])
   name        String
   category    String
   price       Int
