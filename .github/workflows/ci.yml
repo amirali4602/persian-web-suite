@@ -91,6 +91,11 @@ jobs:
           node-version: 22
       - name: Install Playwright
         run: npm install
+      - name: Install all five frontend dependencies
+        run: |
+          for app in restaurant cafe bookstore fashion events; do
+            npm --prefix apps/$app/frontend install
+          done
       - name: Audit root tooling dependencies
         run: npm audit --audit-level=high
       - name: Install Chromium
