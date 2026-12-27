@@ -1,3 +1,95 @@
+## Latest user instruction and live continuation — 2026-12-27
+
+**The user has explicitly approved continuing with the existing designs. Do not inspect, edit, redesign, or retry Figma in the current development phase.** Keep all five current Figma designs as-is. Figma is not a blocker to engineering progress. Preserve the existing five distinct app identities and Persian RTL implementation. Revisit design only if the user explicitly asks or during later implementation QA.
+
+### Verified repository state
+- Main SHA: `52476cd4e0c316ea871ed23a051893b89b03b4be`.
+- Main CI run [52158106207](https://github.com/amirali4602/persian-web-suite/actions/runs/52158106207) completed successfully: 7/7 jobs on that exact SHA.
+- PR #31 is the documentation-state PR on `docs/live-state-figma-rate-limit-followup`. Its previous exact head `453c21d2f567447843b85680bc209d53db99babd` passed all 7 jobs in [run 52158497897](https://github.com/amirali4602/persian-web-suite/actions/runs/52158497897), but the branch is being updated to correct stale Figma-priority instructions. Recheck the new exact head and CI before merge.
+- PR #31 is open, non-draft, GitHub mergeable=true; no review submissions or review threads were present at the previous check.
+- Issue #2 remains open. Do not treat Figma rate limits as a reason to stop backend/frontend engineering.
+
+### Current product and sprint state
+- Sprint 1 engineering foundation is complete.
+- Sprint 2 customer-facing prototypes for all five independent apps are complete.
+- Sprint 3 domain workflows and persistence are in progress.
+- Chashni has seeded restaurant/menu catalogue APIs and a persisted reservation endpoint integrated into its frontend.
+- Chashni basket/orders remain in-memory. Reservation capacity and overlapping-time conflict protection are not implemented.
+- Cafe Negar, Ketabkhane, Pooshak and Roydadino remain frontend prototypes pending their independent backend/domain slices.
+
+### Next engineering task — Chashni reservation capacity and overlap protection
+Inspect the current schema, server, test doubles, migration strategy and CI workflow before implementation. Current `Branch` has no reservation-capacity or booking-duration fields. Current reservation POST validates guest name, future start time and party size 1–20, then creates unconditionally. The PostgreSQL integration test currently verifies only one successful reservation.
+
+Implement a clear, documented branch-level capacity policy and reservation duration; enforce overlapping reservation occupancy safely under concurrent requests (transaction/locking or an equivalently safe PostgreSQL approach). Define which reservation statuses consume capacity. Return a stable conflict response (HTTP 409) when a request would exceed capacity. Add database migration/schema updates and meaningful tests for capacity reached, partial overlap, non-overlapping boundaries, cancelled/non-capacity-consuming reservations, and concurrent booking attempts. Keep API behavior and customer UI error states aligned. Do not assume a local database is available; use exact-head GitHub Actions for validation.
+
+### Working agreement
+- JavaScript ES modules only; five independent app domains, schemas, APIs, UIs and tests.
+- Use focused branches and PRs. Verify every required GitHub Actions job against the exact latest PR head SHA.
+- Automatic merge is authorized only when exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and the PR is non-draft and not stale.
+- Update `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `docs/SPRINT_STATUS.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `CONTRIBUTING.md` after meaningful milestones.
+- Never claim unverified Figma changes or visual acceptance. User has approved continuing with existing designs; do not make design changes.
+- Every development session must end with a complete ready-to-copy continuation prompt.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER'S CURRENT INSTRUCTION
+- Continue with the existing five designs. Do not call Figma, inspect files, edit layers or redesign anything unless the user explicitly asks later.
+- Keep the five apps independent, Persian-first and RTL.
+- Continue Sprint 3 engineering; do not pause development because of Figma access limits.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live GitHub main SHA, open PRs, issues, branches and Actions.
+2. Verify all PR checks against the exact latest head SHA; never rely on prior hashes.
+3. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
+4. Inspect the Chashni Prisma schema, server routes, reservation tests, migration approach and CI workflow before coding.
+
+LATEST VERIFIED SNAPSHOT (refresh before use)
+- Main SHA: 52476cd4e0c316ea871ed23a051893b89b03b4be.
+- Main Actions run 52158106207 passed all 7 jobs on that exact SHA.
+- PR #31 documentation branch: docs/live-state-figma-rate-limit-followup. Previous head 453c21d2f567447843b85680bc209d53db99babd had 7/7 passing in run 52158497897; this branch is being updated, so refresh its new head and rerun/check exact-head CI before merge.
+- Previous PR #31 state: open, non-draft, mergeable; no reviews or unresolved threads.
+- Issue #2 remains open.
+
+CURRENT SPRINT STATE
+- Sprint 1 engineering foundation: complete.
+- Sprint 2 customer-facing prototypes: complete for Chashni, Cafe Negar, Ketabkhane, Pooshak and Roydadino.
+- Sprint 3 domain workflows/persistence: in progress.
+- Chashni has seeded restaurant/menu APIs and a persisted reservation endpoint connected to the frontend.
+- Chashni basket/order persistence is not implemented.
+- Reservation capacity and overlapping-time conflict checks are not implemented.
+- Other four apps still need their own independent backend/domain workflows.
+
+NEXT TASK
+Implement branch-level reservation capacity and safe overlapping-time reservation checks for Chashni:
+1. Inspect current Prisma schema, route, all tests/test doubles, migration and CI setup.
+2. Define branch capacity, reservation duration and status semantics explicitly.
+3. Enforce occupancy for overlapping reservations in a concurrency-safe PostgreSQL transaction/locking strategy.
+4. Return a stable HTTP 409 conflict response when capacity would be exceeded.
+5. Add migration and unit/API/PostgreSQL integration tests: full capacity, partial overlap, non-overlap boundary, cancelled reservations, invalid capacity/configuration and concurrent submissions.
+6. Ensure frontend handles conflict errors clearly.
+7. Run relevant checks and verify all seven CI jobs against the exact PR head SHA.
+8. Update all seven project state/handoff docs and this continuation prompt.
+9. Merge only when exact-head CI passes, reviews/threads are clean, GitHub says mergeable, and PR is non-draft/non-stale.
+
+THEN
+- Persist Chashni orders/checkout.
+- Continue with independent backend/domain workflows for Cafe Negar, Ketabkhane, Pooshak and Roydadino.
+- Keep payments, authentication, notifications and production claims scoped to evidence and later sprints.
+
+WORKING AGREEMENT
+- JavaScript ES modules only; no TypeScript.
+- No shared business UI/domain abstractions across apps.
+- GitHub Actions is the validation source when local tooling is unavailable.
+- Never report tests passed without exact-SHA workflow evidence.
+- Never merge failing, stale, conflicted, draft or unverified PRs.
+- Do not change Figma designs; user approved continuing with the current ones.
+- Always finish with a complete continuation prompt.
+```
+
 ## Authoritative next-session prompt
 
 ```text
