@@ -34,16 +34,11 @@ Never claim a file exists or is complete until canonical URL/key and actual page
 
 ## Current Figma access limitation
 
-The user supplied known existing file keys for all five apps; these are identifiers only and have not yet been independently verified. Figma metadata reads have been rejected by the Figma MCP Starter-plan tool-call limit, including a retry on 2026-12-27. No metadata, page inventory, screenshot or edits have been obtained. Do not ask the user to resend keys or URLs. Retry metadata access at the start of a continuation; when access returns, inspect and redesign the five existing files. Do not touch the older duplicate Chashni key `u2lA8s02kzQ5Iyl4Kmbdos`.
+The user supplied known keys for all five existing files, but these remain user-provided identifiers until metadata confirms them. A Figma session was created on 2026-12-27; the first metadata read was rejected by the Figma MCP Starter-plan tool-call limit. No metadata, page inventory, screenshot or edits were obtained. Do not ask the user to resend keys or URLs. Retry metadata access at the start of the next continuation. Do not touch the older duplicate Chashni key `u2lA8s02kzQ5Iyl4Kmbdos`.
 
-Known user-provided keys:
-- Chashni: `p1okJQINw7XaEWQQyMy4TV`
-- Cafe Negar: `jXA9ic3ahFlTrqxMU761C0`
-- Ketabkhane: `fa3m5wQe1LXHtM4I5NyiPy`
-- Pooshak: `gKseHyMiRuhn5mdkP9dwgd`
-- Roydadino: `ljgFHtRhlMkL9juzUbJXuU`
+Known keys: Chashni `p1okJQINw7XaEWQQyMy4TV`; Cafe Negar `jXA9ic3ahFlTrqxMU761C0`; Ketabkhane `fa3m5wQe1LXHtM4I5NyiPy`; Pooshak `gKseHyMiRuhn5mdkP9dwgd`; Roydadino `ljgFHtRhlMkL9juzUbJXuU`.
 
-Required distinct design directions: Chashni — photography-led restaurant editorial; Pooshak — bold fashion campaign/asymmetric grids; Ketabkhane — search/catalogue-first bookstore; Cafe Negar — warm minimal menu-focused café; Roydadino — dynamic event discovery/date navigation/varied event cards. Preserve Persian RTL, product identity and editable layers. Verify every change and record canonical links, page inventories, screenshots and gaps in each app's Figma README and link verified files from app READMEs.
+Distinct design directions: Chashni — photography-led restaurant editorial; Pooshak — bold fashion campaign/asymmetric grids; Ketabkhane — search/catalogue-first bookstore; Cafe Negar — warm minimal menu-focused café; Roydadino — dynamic event discovery/date navigation/varied event cards. Preserve Persian RTL, product identity and editable layers. Verify every change and record canonical links, page inventories, screenshots and gaps in each app's Figma README and link verified files from app READMEs.
 
 ## Sprint plan
 0. Foundation — completed.
@@ -66,11 +61,12 @@ Required distinct design directions: Chashni — photography-led restaurant edit
 
 ## Current GitHub snapshot (2026-12-27; always refresh)
 
-- Main: `4c465ba3cdf7566540eaf61d96091631e93f7afb`, PR #12 merge commit.
-- PR #11 merged at `c3db807ef46654b2baefa7fcc77c4237e60283fc`; exact head `fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202`; exact-head CI run 52026414056 passed all seven jobs.
-- PR #12 merged at `4c465ba3cdf7566540eaf61d96091631e93f7afb`; exact head `5a7d2fa2d6c57fb0f53e3817095f2fe781b696c1`; exact-head CI run 52030690615 passed all seven jobs.
-- Post-merge main CI run 52031018557 was still in progress on the exact main SHA at last check.
-- No open PRs; issue #1 closed; issue #2 open. Refresh all facts at each session start.
+- Main: `c57741f24a505a6034d354c35e643dfa4d2cc1a1`, PR #13 squash merge.
+- PR #13 merged from exact head `f7bc3221256a37faf328dc1ed814170d79afa014`; exact-head CI run 52031181546 passed all seven jobs.
+- Previous main run 52031018557 passed all seven jobs on `4c465ba3cdf7566540eaf61d96091631e93f7afb`.
+- New post-merge main CI was queued on `c57741f24a505a6034d354c35e643dfa4d2cc1a1`; refresh and verify all seven jobs before treating the merge SHA as validated.
+- No open PRs; issue #2 open; issue #1 closed. PR #11, #12 and #13 are merged.
+- Figma metadata remains blocked by the Starter-plan tool-call limit; no metadata/screenshots/edits were obtained.
 
 ## Working agreement
 - Refresh live GitHub state and exact-head Actions before every session.
