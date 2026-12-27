@@ -1,3 +1,35 @@
+## Latest user instruction and live continuation — 2026-12-27
+
+**The user has explicitly approved continuing with the existing designs. Do not inspect, edit, redesign, or retry Figma in the current development phase.** Keep all five current Figma designs as-is. Figma is not a blocker to engineering progress. Preserve the existing five distinct app identities and Persian RTL implementation. Revisit design only if the user explicitly asks or during later implementation QA.
+
+### Verified repository state
+- Main SHA: `52476cd4e0c316ea871ed23a051893b89b03b4be`.
+- Main CI run [52158106207](https://github.com/amirali4602/persian-web-suite/actions/runs/52158106207) completed successfully: 7/7 jobs on that exact SHA.
+- PR #31 is the documentation-state PR on `docs/live-state-figma-rate-limit-followup`. Its previous exact head `453c21d2f567447843b85680bc209d53db99babd` passed all 7 jobs in [run 52158497897](https://github.com/amirali4602/persian-web-suite/actions/runs/52158497897), but the branch is being updated to correct stale Figma-priority instructions. Recheck the new exact head and CI before merge.
+- PR #31 is open, non-draft, GitHub mergeable=true; no review submissions or review threads were present at the previous check.
+- Issue #2 remains open. Do not treat Figma rate limits as a reason to stop backend/frontend engineering.
+
+### Current product and sprint state
+- Sprint 1 engineering foundation is complete.
+- Sprint 2 customer-facing prototypes for all five independent apps are complete.
+- Sprint 3 domain workflows and persistence are in progress.
+- Chashni has seeded restaurant/menu catalogue APIs and a persisted reservation endpoint integrated into its frontend.
+- Chashni basket/orders remain in-memory. Reservation capacity and overlapping-time conflict protection are not implemented.
+- Cafe Negar, Ketabkhane, Pooshak and Roydadino remain frontend prototypes pending their independent backend/domain slices.
+
+### Next engineering task — Chashni reservation capacity and overlap protection
+Inspect the current schema, server, test doubles, migration strategy and CI workflow before implementation. Current `Branch` has no reservation-capacity or booking-duration fields. Current reservation POST validates guest name, future start time and party size 1–20, then creates unconditionally. The PostgreSQL integration test currently verifies only one successful reservation.
+
+Implement a clear, documented branch-level capacity policy and reservation duration; enforce overlapping reservation occupancy safely under concurrent requests (transaction/locking or an equivalently safe PostgreSQL approach). Define which reservation statuses consume capacity. Return a stable conflict response (HTTP 409) when a request would exceed capacity. Add database migration/schema updates and meaningful tests for capacity reached, partial overlap, non-overlapping boundaries, cancelled/non-capacity-consuming reservations, and concurrent booking attempts. Keep API behavior and customer UI error states aligned. Do not assume a local database is available; use exact-head GitHub Actions for validation.
+
+### Working agreement
+- JavaScript ES modules only; five independent app domains, schemas, APIs, UIs and tests.
+- Use focused branches and PRs. Verify every required GitHub Actions job against the exact latest PR head SHA.
+- Automatic merge is authorized only when exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and the PR is non-draft and not stale.
+- Update `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `docs/SPRINT_STATUS.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `CONTRIBUTING.md` after meaningful milestones.
+- Never claim unverified Figma changes or visual acceptance. User has approved continuing with existing designs; do not make design changes.
+- Every development session must end with a complete ready-to-copy continuation prompt.
+
 ## Live continuation update — 2026-12-27 19:15 UTC
 
 - Current main: `52476cd4e0c316ea871ed23a051893b89b03b4be`.
