@@ -36,7 +36,7 @@ describe("کتاب‌خانه catalogue", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "جزئیات کتاب در ستایش سایه‌ها" }));
     const dialog = screen.getByRole("dialog", { name: "در ستایش سایه‌ها" });
-    expect(within(dialog).getByText("جون‌ایچیرو تانیزاکی")).toBeInTheDocument();
+    expect(within(dialog).getByText(/جون‌ایچیرو تانیزاکی/)).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "افزودن به سبد" }));
     fireEvent.click(screen.getByRole("button", { name: /سبد خرید/ }));
     expect(screen.getByRole("dialog", { name: "سبد خرید" })).toHaveTextContent("در ستایش سایه‌ها");
@@ -45,7 +45,7 @@ describe("کتاب‌خانه catalogue", () => {
   it("saves a book to the reading list", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "افزودن باغ واژه‌ها به فهرست مطالعه" }));
-    fireEvent.click(screen.getByRole("button", { name: /فهرست مطالعه/ }));
+    fireEvent.click(screen.getByRole("button", { name: /فهرست مطالعه،/ }));
     expect(screen.getByRole("dialog", { name: "فهرست مطالعه" })).toHaveTextContent("باغ واژه‌ها");
   });
 
