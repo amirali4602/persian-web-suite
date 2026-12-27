@@ -61,15 +61,17 @@ test("restaurant reservation capacity handles overlap, boundaries, cancellation 
     assert.equal((await overlap.json()).error, "RESERVATION_CAPACITY_EXCEEDED");
 
     // The exact end boundary is not an overlap (half-open intervals).
-    const boundary = await postReservation(new Date(startsAt.getTime() + 90 * 60_000), 5);
+    const boundaryStart = new Date(startsAt.getTime() + 90 * 60_000);
+    const boundary = await postReservation(boundaryStart, 5);
     assert.equal(boundary.status, 201);
 
     // Cancelled reservations no longer consume capacity.
-    await prismaClient.reservation.updateMany({
-      where: { branchId, startsAt: boundary.status === 201 ? new Date(startsAt.getTime() + 90 * 60_000) : startsAt },
+    const cancelled = await prismaClient.reservation.updateMany({
+      where: { branchId, startsAt: boundaryStart },
       data: { status: "cancelled" }
     });
-    const afterCancellation = await postReservation(new Date(startsAt.getTime() + 90 * 60_000), 5, "مهمان پس از لغو");
+    assert.equal(cancelled.count, 1);
+    const afterCancellation = await postReservation(boundaryStart, 5, "مهمان پس از لغو");
     assert.equal(afterCancellation.status, 201);
 
     // Two simultaneous requests cannot jointly exceed the branch's five seats.
