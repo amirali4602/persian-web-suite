@@ -4,7 +4,16 @@ Repository: https://github.com/amirali4602/persian-web-suite
 
 Read `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `docs/SPRINT_STATUS.md`, `docs/ROADMAP.md` and `docs/ARCHITECTURE.md` before development. Inspect the latest merged repository state; never rely on stale hashes.
 
-## Latest verified GitHub state — 2026-12-27
+## Latest verified GitHub state — 2026-12-27 (refreshed after PR #13)
+
+- Main: `c57741f24a505a6034d354c35e643dfa4d2cc1a1` (PR #13 squash merge).
+- PR #13 merged from exact head `f7bc3221256a37faf328dc1ed814170d79afa014`; exact-head CI run [52031181546](https://github.com/amirali4602/persian-web-suite/actions/runs/52031181546) passed all seven jobs.
+- Previous main run [52031018557](https://github.com/amirali4602/persian-web-suite/actions/runs/52031018557) passed all seven jobs on previous main SHA `4c465ba3cdf7566540eaf61d96091631e93f7afb`.
+- New post-merge CI is queued on exact merge SHA `c57741f24a505a6034d354c35e643dfa4d2cc1a1`; refresh and verify all seven jobs.
+- No open PRs; issue #2 remains open; issue #1 is closed.
+- Figma metadata access was blocked again by the Starter-plan MCP call limit; no Figma evidence or edits were obtained.
+
+The earlier snapshot below is historical; the refreshed facts above are authoritative until the next live refresh.
 
 - Main: `4c465ba3cdf7566540eaf61d96091631e93f7afb` (PR #12 merge commit).
 - PR #11 merged at `c3db807ef46654b2baefa7fcc77c4237e60283fc`; exact head `fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202`; exact-head Actions run [52026414056](https://github.com/amirali4602/persian-web-suite/actions/runs/52026414056) passed all seven jobs.
@@ -90,54 +99,62 @@ Design directions:
 ## Ready-to-copy next-session prompt
 
 ```text
-Continue Persian Web Suite:
+Continue Persian Web Suite development:
 https://github.com/amirali4602/persian-web-suite
 
 MANDATORY FIRST ACTIONS
-1. Refresh live GitHub state: main SHA, open PRs, issues, branches, Actions and exact-head checks.
+1. Refresh live GitHub state: main SHA, open PRs, issues, branches, Actions and exact-head checks. Do not rely on this snapshot without rechecking.
 2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md and docs/ARCHITECTURE.md.
-3. Inspect the latest merged repository state and all five Figma READMEs.
-4. Retry Figma metadata access first. The last session hit the Starter-plan Figma MCP tool-call limit.
-5. Do not ask the user to resend file URLs or keys. Do not touch older duplicate Chashni file u2lA8s02kzQ5Iyl4Kmbdos.
+3. Inspect the latest merged repository state and all five app Figma READMEs.
+4. Retry Figma metadata access first. The previous attempt on 2026-12-27 was blocked by the Figma MCP Starter-plan tool-call limit. Do not ask the user to resend keys or URLs.
+5. Do not touch the older duplicate Chashni key u2lA8s02kzQ5Iyl4Kmbdos.
 
-LATEST VERIFIED STATE (recheck)
-- Main: 4c465ba3cdf7566540eaf61d96091631e93f7afb (PR #12 merge commit).
-- PR #11 merged at c3db807ef46654b2baefa7fcc77c4237e60283fc; head fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202; exact-head run 52026414056 passed all seven jobs.
-- PR #12 merged at 4c465ba3cdf7566540eaf61d96091631e93f7afb; head 5a7d2fa2d6c57fb0f53e3817095f2fe781b696c1; exact-head run 52030690615 passed all seven jobs.
-- Post-merge main run 52031018557 was still running on exact main SHA at last check.
-- No open PRs. Issue #2 remains open; issue #1 closed.
+LATEST VERIFIED GITHUB STATE (RECHECK)
+- Main: c57741f24a505a6034d354c35e643dfa4d2cc1a1 (PR #13 squash merge).
+- PR #13 merged: https://github.com/amirali4602/persian-web-suite/pull/13
+- PR #13 head: f7bc3221256a37faf328dc1ed814170d79afa014; exact-head Actions run 52031181546 passed all seven jobs.
+- PR #13 merge commit: c57741f24a505a6034d354c35e643dfa4d2cc1a1.
+- Prior main CI run 52031018557 passed all seven jobs on exact previous main SHA 4c465ba3cdf7566540eaf61d96091631e93f7afb.
+- New post-merge CI was queued on exact merge SHA c57741f24a505a6034d354c35e643dfa4d2cc1a1 at the last check; refresh it and verify all seven jobs before calling the merge commit CI-validated.
+- No open PRs; issue #2 remains open; issue #1 is closed.
+- PR #11 and #12 remain merged; refresh any further facts before relying on them.
 
-KNOWN FIGMA KEYS
+FIGMA FILES — USER-PROVIDED KEYS, NOT YET VERIFIED
 - Chashni: p1okJQINw7XaEWQQyMy4TV
 - Cafe Negar: jXA9ic3ahFlTrqxMU761C0
 - Ketabkhane: fa3m5wQe1LXHtM4I5NyiPy
 - Pooshak: gKseHyMiRuhn5mdkP9dwgd
 - Roydadino: ljgFHtRhlMkL9juzUbJXuU
-These are user-provided identifiers; metadata still needs verification.
+Do not touch duplicate Chashni key u2lA8s02kzQ5Iyl4Kmbdos. The Figma MCP Starter-plan call limit blocked metadata access again on 2026-12-27. No metadata, page inventory, screenshot or edit was obtained. Do not claim inspection or redesign.
 
 FIGMA DESIGN DIRECTIONS
-- Chashni: photography-led restaurant editorial.
+- Chashni: photography-led restaurant editorial layout.
 - Pooshak: bold fashion campaign and asymmetric grids.
-- Ketabkhane: search/catalogue-first bookstore.
-- Cafe Negar: minimal, warm, menu-focused café.
+- Ketabkhane: search/catalogue-first bookstore layout.
+- Cafe Negar: minimal, warm, menu-focused café layout.
 - Roydadino: dynamic event discovery, date navigation and varied event cards.
-Make layouts genuinely distinct; vary header proportions, hierarchy, grids, carousel counts, navigation and image treatments. Preserve Persian RTL, identity and editable layers.
+Make layouts genuinely distinct: vary header proportions, page hierarchy, grids, carousel counts, navigation and image treatments. Preserve Persian RTL, app identity and editable Figma layers.
 
-WHEN ACCESS RETURNS
-- Inspect metadata/screenshots for all five existing files.
-- Redesign, then verify the edits.
-- Update all five Figma READMEs with verified canonical links, file keys, page inventories, actual design coverage and gaps; link them from app READMEs.
-- Do not claim edits unless verified by Figma results.
+WHEN FIGMA ACCESS RETURNS
+1. Inspect metadata and screenshots for all five existing files.
+2. Redesign each file; do not recolor a shared template or create duplicates.
+3. Verify structural and visual results with Figma evidence.
+4. Update all five Figma READMEs with verified canonical links, page inventories, actual coverage and gaps; link verified files from app READMEs.
+5. Never claim edits without successful Figma evidence.
 
-REMAINING WORK
-- Finish Figma work and documentation.
-- Review Sprint 1 acceptance; close issue #2 only when all hard gates pass.
-- Then begin Sprint 2 customer journeys.
+REMAINING SPRINT 1
+- Finish the five Figma inspections and distinct redesigns.
+- Review all hard acceptance criteria and engineering gaps.
+- Close issue #2 only when every required gate passes.
+- The user performs final visual/manual acceptance of all five apps together; do not perform it on their behalf.
+- Start Sprint 2 customer journeys only after Sprint 1 is accepted.
 
 WORKING AGREEMENT
-- Focused branches and PRs.
-- Auto-merge only with exact-head passing CI, clean reviews, no unresolved threads/material risks, mergeability and non-draft/non-stale status.
-- Do not perform visual/manual acceptance on the user's behalf.
+- JavaScript ES modules only.
+- Five independent Persian-first apps; no shared business UI/domain abstractions.
+- Use focused branches and PRs.
+- Use GitHub Actions for validation and verify checks against exact commit SHAs.
+- Automatic merging is authorized only when latest exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and the PR is not draft or stale.
 - Update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md after meaningful work.
 - Always finish with a complete next-session prompt.
 ```
