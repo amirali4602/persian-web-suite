@@ -4,7 +4,7 @@ QR table menus, mobile ordering, configurable drinks/extras, barista queue, tabl
 
 Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests and docs. No imports from other app domains.
 
-**Design:** [Figma handoff](design/figma/README.md).
+**Design:** [Open Figma design](https://www.figma.com/file/jXA9ic3ahFlTrqxMU761C0/Persian-Web-Suite-%E2%80%94-Cafe-Negar-Caf%C3%A9) · [Design audit and implementation handoff](design/figma/README.md).
 
 ## Sprint 2 customer prototype
 

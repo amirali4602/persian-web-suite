@@ -4,7 +4,7 @@ Editorial collections, product galleries, size/color variants, cart/checkout, ca
 
 Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests and docs. No imports from other app domains.
 
-**Design:** [Figma handoff](design/figma/README.md).
+**Design:** [Open Figma design](https://www.figma.com/file/gKseHyMiRuhn5mdkP9dwgd/Persian-Web-Suite-%E2%80%94-Pooshak-Fashion) · [Design audit and implementation handoff](design/figma/README.md).
 
 ## Sprint 2 customer prototype
 

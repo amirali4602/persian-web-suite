@@ -4,13 +4,13 @@ A monorepo containing five independent, Persian-first, RTL web applications buil
 
 ## Applications
 
-| Application | Concept | Frontend | API |
+| Application | Concept | Frontend | API | Figma |
 |---|---|---:|---:|
-| Restaurant (چاشنی) | Restaurant ordering and management | 5173 | 41001 |
-| Café (کافه‌نگار) | QR-first café experience | 5174 | 41002 |
-| Bookstore (کتاب‌خانه) | Online bookstore | 5175 | 41003 |
-| Fashion (پوشاک) | Fashion commerce | 5176 | 41004 |
-| Events (رویدادینو) | Events and ticketing | 5177 | 41005 |
+| Restaurant (چاشنی) | Restaurant ordering and management | 5173 | 41001 | [Design](https://www.figma.com/file/p1okJQINw7XaEWQQyMy4TV/Persian-Web-Suite-%E2%80%94-Chashni-Restaurant) |
+| Café (کافه‌نگار) | QR-first café experience | 5174 | 41002 | [Design](https://www.figma.com/file/jXA9ic3ahFlTrqxMU761C0/Persian-Web-Suite-%E2%80%94-Cafe-Negar-Caf%C3%A9) |
+| Bookstore (کتاب‌خانه) | Online bookstore | 5175 | 41003 | [Design](https://www.figma.com/file/fa3m5wQe1LXHtM4I5NyiPy/Persian-Web-Suite-%E2%80%94-Ketabkhane-Bookstore) |
+| Fashion (پوشاک) | Fashion commerce | 5176 | 41004 | [Design](https://www.figma.com/file/gKseHyMiRuhn5mdkP9dwgd/Persian-Web-Suite-%E2%80%94-Pooshak-Fashion) |
+| Events (رویدادینو) | Events and ticketing | 5177 | 41005 | [Design](https://www.figma.com/file/ljgFHtRhlMkL9juzUbJXuU/Persian-Web-Suite-%E2%80%94-Roydadino-Events) |
 
 ## Engineering principles
 
@@ -73,7 +73,7 @@ The current Sprint 1 foundation includes starter landing pages, API liveness and
 
 ## Project status
 
-Sprint 1 foundations are under development. See [PROJECT_STATE.md](PROJECT_STATE.md), [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md), [docs/SPRINT_STATUS.md](docs/SPRINT_STATUS.md), and [the ChatGPT handoff](docs/CHATGPT_HANDOFF.md).
+Sprint 1 engineering foundations are complete. Five Figma file identities and canonical URLs are metadata-verified; page/layer inspection, redesign, visual verification and user acceptance remain open. See [PROJECT_STATE.md](PROJECT_STATE.md), [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md), [docs/SPRINT_STATUS.md](docs/SPRINT_STATUS.md), and [the ChatGPT handoff](docs/CHATGPT_HANDOFF.md).
 
 ## License
 
