@@ -1,23 +1,36 @@
 # رویدادینو — Figma Design File
 
-**Known file key:** `ljgFHtRhlMkL9juzUbJXuU` (provided by the user; metadata not yet independently verified).  
-**Canonical URL:** Pending verification.  
-**File status:** Pending verification — the user supplied a known key; editability, metadata and contents are not yet independently verified.  
-**Last access attempt:** 2026-12-27; metadata read blocked by Figma MCP Starter-plan tool-call limit.
-
-## Required pages and coverage to inspect
-Cover/brand; discovery/search IA; desktop event listing/detail; mobile discovery; date navigation; seat selection; ticket checkout; QR ticket; attendee check-in; organizer dashboard; design system; RTL/accessibility/responsive annotations.
+**Canonical Figma Design URL:** https://www.figma.com/file/ljgFHtRhlMkL9juzUbJXuU/Persian-Web-Suite-%E2%80%94-Roydadino-Events  
+**File key:** `ljgFHtRhlMkL9juzUbJXuU`  
+**Verified file name:** Persian Web Suite — Roydadino | Events  
+**Metadata verification:** 2026-12-27; Composio Figma metadata read succeeded.  
+**Owner role:** owner · **Editor type:** figma · **Link access:** view  
+**Last touched:** 2026-12-26 23:33:16 UTC · **Figma version:** `2437384161395962264`  
+**Canvas/page/layer verification:** BLOCKED — Composio file-tree requests returned HTTP 429; native Figma MCP reports the Starter-plan tool-call limit.  
+**Design status:** File identity and canonical URL verified. Page/layer coverage, editable structure, responsive states and visual quality remain unverified. No redesign or canvas edit has been completed.
 
 ## Required redesign direction
-Dynamic event discovery with date navigation and varied event cards. Create an energetic discovery surface with date-led browsing, changing card proportions and strong event imagery; distinguish event categories and ticket availability clearly. Avoid a static ecommerce catalogue or recolored shared template.
+
+Dynamic event discovery: date navigation, varied event-card proportions, strong imagery and clear availability.
+
+Preserve Persian RTL, the app's identity and genuinely editable layers. Do not use a shared recolored template.
+
+## Required coverage to inspect
+
+Brand; discovery/search; desktop/mobile event listings; date navigation; event detail; venue/seat selection; ticket checkout; QR ticket; check-in; organizer dashboard; design system; RTL/responsive/accessibility.
 
 ## Verification checklist
-- [ ] Retry metadata and screenshot access when Figma tool quota is available.
-- [ ] Confirm canonical editable URL, file key and actual pages/layers.
-- [ ] Record present/missing discovery/date navigation, event detail, seat selection, ticket checkout, QR ticket, check-in, organizer dashboard, desktop/mobile, design system, RTL, responsive and accessibility coverage.
-- [ ] Redesign and verify dynamic date navigation, varied event cards, visual hierarchy and editable layers.
-- [ ] Link verified file from `apps/events/README.md`.
-- [ ] Do not claim design completion until required content is verified; user performs final visual acceptance of all five apps together.
 
-## Session note — 2026-12-27
-User supplied the known key above. A Figma session was created for the task; the metadata retry was rejected by the Starter-plan tool-call limit. No screenshot, page inventory or edit was returned. No changes are claimed.
+- [x] Verify file identity, key, canonical URL, owner role and Design editor type.
+- [ ] Inspect all pages and relevant frames/layer hierarchy.
+- [ ] Capture and visually inspect desktop and mobile screenshots.
+- [ ] Record present/missing journeys and actual coverage.
+- [ ] Verify RTL, responsive states, accessibility and app-specific design tokens/components.
+- [ ] Redesign to meet the direction above while preserving editable layers.
+- [ ] Re-render and verify structural and visual results.
+- [ ] Obtain user's final visual acceptance of all five apps together.
+
+## Current access blocker — 2026-12-27
+
+Metadata access recovered and all five canonical file identities were verified. Subsequent Composio file-tree calls returned HTTP 429 for all five; native Figma MCP also reports its Starter-plan tool-call limit. Stop further retries while rate-limited. No screenshot was visually inspected and no canvas edits were made. Do not mark this design complete.
+
