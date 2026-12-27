@@ -6,13 +6,11 @@ Read `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `
 
 ## Latest verified GitHub state — 2026-12-27
 
-- Main / PR #11 merge commit: `c3db807ef46654b2baefa7fcc77c4237e60283fc`.
-- PR #11 merged: https://github.com/amirali4602/persian-web-suite/pull/11
-- PR #11 branch: `test/sprint-01-readiness-failure-coverage`; exact head: `fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202`.
-- PR #11 exact-head Actions run [52026414056](https://github.com/amirali4602/persian-web-suite/actions/runs/52026414056): all seven jobs passed.
-- Post-merge main Actions run [52030086573](https://github.com/amirali4602/persian-web-suite/actions/runs/52030086573): success on exact main SHA; all seven jobs passed.
+- Main: `4c465ba3cdf7566540eaf61d96091631e93f7afb` (PR #12 merge commit).
+- PR #11 merged at `c3db807ef46654b2baefa7fcc77c4237e60283fc`; exact head `fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202`; exact-head Actions run [52026414056](https://github.com/amirali4602/persian-web-suite/actions/runs/52026414056) passed all seven jobs.
+- PR #12 merged at `4c465ba3cdf7566540eaf61d96091631e93f7afb`; exact head `5a7d2fa2d6c57fb0f53e3817095f2fe781b696c1`; exact-head Actions run [52030690615](https://github.com/amirali4602/persian-web-suite/actions/runs/52030690615) passed all seven jobs.
+- Post-merge main Actions run [52031018557](https://github.com/amirali4602/persian-web-suite/actions/runs/52031018557) is running on exact main SHA; six app/Playwright jobs were still in progress at last check.
 - No open PRs. Issue #1 closed; issue #2 remains open.
-- PR #11 added five DB-independent tests proving readiness returns HTTP 503 with `not_ready` / `disconnected` when Prisma queries reject, while liveness remains HTTP 200.
 - Recheck all state at session start.
 
 ## Product and engineering requirements
@@ -103,10 +101,10 @@ MANDATORY FIRST ACTIONS
 5. Do not ask the user to resend file URLs or keys. Do not touch older duplicate Chashni file u2lA8s02kzQ5Iyl4Kmbdos.
 
 LATEST VERIFIED STATE (recheck)
-- Main: c3db807ef46654b2baefa7fcc77c4237e60283fc.
-- PR #11 merged at c3db807ef46654b2baefa7fcc77c4237e60283fc; PR head fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202.
-- PR #11 exact-head run 52026414056 passed all seven jobs.
-- Post-merge main run 52030086573 passed all seven jobs on exact main SHA.
+- Main: 4c465ba3cdf7566540eaf61d96091631e93f7afb (PR #12 merge commit).
+- PR #11 merged at c3db807ef46654b2baefa7fcc77c4237e60283fc; head fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202; exact-head run 52026414056 passed all seven jobs.
+- PR #12 merged at 4c465ba3cdf7566540eaf61d96091631e93f7afb; head 5a7d2fa2d6c57fb0f53e3817095f2fe781b696c1; exact-head run 52030690615 passed all seven jobs.
+- Post-merge main run 52031018557 was still running on exact main SHA at last check.
 - No open PRs. Issue #2 remains open; issue #1 closed.
 
 KNOWN FIGMA KEYS
