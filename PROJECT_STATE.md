@@ -97,18 +97,16 @@ Do not touch the older duplicate Chashni file `u2lA8s02kzQ5Iyl4Kmbdos`.
 - Pooshak PR #21: campaign/collections, product search, size/color variants, SKU/stock, wishlist, basket and demo checkout; seven interaction tests.
 - Roydadino PR #22: Persian date navigation, event search/categories, favorites, ticket type/quantity, basket and demo checkout; seven interaction tests.
 - All five exact-head PR runs passed all seven repository jobs, including the five-app Playwright smoke suite. PR #18 stabilized multi-app API startup.
-- These remain frontend-only prototypes; API persistence and real integrations are Sprint 3 work.
-- Next: Sprint 3 domain workflows and persistence, beginning with a focused Chashni API/database vertical slice.
+- All five frontend customer experiences are implemented; their sample data and customer actions remain in-memory until their Sprint 3 backend slices are delivered.
 
-- Sprint 2 is in progress by explicit user direction to continue using the existing five designs and defer major Figma changes until later.
-- PR #15 delivered Chashni's first interactive customer-facing frontend slice: restaurant search, category filters, restaurant/menu dialogs, in-memory basket quantity controls and a demo reservation form.
-- Five Chashni interaction tests were added. Exact-head PR CI run 52113841395 passed all seven jobs, including the restaurant frontend/API/Prisma job and five-app Playwright smoke tests.
-- The current Chashni sample data, basket and reservation are frontend-only prototypes. API persistence, payment and real reservation integration remain future work.
-- PR #17 adds Cafe Negar QR-table identification, searchable/filterable menu, drink customization (size/milk/sweetness/extras), live pricing, in-memory table basket and demo barista confirmation. Five interaction tests passed in exact-head run 52114918609.
-- PR #18 stabilizes root multi-app startup by using backend `start` scripts instead of watch-mode `dev` scripts; exact-head run 52114850755 and post-merge main run 52115327285 passed all seven jobs.
-- PR #19 adds Ketabkhane's title/author/publisher/subject search, genre filters, sorting, book details, wishlist, in-memory basket and demo checkout. Seven interaction tests passed in exact-head run 52115929168.
-- All three customer journeys remain frontend-only prototypes; no API persistence, live reservation/POS integration, inventory reservation, payment or shipping is claimed.
-- Next focused customer journey: Pooshak fashion collections and product variants, then Roydadino event discovery and ticket selection in independent branches/PRs.
+## Sprint 3 progress — in progress
+
+- PR #24 adds a Restaurant-to-MenuItem relation, database-backed restaurant list/detail endpoints and validated reservation creation.
+- A real PostgreSQL integration test creates a temporary restaurant, branch, menu item and reservation, verifies persistence and cleans up.
+- CI now runs Prisma db push for each isolated app schema before database integration tests.
+- Exact-head PR #24 run 52119189718 and post-merge main run 52119449506 passed all seven jobs.
+- Next: add deterministic Chashni seed data and connect its frontend catalogue/menu and reservation form to the new API, with frontend/API integration tests.
+- Reservation capacity/conflict checks, authentication, order persistence, payment and notifications remain future work. Then implement independent backend slices for Cafe Negar, Ketabkhane, Pooshak and Roydadino.
 
 ## Remaining Sprint 1 acceptance
 
