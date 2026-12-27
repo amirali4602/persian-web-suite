@@ -109,30 +109,69 @@ export function createApp({ prismaClient = prisma } = {}) {
     }
 
     try {
-      const branch = await prismaClient.branch.findUnique({
-        where: { id: req.params.branchId },
-        select: { id: true }
-      });
-      if (!branch) return res.status(404).json({ error: "BRANCH_NOT_FOUND" });
+      const result = await prismaClient.$transaction(async (tx) => {
+        // Serialize reservation decisions per branch. The following aggregate runs
+        // after any previous holder commits, preventing concurrent overbooking.
+        const lockedBranches = await tx.$queryRaw`SELECT "id" FROM "Branch" WHERE "id" = ${req.params.branchId} FOR UPDATE`;
+        if (lockedBranches.length === 0) return { notFound: true };
 
-      const reservation = await prismaClient.reservation.create({
-        data: {
-          branchId: branch.id,
-          guestName,
-          startsAt,
-          partySize
-        },
-        select: {
-          id: true,
-          branchId: true,
-          guestName: true,
-          startsAt: true,
-          partySize: true,
-          status: true,
-          createdAt: true
+        const branch = await tx.branch.findUnique({
+          where: { id: req.params.branchId },
+          select: { id: true, reservationCapacity: true, reservationDurationMinutes: true }
+        });
+        if (!branch) return { notFound: true };
+
+        if (
+          !Number.isInteger(branch.reservationCapacity) || branch.reservationCapacity < 1 ||
+          !Number.isInteger(branch.reservationDurationMinutes) || branch.reservationDurationMinutes < 1
+        ) {
+          throw new Error("Invalid branch reservation configuration");
         }
+
+        const durationMs = branch.reservationDurationMinutes * 60_000;
+        const lowerBound = new Date(startsAt.getTime() - durationMs);
+        const upperBound = new Date(startsAt.getTime() + durationMs);
+        const occupied = await tx.reservation.aggregate({
+          where: {
+            branchId: branch.id,
+            status: { not: "cancelled" },
+            startsAt: { gt: lowerBound, lt: upperBound }
+          },
+          _sum: { partySize: true }
+        });
+        const occupiedPartySize = occupied._sum.partySize ?? 0;
+        if (occupiedPartySize + partySize > branch.reservationCapacity) {
+          return { capacityExceeded: true };
+        }
+
+        const reservation = await tx.reservation.create({
+          data: {
+            branchId: branch.id,
+            guestName,
+            startsAt,
+            partySize
+          },
+          select: {
+            id: true,
+            branchId: true,
+            guestName: true,
+            startsAt: true,
+            partySize: true,
+            status: true,
+            createdAt: true
+          }
+        });
+        return { reservation };
       });
-      return res.status(201).json({ data: reservation });
+
+      if (result.notFound) return res.status(404).json({ error: "BRANCH_NOT_FOUND" });
+      if (result.capacityExceeded) {
+        return res.status(409).json({
+          error: "RESERVATION_CAPACITY_EXCEEDED",
+          message: "در این بازه ظرفیت کافی برای این تعداد مهمان باقی نمانده است."
+        });
+      }
+      return res.status(201).json({ data: result.reservation });
     } catch (error) {
       console.error("restaurant reservation creation failed:", error);
       return res.status(500).json({ error: "INTERNAL_ERROR" });
