@@ -13,10 +13,10 @@
 
 ## Verified GitHub snapshot — 2026-12-27
 
-- Main / PR #11 merge commit: `c3db807ef46654b2baefa7fcc77c4237e60283fc`.
-- PR #11 merged: [#11](https://github.com/amirali4602/persian-web-suite/pull/11), branch `test/sprint-01-readiness-failure-coverage`, exact head `fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202`.
-- PR #11 exact-head CI [52026414056](https://github.com/amirali4602/persian-web-suite/actions/runs/52026414056): all seven jobs passed.
-- Post-merge main CI [52030086573](https://github.com/amirali4602/persian-web-suite/actions/runs/52030086573): success on exact main SHA; all seven jobs passed.
+- Main: `4c465ba3cdf7566540eaf61d96091631e93f7afb` (PR #12 merge commit).
+- PR #11 merged; exact head `fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202`; exact-head CI [52026414056](https://github.com/amirali4602/persian-web-suite/actions/runs/52026414056) passed all seven jobs.
+- PR #12 merged; exact head `5a7d2fa2d6c57fb0f53e3817095f2fe781b696c1`; exact-head CI [52030690615](https://github.com/amirali4602/persian-web-suite/actions/runs/52030690615) passed all seven jobs.
+- Post-merge main CI [52031018557](https://github.com/amirali4602/persian-web-suite/actions/runs/52031018557) was running on exact main SHA at last check.
 - No open PRs; issue #1 closed; issue #2 open. Refresh before relying on this snapshot.
 
 ## Sprint 1 implementation evidence
