@@ -129,7 +129,9 @@ function App() {
     } catch (error) {
       setReservationError(error.status === 400
         ? "اطلاعات رزرو معتبر نیست؛ تاریخ آینده و تعداد مهمان را بررسی کن."
-        : messageForError(error));
+        : error.status === 409
+          ? "ظرفیت این بازه تکمیل شده است؛ لطفاً ساعت دیگری را انتخاب کن."
+          : messageForError(error));
     } finally {
       setReservationSubmitting(false);
     }
