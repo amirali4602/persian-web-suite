@@ -81,7 +81,7 @@ test("restaurant detail includes only available menu items", async () => {
 });
 
 test("reservation validation rejects invalid dates, names and party sizes", async () => {
-  const client = { branch: { findUnique: async () => { throw new Error("must not query invalid input"); } } };
+  const client = { $transaction: async () => { throw new Error("must not start a transaction for invalid input"); } };
   await withServer(async (base) => {
     const response = await fetch(base + "/api/v1/branches/branch-1/reservations", {
       method: "POST",
@@ -95,7 +95,7 @@ test("reservation validation rejects invalid dates, names and party sizes", asyn
 });
 
 test("reservation creation returns 404 for an unknown branch", async () => {
-  const client = { branch: { findUnique: async () => null } };
+  const client = { $transaction: async (run) => run({ $queryRaw: async () => [], branch: { findUnique: async () => null } }) };
   await withServer(async (base) => {
     const response = await fetch(base + "/api/v1/branches/missing/reservations", {
       method: "POST",
@@ -109,8 +109,14 @@ test("reservation creation returns 404 for an unknown branch", async () => {
 
 test("reservation creation persists a validated reservation", async () => {
   const client = {
-    branch: { findUnique: async ({ where }) => ({ id: where.id }) },
-    reservation: { create: async ({ data }) => ({ id: "reservation-1", ...data, status: "pending" }) }
+    $transaction: async (run) => run({
+      $queryRaw: async () => [{ id: "branch-1" }],
+      branch: { findUnique: async ({ where }) => ({ id: where.id, reservationCapacity: 40, reservationDurationMinutes: 90 }) },
+      reservation: {
+        aggregate: async () => ({ _sum: { partySize: 0 } }),
+        create: async ({ data }) => ({ id: "reservation-1", ...data, status: "pending" })
+      }
+    })
   };
   await withServer(async (base) => {
     const startsAt = new Date(Date.now() + 86400000).toISOString();
@@ -124,5 +130,29 @@ test("reservation creation persists a validated reservation", async () => {
     assert.equal(body.data.id, "reservation-1");
     assert.equal(body.data.status, "pending");
     assert.equal(body.data.partySize, 2);
+  }, client);
+});
+
+
+test("reservation creation returns 409 when overlapping bookings would exceed branch capacity", async () => {
+  const client = {
+    $transaction: async (run) => run({
+      $queryRaw: async () => [{ id: "branch-1" }],
+      branch: { findUnique: async () => ({ id: "branch-1", reservationCapacity: 5, reservationDurationMinutes: 90 }) },
+      reservation: {
+        aggregate: async () => ({ _sum: { partySize: 4 } }),
+        create: async () => { throw new Error("must not create an over-capacity reservation"); }
+      }
+    })
+  };
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/branches/branch-1/reservations", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ guestName: "مهمان آزمایشی", startsAt: new Date(Date.now() + 86400000).toISOString(), partySize: 2 })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 409);
+    assert.equal(body.error, "RESERVATION_CAPACITY_EXCEEDED");
   }, client);
 });
