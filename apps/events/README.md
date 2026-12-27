@@ -4,7 +4,7 @@ Event discovery for concerts, theatre and workshops; seat/ticket booking, QR dig
 
 Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests and docs. No imports from other app domains.
 
-**Design:** [Figma handoff](design/figma/README.md).
+**Design:** [Open Figma design](https://www.figma.com/file/ljgFHtRhlMkL9juzUbJXuU/Persian-Web-Suite-%E2%80%94-Roydadino-Events) · [Design audit and implementation handoff](design/figma/README.md).
 
 ## Sprint 2 customer prototype
 

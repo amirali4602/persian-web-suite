@@ -1,3 +1,12 @@
+## Current verified session — 2026-12-27
+
+- PR #29 merged at `0c214845ebcca95a5415231a51909fa97cf6b603` from exact head `c1c5b6aca1e4263ffce76d7bc0634aa0ba303be9`; exact-head CI [52140516366](https://github.com/amirali4602/persian-web-suite/actions/runs/52140516366) passed 7/7. GitHub reported mergeable=true, mergeable_state=clean, draft=false; review submissions and review threads were empty.
+- Post-merge main run [52141982261](https://github.com/amirali4602/persian-web-suite/actions/runs/52141982261) on exact main SHA `0c214845ebcca95a5415231a51909fa97cf6b603` was in progress at last check: six jobs passed and Playwright smoke tests were still running. Recheck before reporting main CI complete.
+- Latest post-merge refresh showed no open PRs; Issue #2 remains open.
+- All five intended Figma Design file identities and canonical URLs are now metadata-verified. Each app Figma README records the canonical URL, exact key, returned file name, owner role, editor type, link-access setting, metadata version and current blocker. Each app README and the root README link to the canonical design.
+- Composio file-tree calls returned HTTP 429 for all five files. Native Figma MCP session creation succeeded, but native metadata access reported the Starter-plan tool-call limit. No screenshots were visually inspected and no canvas edits were completed. Actual page/layer coverage, editable structure, responsive states and visual quality remain unverified.
+- User explicitly resumed Sprint 1 Figma work; this supersedes older “do not inspect/change Figma” instructions. Keep Issue #2 open. Do not touch duplicate Chashni key `u2lA8s02kzQ5Iyl4Kmbdos`.
+
 # Roadmap
 
 ## Current session update — 2026-12-27
@@ -45,7 +54,7 @@ Automated checks pass on the exact PR head SHA; UI is Persian-first, RTL-correct
 
 ## Figma policy
 
-Do not inspect, redesign, edit or call Figma tools until the user explicitly asks to resume. Continue using existing designs. Issue #2 remains open until Figma hard acceptance criteria are later addressed and pass.
+Figma inspection and redesign have been resumed by the user; use the verified canonical links and respect the current rate-limit blocker. Continue using existing designs. Issue #2 remains open until Figma hard acceptance criteria are later addressed and pass.
 
 ## Merge policy
 

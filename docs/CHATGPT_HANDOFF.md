@@ -1,3 +1,12 @@
+## Current verified session — 2026-12-27
+
+- PR #29 merged at `0c214845ebcca95a5415231a51909fa97cf6b603` from exact head `c1c5b6aca1e4263ffce76d7bc0634aa0ba303be9`; exact-head CI [52140516366](https://github.com/amirali4602/persian-web-suite/actions/runs/52140516366) passed 7/7. GitHub reported mergeable=true, mergeable_state=clean, draft=false; review submissions and review threads were empty.
+- Post-merge main run [52141982261](https://github.com/amirali4602/persian-web-suite/actions/runs/52141982261) on exact main SHA `0c214845ebcca95a5415231a51909fa97cf6b603` was in progress at last check: six jobs passed and Playwright smoke tests were still running. Recheck before reporting main CI complete.
+- Latest post-merge refresh showed no open PRs; Issue #2 remains open.
+- All five intended Figma Design file identities and canonical URLs are now metadata-verified. Each app Figma README records the canonical URL, exact key, returned file name, owner role, editor type, link-access setting, metadata version and current blocker. Each app README and the root README link to the canonical design.
+- Composio file-tree calls returned HTTP 429 for all five files. Native Figma MCP session creation succeeded, but native metadata access reported the Starter-plan tool-call limit. No screenshots were visually inspected and no canvas edits were completed. Actual page/layer coverage, editable structure, responsive states and visual quality remain unverified.
+- User explicitly resumed Sprint 1 Figma work; this supersedes older “do not inspect/change Figma” instructions. Keep Issue #2 open. Do not touch duplicate Chashni key `u2lA8s02kzQ5Iyl4Kmbdos`.
+
 # ChatGPT Handoff — Persian Web Suite
 
 ## Current session update — 2026-12-27
@@ -67,17 +76,13 @@ Remaining:
 
 Next recommended task: add branch reservation capacity and overlapping-slot conflict checks with real PostgreSQL integration coverage. Then implement persisted Chashni order creation and move to independent backend workflows for Cafe Negar, Ketabkhane, Pooshak and Roydadino.
 
-## Figma — do not change now
+## Figma — inspection resumed; metadata verified, canvas inspection blocked
 
-The user explicitly instructed continuing without Figma changes and using the existing designs. Do not inspect, redesign, edit or call Figma tools unless the user later explicitly asks. Keep issue #2 open; no Figma acceptance is claimed.
+The user explicitly resumed Sprint 1 Figma inspection and redesign. Five separate intended Figma Design file identities and canonical URLs are metadata-verified; see each app's `design/figma/README.md`. Metadata reports owner role, `editorType=figma` and `link_access=view`.
 
-Known user-provided keys, not verified canonical links:
-- Chashni: `p1okJQINw7XaEWQQyMy4TV`
-- Cafe Negar: `jXA9ic3ahFlTrqxMU761C0`
-- Ketabkhane: `fa3m5wQe1LXHtM4I5NyiPy`
-- Pooshak: `gKseHyMiRuhn5mdkP9dwgd`
-- Roydadino: `ljgFHtRhlMkL9juzUbJXuU`
-Do not touch duplicate Chashni key `u2lA8s02kzQ5Iyl4Kmbdos`.
+Composio file-tree calls returned HTTP 429 for all five files. Native Figma MCP session creation succeeded, but metadata access hit the Starter-plan tool-call limit. No screenshots were visually inspected and no canvas edits were completed. Actual page/layer coverage, editable structure, responsive states and visual quality remain unverified. Do not claim completion; stop retries while rate-limited.
+
+Design directions: Chashni photography-led restaurant editorial; Pooshak bold fashion campaign/asymmetric grids; Ketabkhane search/catalogue-first bookstore; Cafe Negar minimal warm menu-focused café; Roydadino dynamic event discovery/date navigation/varied cards. Preserve Persian RTL, app identity and editable layers. Keep Issue #2 open until all gates pass and user completes final visual acceptance.
 
 ## Working agreement
 
@@ -90,118 +95,56 @@ Do not touch duplicate Chashni key `u2lA8s02kzQ5Iyl4Kmbdos`.
 - User performs visual/manual acceptance of all five apps during late QA.
 - Always finish with a complete ready-to-copy continuation prompt.
 
-## Mandatory next-session prompt
+## Authoritative next-session prompt
 
 ```text
-Continue Persian Web Suite development:
+Continue Persian Web Suite Sprint 1 Figma work:
 https://github.com/amirali4602/persian-web-suite
 
-USER'S CURRENT INSTRUCTION
-- Continue implementation without changing, redesigning, inspecting or editing Figma for now. Use the existing designs. Do not call Figma tools unless the user later asks to resume Figma work.
-- Keep issue #2 open. Figma acceptance is deferred, not passed.
-- Do not touch the older duplicate Chashni Figma key u2lA8s02kzQ5Iyl4Kmbdos.
-
-MANDATORY FIRST ACTIONS
-1. Refresh live GitHub state: main SHA, open PRs, issues, branches, Actions, and exact-head checks. Treat the snapshot below as a starting point only.
-2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
-3. Inspect the Chashni backend schema, API, seed script, frontend, tests and README before selecting the next change.
-4. Use focused branches and PRs. Verify CI against the exact latest PR head SHA.
-5. Update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md and CONTRIBUTING.md after meaningful work, with a complete continuation prompt.
-
-LATEST VERIFIED GITHUB STATE — 2026-12-27 (REFRESH AGAIN)
-- Main: 9520197d74f51f6107a04f0a356cffd8be05c4b4.
-- PR #27 merged from exact head 0d8d8d956f8ebfcec8b75a815bc6e2a9b26494d6; exact-head CI run 52131471209 passed all 7/7 jobs; merge commit 9520197d74f51f6107a04f0a356cffd8be05c4b4.
-- Post-merge main CI run 52131754459 passed all 7/7 jobs on exact main SHA 9520197d74f51f6107a04f0a356cffd8be05c4b4.
-- PR #27 added deterministic Chashni seed data, API-backed restaurant/menu loading, persisted reservation submission, frontend/API tests and a Playwright customer-flow test.
-- No open PRs at the latest refresh. Issue #2 remains open; issue #1 is closed.
-- Earlier Sprint 3 PR #24 added persisted restaurant/menu catalogue and reservation endpoints; PR #27 completes the first seeded customer integration.
-- Refresh the live snapshot before doing any new work.
-
-CURRENT PROJECT STATE
-- Five independent Persian-first JavaScript applications: restaurant (Chashni), cafe (Cafe Negar), bookstore (Ketabkhane), fashion (Pooshak), events (Roydadino).
-- Sprint 1 engineering foundation is complete. Figma acceptance remains open and deferred by the user's current instruction.
-- Sprint 2 customer-facing frontend prototypes are complete for all five apps. Their baskets and non-Chashni workflows remain in-memory/sample state.
-- Chashni Sprint 3:
-  - GET /api/v1/restaurants lists restaurants and branches.
-  - GET /api/v1/restaurants/:slug returns restaurant details, branches and available menu items.
-  - POST /api/v1/branches/:branchId/reservations validates guest name, future start time and party size 1–20, verifies branch and persists a pending reservation.
-  - apps/restaurant/backend/prisma/seed.js seeds four restaurants, one branch each and menu items using stable IDs/upserts; npm run db:seed is repeatable.
-  - Chashni frontend now fetches catalogue and menu data from the API and posts reservation requests to the selected branch. Loading, retryable catalogue error, empty-menu, reservation error/submitting and persisted-success states are implemented.
-  - Frontend basket remains in-memory. No order persistence, payment, authentication, reservation capacity/conflict checks or notifications are implemented.
-- Exact PR #27 head CI included six Chashni frontend tests, 13 backend tests including real PostgreSQL seed idempotency, and six Playwright tests including the new Chashni API customer flow. All seven repository jobs passed.
-- Next recommended task: add reservation capacity/overlap conflict rules with explicit branch capacity and real PostgreSQL integration tests. Then persist customer orders and continue independent backend workflows for Cafe Negar, Ketabkhane, Pooshak and Roydadino.
-- Do not claim production-ready reservations until capacity/conflict, auth and operational requirements are implemented.
-- Visual/manual acceptance of all five apps remains the user's responsibility during the later QA/polish phase.
-
-FIGMA — DEFERRED, DO NOT CHANGE NOW
-User-provided keys (canonical URLs and contents remain unverified):
-- Chashni: p1okJQINw7XaEWQQyMy4TV
-- Cafe Negar: jXA9ic3ahFlTrqxMU761C0
-- Ketabkhane: fa3m5wQe1LXHtM4I5NyiPy
-- Pooshak: gKseHyMiRuhn5mdkP9dwgd
-- Roydadino: ljgFHtRhlMkL9juzUbJXuU
-No Figma edits, redesigns or metadata verification are authorized for now. Continue with the existing designs. Do not close issue #2. Resume Figma only after the user asks.
-
-WORKING AGREEMENT
-- JavaScript ES modules only; Node.js 22+, React/Vite, Express, PostgreSQL/Prisma, REST/OpenAPI.
-- Keep five apps' business domains, UIs, schemas, tests, docs and identities independent. No shared business UI/domain abstractions or recolored common template.
-- Persian RTL, accessible semantic controls, keyboard operation and responsive behavior.
-- Use GitHub Actions if local tooling is unavailable. Verify exact SHA and all checks; do not infer passing from a previous commit.
-- Automatic merge is authorized only when latest exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and PR is not draft or stale.
-- Never merge failing, stale, conflicted, draft or unverified work.
-- Keep issue #2 open until Figma gates are explicitly resumed and passed.
-- Always finish with a complete next-session prompt.
-```
-
-
-## Authoritative next-session prompt — Figma resume
-
-```text
-Continue Persian Web Suite development:
-https://github.com/amirali4602/persian-web-suite
-
-USER'S CURRENT INSTRUCTION
-- Resume and finish Sprint 1 Figma inspections and redesigns now. The earlier “do not inspect/change Figma until asked” instruction is superseded.
-- Design five genuinely distinct Persian RTL products:
-  - Chashni: photography-led restaurant editorial.
-  - Pooshak: bold fashion campaign and asymmetric grids.
-  - Ketabkhane: search/catalogue-first bookstore.
-  - Cafe Negar: minimal, warm, menu-focused café.
-  - Roydadino: dynamic event discovery, date navigation and varied cards.
-- Preserve each app's identity and editable Figma layers. Do not touch duplicate Chashni key u2lA8s02kzQ5Iyl4Kmbdos.
-- Do not claim Figma edits, visual verification or canonical URLs without returned evidence. Keep Issue #2 open until every hard acceptance gate passes. User performs final visual acceptance of all five applications together.
-
-MANDATORY FIRST ACTIONS
-1. Refresh live GitHub main SHA, open PRs, issues, branches and Actions; verify checks against exact SHAs.
-2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md and docs/ARCHITECTURE.md.
-3. Recheck Figma access. Figma MCP metadata hit the Starter-plan call limit. The active Composio Figma connection returned HTTP 429 for four files; one Ketabkhane file was partially inspected. Retry after rate limits reset, one file at a time, and avoid repeated calls while 429 persists.
-4. Use these supplied keys:
-   - Chashni: p1okJQINw7XaEWQQyMy4TV
-   - Cafe Negar: jXA9ic3ahFlTrqxMU761C0
-   - Ketabkhane: fa3m5wQe1LXHtM4I5NyiPy
-   - Pooshak: gKseHyMiRuhn5mdkP9dwgd
-   - Roydadino: ljgFHtRhlMkL9juzUbJXuU
-5. Inspect all pages and relevant frames, capture screenshots, assess actual coverage and responsive/RTL states, then redesign using Figma canvas authoring when available. Composio currently offers Figma file reads/renders and variable operations but no frame/layer authoring tool; do not pretend it can replace canvas editing.
-6. Verify all five files structurally and visually. Update all five design/figma/README.md files and app READMEs only with verified canonical URLs and actual coverage. Do not create duplicates.
-7. Review all hard acceptance criteria. Close Issue #2 only after all required gates pass. User performs final visual acceptance of all five apps together. Start Sprint 2 only after Sprint 1 acceptance.
+CURRENT PRIORITY
+Finish inspection, redesign and verification of the five existing Figma files. Do not close Issue #2 or start Sprint 2 until every Sprint 1 design gate passes and the user accepts all five designs.
 
 LATEST VERIFIED GITHUB STATE — 2026-12-27
-- Main: 9d1181ea0c3b9a063a916f9f48a71b381948b1de.
-- PR #14 merged at 218c19de740d90eeac28b5732371343df106ccdf from exact head cfd6df47c6e9d21ab42917884b4ceee97c5099d4; exact-head run 52081320448 passed 7/7.
-- Main run 52081132557 passed 7/7 on historical SHA c57741f24a505a6034d354c35e643dfa4d2cc1a1.
-- PR #28 merged at main from exact head 54edd2860bee43c4c6fd75bb681bce7a5742eda4; exact-head run 52132240883 passed 7/7.
-- Latest main CI run 52132484749 passed 7/7 on exact main SHA 9d1181ea0c3b9a063a916f9f48a71b381948b1de.
-- No open PRs; Issue #2 remains open. Refresh before relying on this snapshot.
+- PR #29 merged at 0c214845ebcca95a5415231a51909fa97cf6b603 from exact head c1c5b6aca1e4263ffce76d7bc0634aa0ba303be9.
+- PR #29 exact-head CI run 52140516366 passed all seven jobs.
+- GitHub confirmed PR #29 mergeable=true, mergeable_state=clean, draft=false; reviews and review threads were empty.
+- Post-merge main run 52141982261 was in progress on exact main SHA 0c214845ebcca95a5415231a51909fa97cf6b603: six jobs passed and Playwright was still running. Recheck it.
+- No open PRs after merge; Issue #2 remains open. Refresh all GitHub state before acting.
 
-KETABKHANE PARTIAL STRUCTURAL AUDIT
-- File name: Persian Web Suite — Ketabkhane | Bookstore.
-- Returned metadata: owner role, linkAccess=view, one page “01 — Brand & Homepage”, frame 2:2 at 1440×1120.
-- The inspected frame contains wordmark/navigation, a hero heading/description, a visual placeholder and three discovery cards. Search input was not present in the returned frame tree. Mobile/responsive and secondary journeys remain unverified. No screenshot visual inspection or canvas edits were completed.
-- Four other file reads returned HTTP 429. Canonical URLs for all five files remain pending verification.
+VERIFIED FIGMA FILES
+- Chashni: https://www.figma.com/file/p1okJQINw7XaEWQQyMy4TV/Persian-Web-Suite-%E2%80%94-Chashni-Restaurant
+- Cafe Negar: https://www.figma.com/file/jXA9ic3ahFlTrqxMU761C0/Persian-Web-Suite-%E2%80%94-Cafe-Negar-Caf%C3%A9
+- Ketabkhane: https://www.figma.com/file/fa3m5wQe1LXHtM4I5NyiPy/Persian-Web-Suite-%E2%80%94-Ketabkhane-Bookstore
+- Pooshak: https://www.figma.com/file/gKseHyMiRuhn5mdkP9dwgd/Persian-Web-Suite-%E2%80%94-Pooshak-Fashion
+- Roydadino: https://www.figma.com/file/ljgFHtRhlMkL9juzUbJXuU/Persian-Web-Suite-%E2%80%94-Roydadino-Events
+- All five metadata responses confirmed intended file names, owner role, editorType=figma and link_access=view. Exact versions and last-touched timestamps are in each app/design/figma/README.md.
+- Composio FIGMA_GET_FILE_JSON returned HTTP 429 for all five files. Native Figma MCP create_session succeeded, but get_metadata reported Starter-plan tool-call limit. No screenshots were visually inspected; no canvas edits were completed. Do not repeatedly retry while rate-limited.
+- A previous partial Ketabkhane structural inspection is documented in its Figma README, but does not constitute current full inspection or visual acceptance.
+- Never touch duplicate Chashni key u2lA8s02kzQ5Iyl4Kmbdos.
+
+DESIGN REQUIREMENTS
+- Chashni: photography-led restaurant editorial.
+- Pooshak: bold fashion campaign, asymmetric grids.
+- Ketabkhane: search/catalogue-first bookstore.
+- Cafe Negar: minimal, warm, menu-focused café.
+- Roydadino: dynamic event discovery, date navigation, varied event cards.
+- Preserve Persian RTL, each app's identity and genuinely editable layers. Make layouts genuinely different.
+
+NEXT ACTIONS
+1. Refresh live GitHub main SHA, open PRs, issues, branches and Actions; verify exact-SHA checks.
+2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
+3. Recheck Figma only after rate limits have plausibly reset. Use the verified keys; inspect one file at a time and stop immediately on 429.
+4. Inspect all five files' pages, frames, hierarchy, screenshots, desktop/mobile and responsive states.
+5. Redesign each file using Figma canvas authoring, preserving editable layers. Do not substitute variable-only operations for frame/layer authoring.
+6. Verify structural and visual results. Update each Figma README with actual coverage and evidence; app README canonical links are already present.
+7. Review every hard acceptance criterion in Issue #2. Keep it open until all five files pass. User performs final visual acceptance of all five apps together.
+8. Start Sprint 2 only after user acceptance.
 
 WORKING AGREEMENT
-- JavaScript ES modules only; five independent apps, no shared business UI/domain abstractions.
-- Focused branches and PRs; GitHub Actions validation on exact head SHAs.
-- Automatic merge only with all required checks passing, clean reviews, no unresolved threads, GitHub-confirmed mergeability and non-draft/non-stale status.
-- Keep Issue #2 open until Figma gates pass. Always update project state and handoff after meaningful work and finish with a complete next-session prompt.
+- JavaScript ES modules only; five independent applications and domain boundaries.
+- Focused branches and PRs. Verify GitHub Actions against exact latest head SHA.
+- Automatic merge only if all required checks pass, reviews are clean, no unresolved threads exist, GitHub confirms mergeability, and PR is non-draft/non-stale.
+- Never claim unverified Figma changes, screenshots or coverage.
+- Update project state and handoff docs after meaningful work.
+- Always finish with a complete continuation prompt.
 ```

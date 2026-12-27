@@ -4,7 +4,7 @@ Restaurant discovery and operations: menus, table reservations, customer orderin
 
 Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests and docs. No imports from other app domains.
 
-**Design:** [Figma handoff](design/figma/README.md).
+**Design:** [Open Figma design](https://www.figma.com/file/p1okJQINw7XaEWQQyMy4TV/Persian-Web-Suite-%E2%80%94-Chashni-Restaurant) · [Design audit and implementation handoff](design/figma/README.md).
 
 ## Customer discovery and menu
 
