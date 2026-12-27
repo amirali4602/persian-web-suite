@@ -4,9 +4,9 @@ Repository: https://github.com/amirali4602/persian-web-suite
 
 Read `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `docs/SPRINT_STATUS.md`, `docs/ROADMAP.md` and `docs/ARCHITECTURE.md` before development. Inspect the latest merged repository state; never rely on stale hashes.
 
-## Latest verified GitHub state — 2026-12-27 (refreshed after PR #22)
+## Latest verified GitHub state — 2026-12-27 (refreshed after PR #24)
 
-- Main: a1dab60d725c2869b756bb2b6805f5ea6e59938a (PR #22 squash merge).
+- Main: d49c19495c333349950ce3dcba7afeef64c6eefb (PR #24 squash merge).
 - PR #14 exact head cfd6df47c6e9d21ab42917884b4ceee97c5099d4; run 52081320448 passed 7/7; merge 218c19de740d90eeac28b5732371343df106ccdf.
 - PR #15 exact head 7458ff8582695de214a08e851b66065db8b54f4a; run 52113841395 passed 7/7; merge 6d53969960b1664a7e462e7d0c3c93e9a7e46877.
 - PR #18 exact head 4f1120c81663d993763c8968c8492e6069c3cac5; run 52114850755 passed 7/7; merge 4395dfab82b0da250e68c2e5123f0316e6d62a6c.
@@ -16,7 +16,9 @@ Read `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `
 - PR #20 exact head 9ec73c56cba66a596cc82b811082381eade62683; run 52116819627 passed 7/7; merge 5be6392ccd54a21ca853739ac1b352c75e2122e5.
 - PR #21 exact head bf7a0edba1a013db9d820bcf0480605625ae4f24; run 52117227659 passed 7/7; merge 4e5965e0b56a1c3b45a744c251eac9884f89d90e.
 - PR #22 exact head e1e549b4a75b7cd2998aa7cfece94d508ade410a; run 52117738525 passed 7/7; merge a1dab60d725c2869b756bb2b6805f5ea6e59938a.
-- Post-merge main runs 52117159857, 52117669399 and 52118003165 passed all seven jobs on exact merge SHAs.
+- PR #23 exact head 7d853f4fb76967b895b2e310c0b11e2a2368d14c; run 52118745895 passed 7/7; merge f854550e6af80499e3727d3b2f245ae3b6b4c938.
+- PR #24 exact head a80d0dd80b0cb926b132a56beea63e27e2946c09; run 52119189718 passed 7/7; merge d49c19495c333349950ce3dcba7afeef64c6eefb.
+- Main post-merge runs 52117159857, 52117669399, 52118003165 and latest 52119449506 passed all seven jobs on their exact merge SHAs.
 - No open PRs at the last live check. Issue #2 remains open; issue #1 is closed.
 - Figma metadata retry was blocked by the Starter-plan MCP call limit. The user explicitly authorized proceeding with existing designs and deferring major redesign until later; no Figma inspection or edits are claimed.
 
@@ -44,20 +46,30 @@ Stack: JavaScript ES modules only; React + Vite; Node.js + Express; PostgreSQL +
 
 ## Sprint 2 progress — frontend prototypes complete
 
-All five applications now have customer-facing frontend prototypes merged:
+All five applications have customer-facing frontend prototypes merged:
 - Chashni (PR #15): restaurant search, category filters, menu details, in-memory basket and demo reservation. Five interaction tests.
-- Cafe Negar (PR #17): QR-style table query, menu search/filter, drink size/milk/sweetness/extras customization, live pricing, in-memory table basket and demo barista confirmation. Five tests.
+- Cafe Negar (PR #17): QR-style table query, menu search/filter, drink customization, live pricing, in-memory table basket and demo barista confirmation. Five tests.
 - Ketabkhane (PR #19): title/author/publisher/subject search, genre filters, sorting, book details, wishlist, in-memory basket and demo checkout. Seven tests.
 - Pooshak (PR #21): campaign/collection browsing, search/filter/sort, size/color variants, SKU/stock, wishlist, variant-aware basket and demo checkout. Seven tests.
 - Roydadino (PR #22): Persian-calendar date navigation, event categories/search, varied event cards, favorites, event detail, ticket types/quantity, in-memory basket and demo checkout. Seven tests.
+- All five exact-head PR CI runs passed all seven repository jobs, including the five-app Playwright smoke suite. PR #18 stabilized root API startup.
 
-All five exact-head PR CI runs passed all seven repository jobs, including the five-app Playwright smoke suite. PR #18 stabilized root API startup by using backend start scripts rather than Node watch-mode dev scripts.
+## Sprint 3 progress — first persisted Chashni slice merged
 
-All five experiences remain frontend-only prototypes. No API persistence, live reservations, POS/barista integration, inventory reservation, payment, shipping, QR ticket issuance or attendee check-in integration is claimed. Next: Sprint 3 app-specific domain workflows and persistence, starting with Chashni after inspecting its current API and Prisma schema.
+PR #24 adds a restaurant-to-menu-item relation, database-backed restaurant list/detail endpoints and validated reservation creation. A real PostgreSQL integration test creates a temporary restaurant, branch, menu item and reservation, verifies persistence and cleans up. CI applies each isolated Prisma schema before database integration tests. Exact-head and post-merge main runs both passed 7/7.
 
-PR #15 delivered Chashni's first customer-facing prototype: search, category filtering, restaurant cards, menu dialogs, in-memory basket and demo reservation. Five interaction tests passed; all seven exact-head CI jobs passed on 7458ff8582695de214a08e851b66065db8b54f4a. PR #17 delivered Cafe Negar QR table identification, searchable/filterable menu, drink size/milk/sweetness/extras customization, live pricing, in-memory basket and demo barista confirmation. Five interaction tests passed; all seven exact-head CI jobs passed on 9ebe6d7102d8eee063babfb02feb0d575caf9e9e. PR #18 stabilized root multi-app API startup and passed all seven exact-head checks including Playwright. Both app journeys are frontend-only prototypes: no persistence, real reservation/POS integration or payment processing. Next: Ketabkhane catalogue/search journey, then Pooshak and Roydadino.
+Next: add deterministic Chashni seed data and connect its frontend catalogue/menu and reservation form to the new API. Capacity/conflict checks, authentication, order persistence, payment and notifications remain future work.
 
 ## Known engineering gaps
+
+- Chashni now has initial persisted catalogue and reservation endpoints (PR #24), but the frontend is not yet wired to them. Add seed data and connect the customer flow next.
+- Reservation capacity/conflict checks, authentication, order persistence, payment and notifications are not implemented.
+- Cafe Negar, Ketabkhane, Pooshak and Roydadino remain frontend-only prototypes with in-memory sample data/state. Their backend domain workflows are future Sprint 3 work.
+- Chashni has five focused interaction tests, Cafe Negar five, Ketabkhane seven, Pooshak seven and Roydadino seven. Exact-head CI passed for all five apps.
+- Playwright checks Persian lang/RTL, visible main/h1 and API liveness. It does not cover full customer journeys, mobile viewports or keyboard accessibility.
+- CI now runs Prisma db push for all five isolated schemas before database tests; Chashni has a real PostgreSQL catalogue/reservation integration test.
+- npm audit --audit-level=high passes, but machine-readable advisory reports/counts are not retained.
+- No local Docker-capable runtime or local test run was performed in the last session.
 
 - The five customer-facing frontend prototypes are complete, but their sample data and customer actions are in-memory. Backend API/domain persistence, real reservations, POS/barista integration, inventory, payments, shipping, QR ticket issuance and check-in remain unimplemented.
 - Chashni has five focused interaction tests, Cafe Negar five, Ketabkhane seven, Pooshak seven and Roydadino seven. Exact-head CI passed for all five apps.
@@ -129,7 +141,7 @@ MANDATORY FIRST ACTIONS
 5. Do not touch duplicate Chashni key u2lA8s02kzQ5Iyl4Kmbdos.
 
 LATEST VERIFIED GITHUB STATE (RECHECK)
-- Main: a1dab60d725c2869b756bb2b6805f5ea6e59938a (PR #22 squash merge).
+- Main: d49c19495c333349950ce3dcba7afeef64c6eefb (PR #24 squash merge).
 - PR #14 exact head cfd6df47c6e9d21ab42917884b4ceee97c5099d4; run 52081320448 passed 7/7; merge 218c19de740d90eeac28b5732371343df106ccdf.
 - PR #15 exact head 7458ff8582695de214a08e851b66065db8b54f4a; run 52113841395 passed 7/7; merge 6d53969960b1664a7e462e7d0c3c93e9a7e46877.
 - PR #18 exact head 4f1120c81663d993763c8968c8492e6069c3cac5; run 52114850755 passed 7/7; merge 4395dfab82b0da250e68c2e5123f0316e6d62a6c.
@@ -140,6 +152,9 @@ LATEST VERIFIED GITHUB STATE (RECHECK)
 - PR #21 exact head bf7a0edba1a013db9d820bcf0480605625ae4f24; run 52117227659 passed 7/7; merge 4e5965e0b56a1c3b45a744c251eac9884f89d90e.
 - PR #22 exact head e1e549b4a75b7cd2998aa7cfece94d508ade410a; run 52117738525 passed 7/7; merge a1dab60d725c2869b756bb2b6805f5ea6e59938a.
 - Main post-merge runs 52117159857, 52117669399 and 52118003165 passed 7/7 on their exact merge SHAs.
+- PR #23 exact head 7d853f4fb76967b895b2e310c0b11e2a2368d14c; run 52118745895 passed 7/7; merge f854550e6af80499e3727d3b2f245ae3b6b4c938.
+- PR #24 exact head a80d0dd80b0cb926b132a56beea63e27e2946c09; run 52119189718 passed 7/7 including real PostgreSQL catalogue/reservation integration; merge d49c19495c333349950ce3dcba7afeef64c6eefb.
+- Post-PR24 main run 52119449506 passed 7/7 on exact main SHA d49c19495c333349950ce3dcba7afeef64c6eefb.
 - No open PRs at last check. Issue #2 remains open; issue #1 is closed. Refresh before new work.
 
 CURRENT PROJECT STATE
@@ -150,10 +165,12 @@ CURRENT PROJECT STATE
   - Ketabkhane (#19): title/author/publisher/subject search, genre filters, sorting, book details, wishlist, in-memory basket and demo checkout. Seven tests.
   - Pooshak (#21): campaign/collection browsing, search/filter/sort, size/color variants, SKU/stock, wishlist, variant-aware basket and demo checkout. Seven tests.
   - Roydadino (#22): Persian-calendar date navigation, event categories/search, varied event cards, favorites, event detail, ticket types/quantity, in-memory basket and demo checkout. Seven tests.
-- All five exact-head PR runs passed all seven repository jobs; five-app Playwright smoke tests passed. Main SHA a1dab... post-merge CI run 52118003165 passed all seven jobs.
+- All five frontend prototype PR runs passed all seven repository jobs; five-app Playwright smoke tests passed. Main post-merge CI run 52118003165 passed 7/7 on a1dab... .
+- PR #24 added the first persisted Chashni API slice; its exact-head CI and post-merge main CI run 52119449506 both passed all seven jobs.
 - PR #18 stabilized root multi-app API startup using backend start scripts (frontends retain dev scripts) to avoid Node watch restart races.
-- All five journeys remain frontend-only prototypes. No API persistence, real reservation/POS integration, inventory reservation, payment, shipping, QR ticket issuance or check-in integration is claimed.
-- Start Sprint 3 app-specific domain workflows and persistence. First inspect Chashni's current API/schema and implement a focused persisted restaurant/menu and/or reservation/order vertical slice with real PostgreSQL integration tests. Do not assume routes exist; inspect before designing. Keep each app domain independent. Then plan equivalent Cafe Negar, Ketabkhane, Pooshak and Roydadino backend slices.
+- All five apps have frontend prototypes. Chashni now also has its first persisted backend slice: GET /api/v1/restaurants, GET /api/v1/restaurants/:slug (branches + available menu items), and POST /api/v1/branches/:branchId/reservations. MenuItem now belongs to Restaurant; reservation input validates guest name, future start time, party size 1–20 and branch existence.
+- CI now runs prisma db push for each isolated app schema before database integration tests. Chashni's real PostgreSQL integration test creates a restaurant, branch, menu item and reservation, verifies persistence and cleans up.
+- Sprint 3 is in progress. Next: add deterministic Chashni seed data/script and connect the Chashni frontend catalogue/menu and reservation form to these endpoints, with frontend/API integration tests. Reservation capacity/conflict checks, authentication, order persistence, payment and notifications remain future work. Keep each app domain independent.
 - Visual/manual acceptance of all five applications remains the user's responsibility during later QA/polish.
 
 FIGMA FILES — USER-PROVIDED KEYS, NOT YET VERIFIED

@@ -5,15 +5,15 @@
 | 0 — Foundation | Completed | Repository standards, architecture, contribution workflow, documentation and CI established. Issue #1 is closed. |
 | 1 — App foundations + Figma | Engineering complete; Figma redesign deferred | Five independent app foundations and CI coverage are merged. Figma metadata/contents remain unverified and issue #2 stays open. Per the user's instruction, continue using existing designs and revisit them later. |
 | 2 — Customer MVP | Completed | All five frontend customer prototypes merged: Chashni (#15), Cafe Negar (#17), Ketabkhane (#19), Pooshak (#21), Roydadino (#22). All exact-head CI runs passed seven jobs, including five-app Playwright. State is in-memory; persistence/integrations are Sprint 3. |
-| 3 — Domain workflows | Next | Implement independent API/domain persistence. Start with a focused Chashni restaurant/menu/reservation/order vertical slice and real PostgreSQL integration tests. |
+| 3 — Domain workflows | In progress | PR #24 adds persisted Chashni restaurant/menu catalogue and reservation creation with real PostgreSQL integration. Next: seed data and connect the Chashni frontend. Then implement independent domain slices for Cafe Negar, Ketabkhane, Pooshak and Roydadino. |
 | 4 — Admin/operations | Not started | Independent dashboards and permissions. |
 | 5 — Advanced capabilities | Not started | Simulated payments, notifications, analytics and loyalty where appropriate. |
 | 6 — QA and polish | Not started | RTL, accessibility, security, E2E and Figma implementation review. |
 | 7 — Delivery | Not started | Deployment, demos and portfolio presentation. |
 
-## Verified GitHub snapshot — 2026-12-27 (refreshed after PR #22)
+## Verified GitHub snapshot — 2026-12-27 (refreshed after PR #24)
 
-- Main: a1dab60d725c2869b756bb2b6805f5ea6e59938a (PR #22 squash merge).
+- Main: d49c19495c333349950ce3dcba7afeef64c6eefb (PR #24 squash merge).
 - PR #14 exact head cfd6df47c6e9d21ab42917884b4ceee97c5099d4; run 52081320448 passed 7/7; merge 218c19de740d90eeac28b5732371343df106ccdf.
 - PR #15 exact head 7458ff8582695de214a08e851b66065db8b54f4a; run 52113841395 passed 7/7; merge 6d53969960b1664a7e462e7d0c3c93e9a7e46877.
 - PR #18 exact head 4f1120c81663d993763c8968c8492e6069c3cac5; run 52114850755 passed 7/7; merge 4395dfab82b0da250e68c2e5123f0316e6d62a6c.
@@ -23,7 +23,9 @@
 - PR #20 exact head 9ec73c56cba66a596cc82b811082381eade62683; run 52116819627 passed 7/7; merge 5be6392ccd54a21ca853739ac1b352c75e2122e5.
 - PR #21 exact head bf7a0edba1a013db9d820bcf0480605625ae4f24; run 52117227659 passed 7/7; merge 4e5965e0b56a1c3b45a744c251eac9884f89d90e.
 - PR #22 exact head e1e549b4a75b7cd2998aa7cfece94d508ade410a; run 52117738525 passed 7/7; merge a1dab60d725c2869b756bb2b6805f5ea6e59938a.
-- Main post-merge runs 52117159857, 52117669399 and 52118003165 passed 7/7 on exact merge SHAs.
+- PR #23 exact head 7d853f4fb76967b895b2e310c0b11e2a2368d14c; run 52118745895 passed 7/7; merge f854550e6af80499e3727d3b2f245ae3b6b4c938.
+- PR #24 exact head a80d0dd80b0cb926b132a56beea63e27e2946c09; run 52119189718 passed 7/7; merge d49c19495c333349950ce3dcba7afeef64c6eefb.
+- Post-merge main runs 52117159857, 52117669399, 52118003165 and 52119449506 passed all seven jobs on exact merge SHAs.
 - No open PRs at the last live check. Issue #1 closed; issue #2 remains open.
 
 ## Sprint 1 implementation evidence
@@ -82,6 +84,10 @@ Vary header proportions, hierarchy, grids, carousel counts, navigation and image
 - PR #18 fixed multi-app API startup by using stable backend start scripts rather than watch mode.
 - All five apps are frontend-only prototypes. API persistence, domain rules, real reservations, POS/barista, inventory, payment/shipping, ticket issuance and check-in remain Sprint 3 work.
 
-## Sprint 3 — next
+## Sprint 3 — in progress
 
-Start with a focused Chashni backend/domain vertical slice. Inspect existing routes, service layer, Prisma schema and integration tests first; implement persisted restaurant/menu data and/or reservation/order creation with real PostgreSQL tests. Keep each app's domain independent.
+- PR #24: persisted Chashni restaurant catalogue and branch/menu details; validated reservation creation; PostgreSQL integration test verifies the records were persisted and cleans up.
+- CI now runs Prisma db push for each isolated app schema before integration tests.
+- Next: add deterministic seed data and connect the Chashni frontend catalogue/menu and reservation form to the new API. Add API/frontend integration tests.
+- Remaining Chashni domain work includes capacity/conflict checks, authentication, order persistence, payment and notifications.
+- Then implement separate backend/domain slices for Cafe Negar, Ketabkhane, Pooshak and Roydadino. Preserve app-domain independence.
