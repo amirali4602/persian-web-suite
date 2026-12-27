@@ -4,14 +4,15 @@ Repository: https://github.com/amirali4602/persian-web-suite
 
 Read `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `docs/SPRINT_STATUS.md`, `docs/ROADMAP.md` and `docs/ARCHITECTURE.md` before development. Inspect the latest merged repository state; never rely on stale hashes.
 
-## Latest verified GitHub state — 2026-12-27 (refreshed after PR #15)
+## Latest verified GitHub state — 2026-12-27 (refreshed after PR #17)
 
-- Main: `6d53969960b1664a7e462e7d0c3c93e9a7e46877` (PR #15 squash merge).
-- PR #14 merged from exact head `cfd6df47c6e9d21ab42917884b4ceee97c5099d4`; exact-head run [52081320448](https://github.com/amirali4602/persian-web-suite/actions/runs/52081320448) passed all seven jobs; merge commit `218c19de740d90eeac28b5732371343df106ccdf`.
-- PR #15 merged from exact head `7458ff8582695de214a08e851b66065db8b54f4a`; exact-head run [52113841395](https://github.com/amirali4602/persian-web-suite/actions/runs/52113841395) passed all seven jobs; merge commit `6d53969960b1664a7e462e7d0c3c93e9a7e46877`.
-- Post-merge main CI [52114039980](https://github.com/amirali4602/persian-web-suite/actions/runs/52114039980) was queued on exact main SHA `6d53969960b1664a7e462e7d0c3c93e9a7e46877`; verify all seven jobs before treating main as CI-validated.
-- PR #13 merged at `c57741f24a505a6034d354c35e643dfa4d2cc1a1`; exact-head run 52031181546 passed all seven jobs.
-- PR #14 post-merge main run 52113238864 passed all seven jobs on merge SHA `218c19de740d90eeac28b5732371343df106ccdf`.
+- Main: `349782ed141f7af9930ca3fc301e9f4d2edb2dd5` (PR #17 squash merge).
+- PR #14 exact head `cfd6df47c6e9d21ab42917884b4ceee97c5099d4`; run 52081320448 passed all seven jobs; merge commit `218c19de740d90eeac28b5732371343df106ccdf`.
+- PR #15 exact head `7458ff8582695de214a08e851b66065db8b54f4a`; run 52113841395 passed all seven jobs; merge commit `6d53969960b1664a7e462e7d0c3c93e9a7e46877`.
+- PR #18 exact head `4f1120c81663d993763c8968c8492e6069c3cac5`; run 52114850755 passed all seven jobs; merge commit `4395dfab82b0da250e68c2e5123f0316e6d62a6c`.
+- PR #17 exact head `9ebe6d7102d8eee063babfb02feb0d575caf9e9e`; run 52114918609 passed all seven jobs; merge commit `349782ed141f7af9930ca3fc301e9f4d2edb2dd5`.
+- Post-PR18 main run 52115112029 was cancelled by the subsequent PR #17 merge. Latest post-merge main run [52115327285](https://github.com/amirali4602/persian-web-suite/actions/runs/52115327285) was queued on exact main SHA; verify all seven jobs.
+- PR #13 and #14 remain merged; PR #14 post-merge run 52113238864 and PR #15 post-merge run 52114039980 passed all seven jobs.
 - Issue #2 remains open; issue #1 is closed. Refresh current PR/issue state next session.
 - Figma metadata retry was blocked by the Starter-plan MCP call limit. The user explicitly authorized proceeding with existing designs and deferring major redesign until later; no Figma inspection or edits are claimed.
 
@@ -48,7 +49,7 @@ Stack: JavaScript ES modules only; React + Vite; Node.js + Express; PostgreSQL +
 
 ## Sprint 2 progress
 
-PR #15 delivered Chashni's first customer-facing prototype: search, category filtering, restaurant cards, menu dialogs, in-memory basket and demo reservation. Five interaction tests were added; all seven exact-head CI jobs passed on 7458ff8582695de214a08e851b66065db8b54f4a. The sample data, basket and reservation are not persisted and there is no payment integration. Next: Cafe Negar QR menu/drink customization/table ordering, then independent customer journeys for Ketabkhane, Pooshak and Roydadino.
+PR #15 delivered Chashni's first customer-facing prototype: search, category filtering, restaurant cards, menu dialogs, in-memory basket and demo reservation. Five interaction tests passed; all seven exact-head CI jobs passed on 7458ff8582695de214a08e851b66065db8b54f4a. PR #17 delivered Cafe Negar QR table identification, searchable/filterable menu, drink size/milk/sweetness/extras customization, live pricing, in-memory basket and demo barista confirmation. Five interaction tests passed; all seven exact-head CI jobs passed on 9ebe6d7102d8eee063babfb02feb0d575caf9e9e. PR #18 stabilized root multi-app API startup and passed all seven exact-head checks including Playwright. Both app journeys are frontend-only prototypes: no persistence, real reservation/POS integration or payment processing. Next: Ketabkhane catalogue/search journey, then Pooshak and Roydadino.
 
 ## Known engineering gaps
 
