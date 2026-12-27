@@ -1,48 +1,103 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App.jsx";
 
-describe("چاشنی customer discovery", () => {
-  it("renders a Persian RTL discovery experience", () => {
+const restaurant = {
+  id: "seed-restaurant-narenj",
+  name: "نارنج",
+  slug: "narenj",
+  description: "غذاهای شمالی با سبزی‌های تازه و دستورهای خانگی.",
+  branches: [{ id: "seed-branch-narenj", name: "شعبه گلسار", address: "رشت، گلسار" }]
+};
+const menuItems = [
+  { id: "seed-menu-mirza", name: "میرزاقاسمی", description: "بادمجان دودی، سیر تازه و تخم‌مرغ", price: 185000 },
+  { id: "seed-menu-baghali", name: "باقالی‌قاتق", description: "باقالی رشتی، شوید و تخم‌مرغ", price: 210000 }
+];
+const reservation = {
+  id: "reservation-123",
+  branchId: "seed-branch-narenj",
+  guestName: "آزمایش",
+  startsAt: "2027-01-10T15:30:00.000Z",
+  partySize: 2,
+  status: "pending",
+  createdAt: "2026-12-27T00:00:00.000Z"
+};
+const jsonResponse = (data, status = 200) => ({
+  ok: status >= 200 && status < 300,
+  status,
+  json: async () => data
+});
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", vi.fn(async (url, options = {}) => {
+    if (url.endsWith("/api/v1/restaurants")) return jsonResponse({ data: [restaurant] });
+    if (url.endsWith("/api/v1/restaurants/narenj")) return jsonResponse({ data: { ...restaurant, menuItems } });
+    if (url.includes("/reservations") && options.method === "POST") return jsonResponse({ data: reservation }, 201);
+    throw new Error(`Unexpected request: ${url}`);
+  }));
+});
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("چاشنی customer discovery and API integration", () => {
+  it("renders a Persian RTL discovery experience from the API catalogue", async () => {
     render(<App />);
     expect(screen.getByRole("main")).toHaveAttribute("dir", "rtl");
-    expect(screen.getByRole("heading", { name: /امروز چی می‌چسبه/ })).toBeInTheDocument();
-    expect(document.querySelectorAll(".restaurant-card")).toHaveLength(4);
+    expect(await screen.findByRole("heading", { name: /امروز چی می‌چسبه/ })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "نارنج" })).toBeInTheDocument();
   });
 
-  it("filters restaurants by category", () => {
+  it("filters API restaurants by category", async () => {
     render(<App />);
+    await screen.findByRole("heading", { name: "نارنج" });
     fireEvent.click(screen.getByRole("button", { name: "سنتی" }));
+    expect(document.querySelectorAll(".restaurant-card")).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "ایرانی" }));
     expect(document.querySelectorAll(".restaurant-card")).toHaveLength(1);
-    expect(screen.getByRole("heading", { name: "دیگ و دیزی" })).toBeInTheDocument();
   });
 
-  it("searches restaurant names and menu tags", () => {
+  it("searches restaurant names and menu tags", async () => {
     render(<App />);
-    fireEvent.change(screen.getByRole("textbox", { name: "جست‌وجوی رستوران یا غذا" }), { target: { value: "پستو" } });
+    await screen.findByRole("heading", { name: "نارنج" });
+    fireEvent.change(screen.getByRole("textbox", { name: "جست‌وجوی رستوران یا غذا" }), { target: { value: "میرزاقاسمی" } });
     expect(document.querySelectorAll(".restaurant-card")).toHaveLength(1);
-    expect(screen.getByRole("heading", { name: "پاستا روم" })).toBeInTheDocument();
   });
 
-  it("opens a menu and adds an item to the basket", () => {
+  it("loads the selected restaurant menu from its detail endpoint and adds an item", async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: /مشاهده‌ی منوی نارنج/ }));
-    const dialog = screen.getByRole("dialog");
-    expect(within(dialog).getByRole("heading", { name: "نارنج" })).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: /مشاهده‌ی منوی نارنج/ }));
+    const dialog = await screen.findByRole("dialog");
+    expect(await within(dialog).findByRole("heading", { name: "نارنج" })).toBeInTheDocument();
+    expect(await within(dialog).findByText("میرزاقاسمی")).toBeInTheDocument();
     fireEvent.click(within(dialog).getAllByRole("button", { name: "افزودن +" })[0]);
     expect(screen.getByRole("status")).toHaveTextContent("میرزاقاسمی به سبد اضافه شد");
     fireEvent.click(screen.getByRole("button", { name: /سبد سفارش/ }));
     expect(screen.getByRole("dialog", { name: "سبد سفارش" })).toHaveTextContent("میرزاقاسمی");
   });
 
-  it("submits a clearly labelled demo reservation request", () => {
+  it("posts a reservation to the selected branch and shows the persisted confirmation", async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: /مشاهده‌ی منوی نارنج/ }));
-    fireEvent.click(screen.getByRole("button", { name: "درخواست رزرو میز" }));
+    fireEvent.click(await screen.findByRole("button", { name: /مشاهده‌ی منوی نارنج/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "درخواست رزرو میز" }));
     const dialog = screen.getByRole("dialog", { name: /رزرو میز در نارنج/ });
     fireEvent.change(within(dialog).getByLabelText("نام شما"), { target: { value: "آزمایش" } });
     fireEvent.change(within(dialog).getByLabelText("تاریخ"), { target: { value: "2027-01-10" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "ثبت درخواست رزرو" }));
-    expect(screen.getByRole("dialog", { name: "ممنون، آزمایش!" })).toHaveTextContent("نارنج");
+    expect(await screen.findByRole("dialog", { name: "ممنون، آزمایش!" })).toHaveTextContent("درخواست شما");
+    const reservationRequest = fetch.mock.calls.find(([url, options]) => url.includes("/reservations") && options.method === "POST");
+    expect(reservationRequest).toBeTruthy();
+    expect(JSON.parse(reservationRequest[1].body)).toMatchObject({
+      guestName: "آزمایش",
+      partySize: 2
+    });
+    expect(reservationRequest[0]).toContain("seed-branch-narenj");
+  });
+
+  it("shows a recoverable error when the API catalogue is unavailable", async () => {
+    fetch.mockRejectedValueOnce(new Error("network unavailable"));
+    render(<App />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("دریافت رستوران‌ها ناموفق بود");
+    fireEvent.click(screen.getByRole("button", { name: "تلاش دوباره" }));
+    expect(await screen.findByRole("heading", { name: "نارنج" })).toBeInTheDocument();
   });
 });

@@ -6,25 +6,35 @@ Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests
 
 **Design:** [Figma handoff](design/figma/README.md).
 
-## Sprint 2 customer prototype
+## Customer discovery and menu
 
-The current Persian RTL customer-facing prototype includes:
-- Search restaurants by name, location and menu keywords.
-- Filter by restaurant category.
-- Open restaurant details and browse sample menu items.
-- Add menu items to an in-memory basket and adjust quantities.
-- Fill a demo reservation request and view its confirmation.
+The Persian RTL customer experience now reads its restaurant catalogue from the Chashni API:
+- The discovery page loads restaurants and branches from `GET /api/v1/restaurants`.
+- Opening a restaurant loads its available menu items and branches from `GET /api/v1/restaurants/{slug}`.
+- Search and category filters operate on the API-backed catalogue; menu items added to the basket use persisted API identifiers and prices.
+- The frontend displays loading, retryable API failure and empty-menu states.
 
-The sample restaurants, basket and reservation are frontend-only state. No backend persistence, live reservation provider, payment or order dispatch is connected yet; those belong to later domain/persistence work.
+The basket remains browser-memory state and checkout/order persistence is not implemented.
 
-## Sprint 3 API slice
+## Reservations
 
-The first persisted domain endpoints are now available:
-- `GET /api/v1/restaurants` lists restaurants and their branches.
-- `GET /api/v1/restaurants/{slug}` returns restaurant details, branches and available menu items.
-- `POST /api/v1/branches/{branchId}/reservations` creates a pending reservation after validating guest name, future start time and party size (1–20).
+The reservation form posts to `POST /api/v1/branches/{branchId}/reservations`. It sends the selected branch, guest name, an ISO date-time and party size. A successful response displays the server-created reservation ID, guest, date/time and pending status. Validation/network errors remain in the form for correction.
 
-Menu items belong to a restaurant. Reservation creation is persisted through Prisma/PostgreSQL. Authentication, availability/capacity conflict detection, order persistence and production booking notifications are not yet implemented.
+The API validates guest name, future start time and party size (1–20), verifies the branch and persists the reservation through Prisma/PostgreSQL. Capacity/availability conflict detection, authentication and production booking notifications are not yet implemented.
+
+## Deterministic demo data
+
+With PostgreSQL running and `DATABASE_URL` configured:
+
+```bash
+cd apps/restaurant/backend
+npm install
+npx prisma db push
+npm run db:seed
+npm run dev
+```
+
+The seed creates four sample restaurants, one branch per restaurant and their menu items. It uses stable IDs/upserts and is safe to run repeatedly; it updates only its own seeded records.
 
 ## Runtime foundations
 

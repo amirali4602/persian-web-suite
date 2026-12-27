@@ -24,3 +24,57 @@ for (const app of applications) {
     });
   });
 }
+
+test("Chashni frontend consumes catalogue/menu API and submits a reservation", async ({ page }) => {
+  const restaurant = {
+    id: "restaurant-1",
+    name: "نارنج",
+    slug: "narenj",
+    description: "غذاهای شمالی با سبزی‌های تازه.",
+    branches: [{ id: "branch-1", name: "شعبه گلسار", address: "رشت، گلسار" }]
+  };
+  const menuItem = {
+    id: "menu-1",
+    name: "میرزاقاسمی",
+    description: "بادمجان دودی و سیر تازه",
+    price: 185000
+  };
+  await page.route("**/api/v1/**", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (request.method() === "GET" && url.pathname === "/api/v1/restaurants") {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [restaurant] }) });
+    }
+    if (request.method() === "GET" && url.pathname === "/api/v1/restaurants/narenj") {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { ...restaurant, menuItems: [menuItem] } }) });
+    }
+    if (request.method() === "POST" && url.pathname === "/api/v1/branches/branch-1/reservations") {
+      const body = request.postDataJSON();
+      expect(body).toMatchObject({ guestName: "آزمایش", partySize: 2 });
+      return route.fulfill({
+        status: 201,
+        contentType: "application/json",
+        body: JSON.stringify({ data: {
+          id: "reservation-e2e",
+          branchId: "branch-1",
+          guestName: body.guestName,
+          startsAt: body.startsAt,
+          partySize: body.partySize,
+          status: "pending"
+        } })
+      });
+    }
+    return route.continue();
+  });
+
+  await page.goto("http://127.0.0.1:5173");
+  await expect(page.getByRole("heading", { name: "نارنج" })).toBeVisible();
+  await page.getByRole("button", { name: /مشاهده‌ی منوی نارنج/ }).click();
+  await expect(page.getByText("میرزاقاسمی")).toBeVisible();
+  await page.getByRole("button", { name: "درخواست رزرو میز" }).click();
+  const dialog = page.getByRole("dialog", { name: /رزرو میز در نارنج/ });
+  await dialog.getByLabel("نام شما").fill("آزمایش");
+  await dialog.getByLabel("تاریخ").fill("2027-01-10");
+  await dialog.getByRole("button", { name: "ثبت درخواست رزرو" }).click();
+  await expect(page.getByRole("dialog", { name: "ممنون، آزمایش!" })).toContainText("reservation-e2e");
+});
