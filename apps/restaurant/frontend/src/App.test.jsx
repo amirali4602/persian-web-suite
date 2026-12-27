@@ -101,3 +101,24 @@ describe("چاشنی customer discovery and API integration", () => {
     expect(await screen.findByRole("heading", { name: "نارنج" })).toBeInTheDocument();
   });
 });
+
+
+it("explains reservation capacity conflicts and keeps the form available", async () => {
+  fetch.mockImplementation(async (url, options = {}) => {
+    if (url.endsWith("/api/v1/restaurants")) return jsonResponse({ data: [restaurant] });
+    if (url.endsWith("/api/v1/restaurants/narenj")) return jsonResponse({ data: { ...restaurant, menuItems } });
+    if (url.includes("/reservations") && options.method === "POST") {
+      return jsonResponse({ error: "RESERVATION_CAPACITY_EXCEEDED", message: "capacity exceeded" }, 409);
+    }
+    throw new Error(`Unexpected request: ${url}`);
+  });
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: /مشاهده‌ی منوی نارنج/ }));
+  fireEvent.click(await screen.findByRole("button", { name: "درخواست رزرو میز" }));
+  const dialog = screen.getByRole("dialog", { name: /رزرو میز در نارنج/ });
+  fireEvent.change(within(dialog).getByLabelText("نام شما"), { target: { value: "آزمایش" } });
+  fireEvent.change(within(dialog).getByLabelText("تاریخ"), { target: { value: "2027-01-10" } });
+  fireEvent.click(within(dialog).getByRole("button", { name: "ثبت درخواست رزرو" }));
+  expect(await within(dialog).findByRole("alert")).toHaveTextContent("ظرفیت این بازه تکمیل شده است");
+  expect(within(dialog).getByRole("button", { name: "ثبت درخواست رزرو" })).toBeEnabled();
+});
