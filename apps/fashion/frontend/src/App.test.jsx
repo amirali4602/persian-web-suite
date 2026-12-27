@@ -12,7 +12,7 @@ describe("پوشاک fashion collections", () => {
 
   it("filters products by collection", () => {
     render(<App />);
-    fireEvent.click(screen.getAllByRole("button", { name: "لایه‌های بیرونی" })[1]);
+    fireEvent.click(screen.getByRole("button", { name: "لایه‌های بیرونی" }));
     expect(document.querySelectorAll(".fashion-card")).toHaveLength(1);
     expect(screen.getByRole("heading", { name: "ترنچ کوتاه" })).toBeInTheDocument();
   });
