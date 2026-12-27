@@ -13,7 +13,7 @@
 
 ## Verified GitHub snapshot — 2026-12-27 (refreshed after PR #24)
 
-- Main: d49c19495c333349950ce3dcba7afeef64c6eefb (PR #24 squash merge).
+- Main: 6b32d787167199d5a85e2a552729b4e6ec5cd2b3 (PR #25 documentation merge).
 - PR #14 exact head cfd6df47c6e9d21ab42917884b4ceee97c5099d4; run 52081320448 passed 7/7; merge 218c19de740d90eeac28b5732371343df106ccdf.
 - PR #15 exact head 7458ff8582695de214a08e851b66065db8b54f4a; run 52113841395 passed 7/7; merge 6d53969960b1664a7e462e7d0c3c93e9a7e46877.
 - PR #18 exact head 4f1120c81663d993763c8968c8492e6069c3cac5; run 52114850755 passed 7/7; merge 4395dfab82b0da250e68c2e5123f0316e6d62a6c.
@@ -25,7 +25,8 @@
 - PR #22 exact head e1e549b4a75b7cd2998aa7cfece94d508ade410a; run 52117738525 passed 7/7; merge a1dab60d725c2869b756bb2b6805f5ea6e59938a.
 - PR #23 exact head 7d853f4fb76967b895b2e310c0b11e2a2368d14c; run 52118745895 passed 7/7; merge f854550e6af80499e3727d3b2f245ae3b6b4c938.
 - PR #24 exact head a80d0dd80b0cb926b132a56beea63e27e2946c09; run 52119189718 passed 7/7; merge d49c19495c333349950ce3dcba7afeef64c6eefb.
-- Post-merge main runs 52117159857, 52117669399, 52118003165 and 52119449506 passed all seven jobs on exact merge SHAs.
+- PR #25 exact head 965965952c7cc246468dbaa9fe50d924cf16e248; run 52120057231 passed 7/7; merge 6b32d787167199d5a85e2a552729b4e6ec5cd2b3.
+- Post-merge main runs 52117159857, 52117669399, 52118003165 and 52119449506 passed all seven jobs on exact merge SHAs; latest main run 52120271633 passed all seven jobs on exact SHA 6b32d787167199d5a85e2a552729b4e6ec5cd2b3.
 - No open PRs at the last live check. Issue #1 closed; issue #2 remains open.
 
 ## Sprint 1 implementation evidence
