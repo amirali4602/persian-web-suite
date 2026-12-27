@@ -21,3 +21,11 @@ Bold fashion-editorial composition, distinctive typography, strong photography a
 - [ ] Inspect actual pages/layers and list what is present or missing.
 - [ ] Record design coverage and gaps; link the verified file from `apps/fashion/README.md`.
 - [ ] Do not claim design completion until required flows are reviewed against implementation.
+
+## Verification attempt — 2026-12-27
+
+- Figma identity and team membership verified; the account has a Full seat and admin role on the Starter team plan.
+- No canonical file URL, file key, folder/project URL, or creation receipt was available in this session.
+- The connected workspace-search tool searches Weave workflows only; it is not a Design-file search/list endpoint. File metadata and layer inspection require a known file key.
+- Consequently, no actual pages/layers, collections/campaigns, product galleries, size/color variants, cart/checkout, tracking, admin states, design-system assets, RTL behavior, or accessibility annotations could be inspected. All design coverage remains **unverified**, not assumed missing or complete.
+- Next required input: canonical editable Figma file URL for پوشاک, or a Figma project/folder URL that identifies it. Do not create a replacement before locating the existing file.

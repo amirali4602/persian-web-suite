@@ -1,106 +1,72 @@
 # Persistent Project Context — Persian Web Suite
 
-This file preserves the full product, technical, design, workflow and handoff context needed by future ChatGPT sessions. Read it together with PROJECT_STATE.md and docs/CHATGPT_HANDOFF.md before development.
+This file preserves product, technical, design and workflow context. Read it with PROJECT_STATE.md and docs/CHATGPT_HANDOFF.md before development.
 
-## Vision
-One Git monorepo containing five independently developed, independently runnable, portfolio-quality Persian-first full-stack web apps. Each product must have its own domain, backend, database schema, UI, visual identity, tests, docs and editable Figma file. Do not turn them into five recolored versions of one template.
+## Vision and products
+One monorepo containing five independently developed Persian-first apps. Each owns its domain, backend, database schema, UI, visual identity, tests, docs and separate editable Figma file. Never turn them into five recolored versions of one template.
 
-## Products and scope
-1. چاشنی (restaurant): restaurant discovery, restaurant profiles, menus, reservations, customer orders, order tracking, reviews, kitchen tickets and restaurant operations.
-2. کافه‌نگار (cafe): QR table menu, mobile-first table ordering, drink customization and extras, order status, barista queue, table management and loyalty.
-3. کتاب‌خانه (bookstore): catalog, search/categories, book detail, author/publisher profiles, cart/checkout, inventory, reading lists, ratings and reviews.
-4. پوشاک (fashion): collections, campaigns, product galleries, size/color variants, stock availability, cart/checkout, order tracking and catalog/order operations.
-5. رویدادینو (events/ticketing): concert/theatre/workshop discovery, event detail, venue/seat selection, ticket booking, QR tickets, organizer dashboard and attendee check-in.
+1. چاشنی (restaurant): discovery, restaurant profiles, menus, reservations, customer orders, tracking, reviews, kitchen tickets and operations. Premium, dark/elegant and food-photography-led.
+2. کافه‌نگار (café): QR table menu, mobile ordering, drink customization/extras, order status, barista queue, table operations and loyalty. Warm, minimal, tactile/editorial.
+3. کتاب‌خانه (bookstore): catalog/search, book detail, author/publisher profiles, cart/checkout, inventory, reading lists and reviews. Literary/editorial, spacious and typography-led.
+4. پوشاک (fashion): collections, campaigns, product galleries, size/color variants, stock, cart/checkout and order tracking. Bold fashion-editorial.
+5. رویدادینو (events): event discovery, venue/seat selection, booking, QR tickets, organizer dashboard and attendee check-in. Vibrant and event-led.
 
-## Mandatory technology choices
-- JavaScript only, using ES modules. No TypeScript, Go or Python backend.
-- Frontend: React + Vite.
-- Backend: Node.js 22+ + Express.
-- Persistence: PostgreSQL + Prisma; each app has its own schema and data model.
-- API: REST + OpenAPI/Swagger.
-- Authentication: JWT and secure password hashing; safe token/cookie handling and authorization.
-- Tests: Vitest + React Testing Library, Node test runner where appropriate, Supertest for APIs, Playwright for E2E.
-- Quality and delivery: ESLint, Prettier, Docker, Docker Compose, GitHub Actions.
-- Use environment variables and .env.example files; never commit secrets.
+## Technology and boundaries
+- JavaScript ES modules only; no TypeScript, Go or Python backend.
+- React + Vite; Node.js 22+ + Express; PostgreSQL + Prisma; REST/OpenAPI.
+- Vitest + React Testing Library, Node test runner/Supertest, Playwright, ESLint, Prettier, Docker Compose, GitHub Actions.
+- Each app owns frontend routing/layout, backend routes/services, domain rules, Prisma schema, API docs, fixtures, tests, styles/tokens, README and Figma file. Shared packages are generic tooling only.
+- Each app uses its own PostgreSQL schema. Compose starts PostgreSQL 16 and initializes restaurant, cafe, bookstore, fashion and events schemas.
+- Root `npm run dev` starts all five APIs and five Vite frontends with prefixed logs.
+- `/api/health` is liveness; `/api/health/ready` runs real Prisma `SELECT 1`, returning 503 when unavailable.
 
-## Local development orchestration
-- Docker Compose starts PostgreSQL 16 and initializes five isolated schemas in one local database.
-- Each app's backend connects through its own schema-specific DATABASE_URL.
-- Root `npm run dev` starts all five frontends and all five APIs with prefixed logs; Ctrl+C stops the process group.
-- `/api/health` is liveness; `/api/health/ready` runs a real PostgreSQL `SELECT 1` and returns 503 when unavailable.
-
-## Persian-first UX requirements
-Persian is the default language. Correct RTL is a core requirement. Set document language/direction, use CSS logical properties, ensure accessible semantic controls and keyboard operation, support responsive mobile/desktop layouts, and handle bidi/mixed Persian and Latin identifiers, email, phone, numbers, prices, forms and tables deliberately.
-
-## Product independence
-Each app owns frontend routing/layout, Express routes/controllers/services, domain rules, Prisma schema, API docs, fixtures, tests, styles/tokens, README and Figma file. Shared packages are restricted to generic tooling, lint/test configuration, build scripts and non-domain helpers. No shared business UI kit, generic ecommerce abstraction, shared order schema or shared admin template.
-
-## Distinct visual direction
-- چاشنی: premium, dark/elegant, food-led and photography-rich.
-- کافه‌نگار: warm, minimal, tactile/editorial; optimized for mobile QR ordering.
-- کتاب‌خانه: literary/editorial, spacious and typography-led; prominent covers and author stories.
-- پوشاک: bold fashion-editorial, distinctive typography, strong photography and collection storytelling.
-- رویدادینو: vibrant, expressive and dynamic; event-led with clear ticket/seat information.
+## Persian-first UX
+Persian is primary. Set document lang/dir, use CSS logical properties, accessible semantic controls, keyboard operation and responsive desktop/mobile layouts. Handle mixed Persian/Latin identifiers, email, phone, numbers, prices, forms and tables deliberately.
 
 ## Figma is mandatory
-The user confirmed Figma is connected. Each app must have a separate editable Figma file, not one shared file and not a recolored common template. Five file-creation operations were issued in a previous session, but canonical URLs/file keys were not returned in its visible tool output. Verify the actual files in the connected Figma workspace before creating replacements. Record the canonical URL and key in each app's design/figma/README.md and link from the app README.
+Each app needs a separate editable Figma Design file, not one shared file and not a recolored common template. Required contents include app-specific brand/cover, IA, key customer/operations flows, desktop/mobile layouts, unique design system/tokens/components, RTL/responsive/accessibility states.
+- چاشنی: discovery/menu/item, reservation, checkout/order tracking, kitchen operations.
+- کافه‌نگار: QR flow, mobile menu, drink customization, table order/status, barista queue, loyalty.
+- کتاب‌خانه: catalog/discovery, book detail, author/publisher, cart/checkout, reading lists/reviews, inventory.
+- پوشاک: collections/campaigns, gallery/variants, cart/checkout, tracking, inventory/catalog admin.
+- رویدادینو: discovery, event detail, seat selection, ticket checkout, QR ticket, check-in, organizer dashboard.
+Never claim a file exists or is complete until canonical URL/key and actual page/layer contents are verified.
 
-Each design should include brand/cover, IA, main user flows, desktop and mobile layouts, app-specific design system/tokens/components, RTL/responsive/accessibility states, and customer plus operations surfaces.
-
-Figma page checklist:
-- restaurant: brand, IA, discovery, restaurant/menu, item detail, reservation, checkout, order tracking, kitchen operations, design system, RTL/responsive states.
-- cafe: brand, QR flow, mobile menu, drink customization, table order/status, barista queue, table operations, loyalty, design system, RTL/responsive states.
-- bookstore: brand, catalog IA, search/discovery, listing, book detail, author/publisher, cart/checkout, reading lists/reviews, inventory, design system, RTL/responsive states.
-- fashion: brand, collections, campaign, product gallery, size/color selection, cart/checkout, order tracking, inventory/catalog admin, design system, RTL/responsive states.
-- events: brand, discovery/search, event detail, venue/seat selection, ticket checkout, QR ticket, check-in, organizer dashboard, design system, RTL/responsive states.
-
-Never claim a Figma file exists or is complete until its actual canonical URL is verified and its key flows have been designed/reviewed.
-
-## Suggested domain boundaries
-- restaurant: Restaurant, Branch, MenuCategory, MenuItem, Reservation, Order, OrderItem, KitchenTicket, Review, Customer.
-- cafe: Cafe, Table, TableQRCode, MenuItem, ModifierGroup, Modifier, TableOrder, BaristaTicket, LoyaltyAccount.
-- bookstore: Book, Author, Publisher, Category, InventoryItem, Cart, Order, ReadingList, Review, Customer.
-- fashion: Product, Variant, Size, Color, Collection, Campaign, InventoryItem, Cart, Order, Customer.
-- events: Event, Venue, Seat, TicketType, Booking, Ticket, CheckIn, Organizer, Attendee.
-These are app-specific starting hypotheses, not a shared schema. Refine them as workflows are designed.
-
-## Repository structure target
-apps/<app>/{frontend,backend,tests,design/figma}; packages/ for generic tooling only; infrastructure/ for Docker/scripts; docs/{decisions,sprints,PROJECT_STATE.md,CHATGPT_HANDOFF.md,ROADMAP.md,ARCHITECTURE.md,SPRINT_STATUS.md}; .github/workflows/ for CI. Inspect and preserve the actual existing tree before changing it.
+## Current Figma access limitation
+Figma identity/team verified: Full seat, admin role, Starter team plan. The connected workspace search exposed in this session is specifically for Weave workflows, not Figma Design files. Metadata/layer tools require a known file key. No canonical URLs, file keys, project/folder URL, creation receipts or actual page inventories were available. No duplicate files were created. All five app Figma READMEs record this blocker and app-specific unverified coverage. Next action: obtain the five canonical file URLs or one Figma project/folder URL from the user, then inspect each file and update verified references.
 
 ## Sprint plan
-0. Foundation: monorepo standards, root config/scripts, docs, validation, CI, branch/PR workflow and issue tracking.
-1. Five app foundations + Figma: independently runnable React/Vite and Express apps, Prisma/PostgreSQL schemas, health/database checks, env examples, OpenAPI, initial tests, app-specific design tokens and five verified editable Figma files.
-2. Customer MVP journeys for all five products.
-3. App-specific workflows: restaurant reservation/order/kitchen; cafe QR order/modifiers/barista; bookstore catalog/inventory/cart/reading lists; fashion variants/stock/campaigns; events seats/tickets/check-in.
-4. Independent role-aware admin/operations dashboards.
-5. Appropriate advanced capabilities: simulated payments only unless explicitly authorized, notifications, analytics, loyalty/campaign improvements.
-6. Security, RTL/accessibility, responsive QA, integration/E2E, performance and Figma implementation review.
-7. Documentation, demo data, deployment guides, releases and portfolio presentation.
+0. Foundation — completed.
+1. Five app foundations + five verified Figma files — engineering foundation merged; Figma gate remains open.
+2. Customer MVP journeys.
+3. App-specific workflows and persistence.
+4. Independent role-aware operations dashboards.
+5. Appropriate advanced capabilities.
+6. Security, RTL/accessibility, responsive QA, integration/E2E and Figma implementation review.
+7. Documentation, demos, deployment guides and portfolio presentation.
 
-A sprint is complete only when explicit acceptance criteria are met, automated checks pass on the exact relevant commit/PR head, docs are updated, and requested manual/visual acceptance is complete. Do not equate code generation with completion.
+## Current engineering evidence and gaps
+- PR #9 merged database readiness, Docker Compose, schemas, ten-service orchestration, frontend/API/DB tests, Playwright smoke tests and dependency audits.
+- CI exact-head run 52022138141 passed all seven jobs on PR #9 head 8bc55af8a5c73d40c4c9b363c2be65d81168dd63.
+- PR #10 exact-head run 52023716322 passed all seven jobs on head 3547f8a36a5f62cd5a39a44f1d6641d02b455ebc; post-merge main run 52023956685 passed on 33a28d2e58def9ebaf98213e81aad03b01d654c0.
+- Each frontend currently has three shallow shell tests. Playwright has five app smoke cases for lang/dir, main/h1 visibility and API liveness; no full customer journeys/mobile/accessibility coverage yet.
+- CI runs `npm audit --audit-level=high` for root, each frontend and backend. Passing runs are recorded, but detailed advisory reports/counts are not preserved.
+- CI exercises PostgreSQL startup/schema initialization and readiness success paths. No local Docker runtime test was performed in the latest session.
+- A missing readiness failure-path test was found. PR #11 adds five DB-independent tests for 503/disconnected while liveness stays 200. Check latest exact PR head and Actions before merge.
 
-## Working agreement with the user
-- Refresh live GitHub state and Actions before every session; verify exact PR head SHAs.
+## Current GitHub snapshot (2026-12-27; always refresh)
+- Main: 33a28d2e58def9ebaf98213e81aad03b01d654c0.
+- PR #8 merged at 3ac82cec0bc285d6d5ca899e9c281dab97099e7f; branch docs/sprint-01-handoff-refresh-v2; head 6edb3cf1049d2ad92324def6a2cc888e7771b201.
+- PR #9 merged at e2ac0477b60dd6a04fc5627394f55e00b6aaab1d; branch feat/sprint-01-postgres-readiness-and-local-orchestration; head 8bc55af8a5c73d40c4c9b363c2be65d81168dd63.
+- PR #10 merged at main 33a28d2e58def9ebaf98213e81aad03b01d654c0; branch docs/sprint-01-live-state-and-figma-verification-blocker; head 3547f8a36a5f62cd5a39a44f1d6641d02b455ebc.
+- PR #11 open at https://github.com/amirali4602/persian-web-suite/pull/11; branch test/sprint-01-readiness-failure-coverage; observed head c2fb812f87b69621b841068ed71d6918746f0d15, with run 52026263594 pending at that head. Later documentation commits may have advanced it.
+- Issue #1 closed; issue #2 open. Refresh all facts at each session start.
+
+## Working agreement
+- Refresh live GitHub state and exact-head Actions before every session.
 - Read source-of-truth docs, relevant ADRs, all app READMEs and Figma handoffs before coding.
-- Use focused branches and PRs; update durable state docs after meaningful milestones.
-- User authorizes automatic merging only when the latest exact PR head has passing CI, review is clean, no unresolved review threads/material risks remain, GitHub confirms mergeability/no conflicts, and the PR is not draft or stale. Never merge failing or unverified work.
+- Use focused branches/PRs; update durable state docs after milestones.
+- User authorizes auto-merge only with passing CI on latest exact head, clean review/no unresolved threads/material risks, GitHub mergeability/no conflicts, and non-draft/non-stale status.
+- Never merge failing, stale, conflicted, draft or unverified work.
 - Visual/manual acceptance is reserved for late QA/polish; user reviews all five apps together.
-- Do not ask the user to repeat details already in repository docs or retrievable connected tools.
-- Keep all handoff evidence factual: exact SHAs, run IDs, changed paths, tests and known blockers.
-
-## Current verified GitHub and Figma state (2026-12-27)
-- Main SHA: `e2ac0477b60dd6a04fc5627394f55e00b6aaab1d`.
-- PR #8 merged at `3ac82cec0bc285d6d5ca899e9c281dab97099e7f`; PR #9 merged at current main.
-- PR #9 exact head: `8bc55af8a5c73d40c4c9b363c2be65d81168dd63`; run `52022138141` passed all seven jobs on that exact SHA.
-- Post-merge main run `52022386662` succeeded on `e2ac0477b60dd6a04fc5627394f55e00b6aaab1d`.
-- Issue #1 closed; issue #2 open; no open PRs at last verification.
-- Sprint 1 engineering foundation is complete. Five Figma files remain unverified: the connected tools did not expose workspace file search/listing and no canonical keys/URLs or creation receipts were available. Do not create duplicates; obtain real file URLs/project link and inspect each file.
-- Next work: Figma verification, review test/audit evidence, revalidate Docker/runtime paths where possible, then close issue #2 only when all criteria pass.
-
-## Mandatory continuation-prompt policy
-At the end of EVERY assistant development session or sprint, always provide a complete ready-to-copy prompt for the next ChatGPT session, even if work is partial or blocked. This is a hard project requirement.
-
-The same prompt/context must be persisted in PROJECT_STATE.md and docs/CHATGPT_HANDOFF.md. Update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md after meaningful work. The next-session prompt must include repository URL; exact verified main SHA; active branch/PR/state/head SHA; issues; exact CI run IDs, SHAs and conclusions; completed tasks and changed paths; architecture/API/domain decisions; tests; all five Figma URLs/keys or explicit verification blockers; known bugs/limitations; environment/dependency requirements; manual acceptance steps; ordered next tasks and acceptance criteria; and the automatic-merge eligibility rule (exact-head CI, clean review/no unresolved threads, GitHub mergeability, non-draft/non-stale).
-
-Do not fabricate links, SHA values, CI results, Figma URLs or completion claims. Mark unknowns as pending verification. Keep personal information unrelated to this software project out of the project handoff.
-
+- Every session must end with a complete ready-to-copy continuation prompt stored in PROJECT_STATE.md and docs/CHATGPT_HANDOFF.md and included in the final response.
