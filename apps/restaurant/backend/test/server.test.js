@@ -51,3 +51,78 @@ test("restaurant API returns Persian RTL metadata", async () => {
     assert.equal(body.direction, "rtl");
   });
 });
+
+test("restaurant catalogue returns branches in a stable order", async () => {
+  const client = {
+    restaurant: { findMany: async () => [{ id: "r1", name: "چاشنی", slug: "chashni", branches: [] }] }
+  };
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/restaurants");
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.data[0].slug, "chashni");
+  }, client);
+});
+
+test("restaurant detail includes only available menu items", async () => {
+  const client = {
+    restaurant: { findUnique: async ({ where }) => where.slug === "chashni" ? {
+      id: "r1", name: "چاشنی", slug: "chashni", branches: [], menuItems: [{ id: "m1", name: "کباب", price: 250000 }]
+    } : null }
+  };
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/restaurants/chashni");
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.data.menuItems.length, 1);
+    const missing = await fetch(base + "/api/v1/restaurants/missing");
+    assert.equal(missing.status, 404);
+  }, client);
+});
+
+test("reservation validation rejects invalid dates, names and party sizes", async () => {
+  const client = { branch: { findUnique: async () => { throw new Error("must not query invalid input"); } } };
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/branches/branch-1/reservations", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ guestName: " ", startsAt: "not-a-date", partySize: 0 })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 400);
+    assert.equal(body.error, "VALIDATION_ERROR");
+  }, client);
+});
+
+test("reservation creation returns 404 for an unknown branch", async () => {
+  const client = { branch: { findUnique: async () => null } };
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/branches/missing/reservations", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ guestName: "مهمان آزمایشی", startsAt: new Date(Date.now() + 86400000).toISOString(), partySize: 2 })
+    });
+    assert.equal(response.status, 404);
+    assert.equal((await response.json()).error, "BRANCH_NOT_FOUND");
+  }, client);
+});
+
+test("reservation creation persists a validated reservation", async () => {
+  const client = {
+    branch: { findUnique: async ({ where }) => ({ id: where.id }) },
+    reservation: { create: async ({ data }) => ({ id: "reservation-1", ...data, status: "pending" }) }
+  };
+  await withServer(async (base) => {
+    const startsAt = new Date(Date.now() + 86400000).toISOString();
+    const response = await fetch(base + "/api/v1/branches/branch-1/reservations", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ guestName: "مهمان آزمایشی", startsAt, partySize: 2 })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 201);
+    assert.equal(body.data.id, "reservation-1");
+    assert.equal(body.data.status, "pending");
+    assert.equal(body.data.partySize, 2);
+  }, client);
+});
