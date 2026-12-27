@@ -51,6 +51,11 @@ describe("کتاب‌خانه catalogue", () => {
 
   it("confirms a clearly labelled demo checkout", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "افزودن در ستایش سایه‌ها به فهرست مطالعه" }).parentElement.querySelector(".wish-button") || screen.getByRole("button", { name: "جزئیات کتاب در ستایش سایه‌ها" }));
-  });
-});
+    fireEvent.click(screen.getByRole("button", { name: "جزئیات کتاب در ستایش سایه‌ها" }));
+    const detail = screen.getByRole("dialog", { name: "در ستایش سایه‌ها" });
+    fireEvent.click(within(detail).getByRole("button", { name: "افزودن به سبد" }));
+    fireEvent.click(screen.getByRole("button", { name: /سبد خرید/ }));
+    const cart = screen.getByRole("dialog", { name: "سبد خرید" });
+    fireEvent.click(within(cart).getByRole("button", { name: "ثبت سفارش آزمایشی" }));
+    expect(screen.getByRole("dialog", { name: "سفارش آزمایشی ثبت شد." })).toHaveTextContent("در ستایش سایه‌ها");
+  });});
