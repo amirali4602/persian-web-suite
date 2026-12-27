@@ -70,8 +70,8 @@ function App() {
     <header className="cafe-nav">
       <a className="cafe-brand" href="#home">کافه‌نگار<span>.</span></a>
       <span className="nav-caption">منوی روز · قهوه و آرامش</span>
-      <button className="table-pill" aria-label={`میز شماره ${tableNumber}`}>میز {Number(tableNumber).toLocaleString("fa-IR")}</button>
-      <button className="order-button" onClick={() => setCartOpen(true)} aria-label={`سفارش میز، ${cartCount} قلم`}>سفارش شما <b>{cartCount.toLocaleString("fa-IR")}</b></button>
+      <button className="table-pill" aria-label={`میز شماره ${Number(tableNumber).toLocaleString("fa-IR")}`}>میز {Number(tableNumber).toLocaleString("fa-IR")}</button>
+      <button className="order-button" onClick={() => setCartOpen(true)} aria-label={`سفارش میز، ${cartCount.toLocaleString("fa-IR")} قلم`}>سفارش شما <b>{cartCount.toLocaleString("fa-IR")}</b></button>
     </header>
 
     <section className="cafe-welcome" id="home">
