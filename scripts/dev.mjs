@@ -16,7 +16,10 @@ function stopAll(exitCode = 0) {
 
 for (const app of applications) {
   for (const part of ["backend", "frontend"]) {
-    const child = spawn(npmCommand, ["run", "dev"], {
+    // Use the stable start command for APIs; Node --watch can race its own
+    // restart and briefly leave the API port occupied during parallel smoke tests.
+    const script = part === "backend" ? "start" : "dev";
+    const child = spawn(npmCommand, ["run", script], {
       cwd: new URL(`../apps/${app}/${part}/`, import.meta.url),
       stdio: ["ignore", "pipe", "pipe"],
       shell: process.platform === "win32",
