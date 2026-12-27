@@ -1,5 +1,18 @@
 # Contributing
 
+## Current session update — 2026-12-27
+
+- Latest main: `9d1181ea0c3b9a063a916f9f48a71b381948b1de`; exact-main CI run [52132484749](https://github.com/amirali4602/persian-web-suite/actions/runs/52132484749) passed all 7/7 jobs.
+- PR #14 merged at `218c19de740d90eeac28b5732371343df106ccdf` from exact head `cfd6df47c6e9d21ab42917884b4ceee97c5099d4`; exact-head CI [52081320448](https://github.com/amirali4602/persian-web-suite/actions/runs/52081320448) passed 7/7. No review submissions or review threads were recorded.
+- PR #28 merged at current main; exact head `54edd2860bee43c4c6fd75bb681bce7a5742eda4`, exact-head CI [52132240883](https://github.com/amirali4602/persian-web-suite/actions/runs/52132240883) passed 7/7.
+- Earlier main CI [52081132557](https://github.com/amirali4602/persian-web-suite/actions/runs/52081132557) passed 7/7 on `c57741f24a505a6034d354c35e643dfa4d2cc1a1`; this is historical, not the latest main SHA.
+- No open PRs; Issue #2 remains open. Latest known main branch is `9d1181ea0c3b9a063a916f9f48a71b381948b1de`.
+- User explicitly resumed Sprint 1 Figma work in the current request. This supersedes older handoff text saying not to inspect/call Figma until asked.
+- Figma MCP metadata retry was blocked by the Starter-plan call limit. The active Composio Figma connection was also rate-limited (HTTP 429) for Chashni, Cafe Negar, Pooshak and Roydadino. Ketabkhane metadata and frame node `2:2` were retrieved successfully through Composio: file name “Persian Web Suite — Ketabkhane | Bookstore”, role owner, link access view, one page (“01 — Brand & Homepage”), one 1440×1120 homepage frame. The inspected frame contains a wordmark/navigation, hero copy, a visual placeholder and three discovery cards; no search field was present in the returned node tree. Mobile/responsive, detail, author/publisher, cart/checkout and inventory coverage were not verified. A render URL was returned but could not be opened for visual inspection. This is partial structural evidence only, not visual acceptance.
+- No Figma canvas edits were made. Composio discovery exposed read/render and variable-management tools, but no editable frame/layer authoring action; Figma MCP canvas authoring remains blocked. Do not claim redesigns or canonical URLs.
+- Keep Issue #2 open. Do not touch duplicate Chashni key `u2lA8s02kzQ5Iyl4Kmbdos`.
+
+
 ## Workflow
 1. Refresh live repository state and read `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `docs/SPRINT_STATUS.md`, `docs/ROADMAP.md` and `docs/ARCHITECTURE.md`.
 2. Work in a focused feature or documentation branch.
@@ -11,7 +24,7 @@
 
 ## Figma instruction
 
-The user currently requests no Figma changes. Use existing designs and do not inspect, redesign, edit or call Figma tools until explicitly asked to resume. Keep issue #2 open.
+The user has explicitly resumed Sprint 1 Figma redesign and verification. Use the five supplied keys, preserve editable layers and Persian RTL, and do not claim changes without evidence. If Figma APIs return rate-limit errors, stop repeated retries and record the blocker. Keep issue #2 open until all acceptance gates pass.
 
 ## Required next-session prompt
 
@@ -76,4 +89,57 @@ WORKING AGREEMENT
 - Never merge failing, stale, conflicted, draft or unverified work.
 - Keep issue #2 open until Figma gates are explicitly resumed and passed.
 - Always finish with a complete next-session prompt.
+```
+
+
+## Authoritative next-session prompt — Figma resume
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER'S CURRENT INSTRUCTION
+- Resume and finish Sprint 1 Figma inspections and redesigns now. The earlier “do not inspect/change Figma until asked” instruction is superseded.
+- Design five genuinely distinct Persian RTL products:
+  - Chashni: photography-led restaurant editorial.
+  - Pooshak: bold fashion campaign and asymmetric grids.
+  - Ketabkhane: search/catalogue-first bookstore.
+  - Cafe Negar: minimal, warm, menu-focused café.
+  - Roydadino: dynamic event discovery, date navigation and varied cards.
+- Preserve each app's identity and editable Figma layers. Do not touch duplicate Chashni key u2lA8s02kzQ5Iyl4Kmbdos.
+- Do not claim Figma edits, visual verification or canonical URLs without returned evidence. Keep Issue #2 open until every hard acceptance gate passes. User performs final visual acceptance of all five applications together.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live GitHub main SHA, open PRs, issues, branches and Actions; verify checks against exact SHAs.
+2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md and docs/ARCHITECTURE.md.
+3. Recheck Figma access. Figma MCP metadata hit the Starter-plan call limit. The active Composio Figma connection returned HTTP 429 for four files; one Ketabkhane file was partially inspected. Retry after rate limits reset, one file at a time, and avoid repeated calls while 429 persists.
+4. Use these supplied keys:
+   - Chashni: p1okJQINw7XaEWQQyMy4TV
+   - Cafe Negar: jXA9ic3ahFlTrqxMU761C0
+   - Ketabkhane: fa3m5wQe1LXHtM4I5NyiPy
+   - Pooshak: gKseHyMiRuhn5mdkP9dwgd
+   - Roydadino: ljgFHtRhlMkL9juzUbJXuU
+5. Inspect all pages and relevant frames, capture screenshots, assess actual coverage and responsive/RTL states, then redesign using Figma canvas authoring when available. Composio currently offers Figma file reads/renders and variable operations but no frame/layer authoring tool; do not pretend it can replace canvas editing.
+6. Verify all five files structurally and visually. Update all five design/figma/README.md files and app READMEs only with verified canonical URLs and actual coverage. Do not create duplicates.
+7. Review all hard acceptance criteria. Close Issue #2 only after all required gates pass. User performs final visual acceptance of all five apps together. Start Sprint 2 only after Sprint 1 acceptance.
+
+LATEST VERIFIED GITHUB STATE — 2026-12-27
+- Main: 9d1181ea0c3b9a063a916f9f48a71b381948b1de.
+- PR #14 merged at 218c19de740d90eeac28b5732371343df106ccdf from exact head cfd6df47c6e9d21ab42917884b4ceee97c5099d4; exact-head run 52081320448 passed 7/7.
+- Main run 52081132557 passed 7/7 on historical SHA c57741f24a505a6034d354c35e643dfa4d2cc1a1.
+- PR #28 merged at main from exact head 54edd2860bee43c4c6fd75bb681bce7a5742eda4; exact-head run 52132240883 passed 7/7.
+- Latest main CI run 52132484749 passed 7/7 on exact main SHA 9d1181ea0c3b9a063a916f9f48a71b381948b1de.
+- No open PRs; Issue #2 remains open. Refresh before relying on this snapshot.
+
+KETABKHANE PARTIAL STRUCTURAL AUDIT
+- File name: Persian Web Suite — Ketabkhane | Bookstore.
+- Returned metadata: owner role, linkAccess=view, one page “01 — Brand & Homepage”, frame 2:2 at 1440×1120.
+- The inspected frame contains wordmark/navigation, a hero heading/description, a visual placeholder and three discovery cards. Search input was not present in the returned frame tree. Mobile/responsive and secondary journeys remain unverified. No screenshot visual inspection or canvas edits were completed.
+- Four other file reads returned HTTP 429. Canonical URLs for all five files remain pending verification.
+
+WORKING AGREEMENT
+- JavaScript ES modules only; five independent apps, no shared business UI/domain abstractions.
+- Focused branches and PRs; GitHub Actions validation on exact head SHAs.
+- Automatic merge only with all required checks passing, clean reviews, no unresolved threads, GitHub-confirmed mergeability and non-draft/non-stale status.
+- Keep Issue #2 open until Figma gates pass. Always update project state and handoff after meaningful work and finish with a complete next-session prompt.
 ```
