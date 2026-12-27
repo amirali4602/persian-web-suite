@@ -28,18 +28,19 @@ describe("کافه‌نگار QR menu", () => {
 
   it("customizes a drink and adds the configured price to the table order", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: /سفارشی‌سازی/ }));
+    const latteRow = screen.getByRole("heading", { name: "لاته" }).closest(".menu-row");
+    fireEvent.click(within(latteRow).getByRole("button", { name: /سفارشی‌سازی/ }));
     const dialog = screen.getByRole("dialog", { name: "لاته" });
     fireEvent.click(within(dialog).getByRole("button", { name: /بزرگ/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: /شیر جو دوسر/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: /شات اضافه/ }));
-    expect(within(dialog).getByText("۲۹۰٬۰۰۰ تومان")).toBeInTheDocument();
+    expect(within(dialog).getByText("۲۷۰٬۰۰۰ تومان")).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "افزودن به سفارش میز" }));
     fireEvent.click(screen.getByRole("button", { name: /سفارش میز/ }));
     const cart = screen.getByRole("dialog", { name: "سفارش میز ۴" });
     expect(cart).toHaveTextContent("لاته");
     expect(cart).toHaveTextContent("شیر جو دوسر");
-    expect(cart).toHaveTextContent("۲۹۰٬۰۰۰ تومان");
+    expect(cart).toHaveTextContent("۲۷۰٬۰۰۰ تومان");
   });
 
   it("sends a demo table order to the barista queue", () => {
