@@ -13,7 +13,7 @@
 
 ## Verified GitHub snapshot — 2026-12-27 (refreshed after PR #24)
 
-- Main: 6b32d787167199d5a85e2a552729b4e6ec5cd2b3 (PR #24 squash merge).
+- Main: 6b32d787167199d5a85e2a552729b4e6ec5cd2b3 (PR #25 documentation merge).
 - PR #14 exact head cfd6df47c6e9d21ab42917884b4ceee97c5099d4; run 52081320448 passed 7/7; merge 218c19de740d90eeac28b5732371343df106ccdf.
 - PR #15 exact head 7458ff8582695de214a08e851b66065db8b54f4a; run 52113841395 passed 7/7; merge 6d53969960b1664a7e462e7d0c3c93e9a7e46877.
 - PR #18 exact head 4f1120c81663d993763c8968c8492e6069c3cac5; run 52114850755 passed 7/7; merge 4395dfab82b0da250e68c2e5123f0316e6d62a6c.
