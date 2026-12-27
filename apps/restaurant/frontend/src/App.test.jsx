@@ -69,7 +69,7 @@ describe("چاشنی customer discovery and API integration", () => {
     const dialog = await screen.findByRole("dialog");
     expect(await within(dialog).findByRole("heading", { name: "نارنج" })).toBeInTheDocument();
     expect(await within(dialog).findByText("میرزاقاسمی")).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByRole("button", { name: "افزودن +" }));
+    fireEvent.click(within(dialog).getAllByRole("button", { name: "افزودن +" })[0]);
     expect(screen.getByRole("status")).toHaveTextContent("میرزاقاسمی به سبد اضافه شد");
     fireEvent.click(screen.getByRole("button", { name: /سبد سفارش/ }));
     expect(screen.getByRole("dialog", { name: "سبد سفارش" })).toHaveTextContent("میرزاقاسمی");
