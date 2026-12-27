@@ -45,7 +45,8 @@ describe("کافه‌نگار QR menu", () => {
 
   it("sends a demo table order to the barista queue", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: /سفارشی‌سازی/ }));
+    const latteRow = screen.getByRole("heading", { name: "لاته" }).closest(".menu-row");
+    fireEvent.click(within(latteRow).getByRole("button", { name: /سفارشی‌سازی/ }));
     const dialog = screen.getByRole("dialog", { name: "لاته" });
     fireEvent.click(within(dialog).getByRole("button", { name: "افزودن به سفارش میز" }));
     fireEvent.click(screen.getByRole("button", { name: /سفارش میز/ }));
