@@ -6,11 +6,76 @@
 3. Keep all application code JavaScript; preserve each app's independent domain and visual identity.
 4. Run relevant automated checks and verify GitHub Actions on the exact PR head SHA.
 5. Update project state, sprint status, and handoff documentation before requesting review.
-6. Never merge a pull request without explicit user approval.
+6. Automatic merging is authorized only when exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and the PR is not draft or stale.
 
 ## Required next-session prompt
-Every assistant development session/sprint MUST finish with a complete copy-paste prompt for the next session. Save/update the prompt in `PROJECT_STATE.md` and `docs/CHATGPT_HANDOFF.md`. Include repository URL, exact verified main SHA, active branch/PR, completed work, changed files, exact CI run and result, Figma file links/status for all five apps, blockers, next tasks, manual acceptance requirements, and a reminder not to merge without approval. Do not provide a generic prompt or omit it because the sprint is incomplete.
 
+Copy the complete prompt below into the next ChatGPT session.
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+MANDATORY FIRST ACTIONS
+1. Refresh live GitHub state: main SHA, open PRs, issues, branches, Actions and exact-head checks.
+2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md and docs/ARCHITECTURE.md.
+3. Inspect current backend APIs, Prisma schemas, tests and app READMEs before selecting a Sprint 3 domain slice.
+4. Retry Figma metadata access first. It was blocked by the Figma MCP Starter-plan call limit on 2026-12-27. Do not ask the user to resend keys or URLs.
+5. Do not touch duplicate Chashni key u2lA8s02kzQ5Iyl4Kmbdos.
+
+LATEST VERIFIED GITHUB STATE (RECHECK)
+- Main: a1dab60d725c2869b756bb2b6805f5ea6e59938a (PR #22 squash merge).
+- PR #14 exact head cfd6df47c6e9d21ab42917884b4ceee97c5099d4; run 52081320448 passed 7/7; merge 218c19de740d90eeac28b5732371343df106ccdf.
+- PR #15 exact head 7458ff8582695de214a08e851b66065db8b54f4a; run 52113841395 passed 7/7; merge 6d53969960b1664a7e462e7d0c3c93e9a7e46877.
+- PR #18 exact head 4f1120c81663d993763c8968c8492e6069c3cac5; run 52114850755 passed 7/7; merge 4395dfab82b0da250e68c2e5123f0316e6d62a6c.
+- PR #17 exact head 9ebe6d7102d8eee063babfb02feb0d575caf9e9e; run 52114918609 passed 7/7; merge 349782ed141f7af9930ca3fc301e9f4d2edb2dd5.
+- PR #16 exact head e2e3f34140b94d4e366f753232c04af7dbf47ff5; run 52115475408 passed 7/7; merge 274832f753bf0464b2d8c83ae447d75c6d9dda1b.
+- PR #19 exact head 66f374356fabd85c02aeb748b5ccedd508131dd2; run 52115929168 passed 7/7; merge 2679cb02b74f7046acdf074bbd9d6473b804d667.
+- PR #20 exact head 9ec73c56cba66a596cc82b811082381eade62683; run 52116819627 passed 7/7; merge 5be6392ccd54a21ca853739ac1b352c75e2122e5.
+- PR #21 exact head bf7a0edba1a013db9d820bcf0480605625ae4f24; run 52117227659 passed 7/7; merge 4e5965e0b56a1c3b45a744c251eac9884f89d90e.
+- PR #22 exact head e1e549b4a75b7cd2998aa7cfece94d508ade410a; run 52117738525 passed 7/7; merge a1dab60d725c2869b756bb2b6805f5ea6e59938a.
+- Main post-merge runs 52117159857, 52117669399 and 52118003165 passed 7/7 on their exact merge SHAs.
+- No open PRs at last check. Issue #2 remains open; issue #1 is closed. Refresh before new work.
+
+CURRENT PROJECT STATE
+- Sprint 1 engineering foundation is complete. Figma redesign/verification remains open and deferred by the user's explicit instruction to keep using the existing designs and change/refine them later. Keep issue #2 open; this is a deferral, not acceptance.
+- Sprint 2 frontend customer prototypes are complete for all five apps:
+  - Chashni (#15): restaurant search, filters, menu details, in-memory basket and demo reservation. Five interaction tests.
+  - Cafe Negar (#17): QR-style table query, menu search/filter, drink size/milk/sweetness/extras, live pricing, in-memory table basket and demo barista confirmation. Five tests.
+  - Ketabkhane (#19): title/author/publisher/subject search, genre filters, sorting, book details, wishlist, in-memory basket and demo checkout. Seven tests.
+  - Pooshak (#21): campaign/collection browsing, search/filter/sort, size/color variants, SKU/stock, wishlist, variant-aware basket and demo checkout. Seven tests.
+  - Roydadino (#22): Persian-calendar date navigation, event categories/search, varied event cards, favorites, event detail, ticket types/quantity, in-memory basket and demo checkout. Seven tests.
+- All five exact-head PR runs passed all seven repository jobs; five-app Playwright smoke tests passed. Main SHA a1dab... post-merge CI run 52118003165 passed all seven jobs.
+- PR #18 stabilized root multi-app API startup using backend start scripts (frontends retain dev scripts) to avoid Node watch restart races.
+- All five journeys remain frontend-only prototypes. No API persistence, real reservation/POS integration, inventory reservation, payment, shipping, QR ticket issuance or check-in integration is claimed.
+- Start Sprint 3 app-specific domain workflows and persistence. First inspect Chashni's current API/schema and implement a focused persisted restaurant/menu and/or reservation/order vertical slice with real PostgreSQL integration tests. Do not assume routes exist; inspect before designing. Keep each app domain independent. Then plan equivalent Cafe Negar, Ketabkhane, Pooshak and Roydadino backend slices.
+- Visual/manual acceptance of all five applications remains the user's responsibility during later QA/polish.
+
+FIGMA FILES — USER-PROVIDED KEYS, NOT YET VERIFIED
+- Chashni: p1okJQINw7XaEWQQyMy4TV
+- Cafe Negar: jXA9ic3ahFlTrqxMU761C0
+- Ketabkhane: fa3m5wQe1LXHtM4I5NyiPy
+- Pooshak: gKseHyMiRuhn5mdkP9dwgd
+- Roydadino: ljgFHtRhlMkL9juzUbJXuU
+Do not touch duplicate key u2lA8s02kzQ5Iyl4Kmbdos. Figma metadata, screenshots, page inventories and edits were unavailable because of the Starter-plan call limit. Continue with existing designs; never claim verification or modification without evidence.
+
+LATER FIGMA REFINEMENT
+- Chashni: photography-led restaurant editorial.
+- Pooshak: bold fashion campaign and asymmetric grids.
+- Ketabkhane: search/catalogue-first bookstore.
+- Cafe Negar: minimal, warm, menu-focused café.
+- Roydadino: dynamic event discovery, date navigation and varied cards.
+When access returns, make layouts genuinely different, preserve Persian RTL and editable layers, verify actual contents, then update all five Figma READMEs and app README links with canonical verified URLs and real coverage. Do not create duplicates.
+
+WORKING AGREEMENT
+- JavaScript ES modules only.
+- Five independent Persian-first apps; no shared business UI/domain abstractions or recolored common template.
+- Focused branches and PRs; GitHub Actions for validation; exact-SHA verification.
+- Automatic merging only when exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and PR is not draft or stale.
+- Update project state, handoff, sprint status and roadmap after meaningful work.
+- Visual/manual acceptance of all five apps remains the user's responsibility during later QA.
+- Always finish with a complete next-session prompt.
+```
 
 ## Full project context
 Before contributing, read `docs/PROJECT_CONTEXT.md`. It is the durable reference for the five product scopes, per-app independence, stack constraints, RTL/accessibility, visual identities, Figma deliverables, sprint acceptance criteria and user workflow expectations. Keep it synchronized when project decisions materially change.
