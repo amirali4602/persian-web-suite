@@ -1,32 +1,95 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-const restaurants = [
-  { id: "narenj", name: "نارنج", area: "رشت · گلسار", category: "ایرانی", rating: "۴٫۸", time: "۲۵–۳۵ دقیقه", price: "اقتصادی", description: "غذاهای شمالی با سبزی‌های تازه و دستورهای خانگی.", accent: "orange", tags: ["میرزاقاسمی", "باقالی‌قاتق", "کباب ترش"], menu: [{ id: "m1", name: "میرزاقاسمی", description: "بادمجان دودی، سیر تازه و تخم‌مرغ", price: 185000 }, { id: "m2", name: "باقالی‌قاتق", description: "باقالی رشتی، شوید و تخم‌مرغ", price: 210000 }, { id: "m3", name: "کباب ترش", description: "گوشت مزه‌دارشده با رب انار", price: 390000 }] },
-  { id: "dizi", name: "دیگ و دیزی", area: "رشت · منظریه", category: "سنتی", rating: "۴٫۶", time: "۳۰–۴۰ دقیقه", price: "متوسط", description: "دیزی سنگی و خوراک‌های آرام‌پز، هر روز تازه.", accent: "green", tags: ["دیزی سنگی", "کشک بادمجان"], menu: [{ id: "m4", name: "دیزی سنگی", description: "گوشت گوسفندی، نخود و لوبیا", price: 275000 }, { id: "m5", name: "کشک بادمجان", description: "بادمجان کبابی، کشک و نعنا", price: 165000 }] },
-  { id: "pasta", name: "پاستا روم", area: "رشت · معلم", category: "بین‌الملل", rating: "۴٫۷", time: "۲۰–۳۰ دقیقه", price: "متوسط", description: "پاستاهای دست‌ساز با سس‌های روز و مواد تازه.", accent: "red", tags: ["آلفردو", "پستو"], menu: [{ id: "m6", name: "پاستا آلفردو", description: "مرغ گریل، قارچ و سس خامه‌ای", price: 320000 }, { id: "m7", name: "پاستا پستو", description: "ریحان، گردو و پنیر پارمزان", price: 295000 }] },
-  { id: "kebab", name: "خانه کباب", area: "رشت · منظریه", category: "ایرانی", rating: "۴٫۵", time: "۳۵–۴۵ دقیقه", price: "متوسط", description: "کباب زغالی و برنج ایرانی با عطر کره محلی.", accent: "gold", tags: ["کوبیده", "جوجه زعفرانی"], menu: [{ id: "m8", name: "کباب کوبیده", description: "دو سیخ گوشت تازه با برنج ایرانی", price: 340000 }, { id: "m9", name: "جوجه زعفرانی", description: "مرغ زعفرانی با دورچین", price: 310000 }] }
-];
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:41001";
 const categories = ["همه", "ایرانی", "سنتی", "بین‌الملل"];
+const presentation = {
+  narenj: { area: "رشت · گلسار", category: "ایرانی", rating: "۴٫۸", time: "۲۵–۳۵ دقیقه", price: "اقتصادی", accent: "orange", tags: ["میرزاقاسمی", "باقالی‌قاتق", "کباب ترش"] },
+  "dig-o-dizi": { area: "رشت · منظریه", category: "سنتی", rating: "۴٫۶", time: "۳۰–۴۰ دقیقه", price: "متوسط", accent: "green", tags: ["دیزی سنگی", "کشک بادمجان"] },
+  "pasta-room": { area: "رشت · معلم", category: "بین‌الملل", rating: "۴٫۷", time: "۲۰–۳۰ دقیقه", price: "متوسط", accent: "red", tags: ["آلفردو", "پستو"] },
+  "khane-kebab": { area: "رشت · منظریه", category: "ایرانی", rating: "۴٫۵", time: "۳۵–۴۵ دقیقه", price: "متوسط", accent: "gold", tags: ["کوبیده", "جوجه زعفرانی"] }
+};
 const formatPrice = (value) => new Intl.NumberFormat("fa-IR").format(value) + " تومان";
+const messageForError = (error) => error?.message || "ارتباط با سرویس چاشنی برقرار نشد. دوباره تلاش کن.";
+
+async function readJson(response) {
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(body.message || "در دریافت اطلاعات مشکلی پیش آمد.");
+    error.status = response.status;
+    throw error;
+  }
+  return body;
+}
+
+function mapRestaurant(item) {
+  return {
+    ...presentation[item.slug],
+    id: item.slug,
+    slug: item.slug,
+    name: item.name,
+    description: item.description ?? "",
+    branches: item.branches ?? []
+  };
+}
 
 function App() {
+  const [restaurants, setRestaurants] = useState([]);
+  const [catalogueLoading, setCatalogueLoading] = useState(true);
+  const [catalogueError, setCatalogueError] = useState("");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("همه");
   const [selected, setSelected] = useState(null);
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [reservation, setReservation] = useState(null);
-  const [reservationForm, setReservationForm] = useState({ name: "", date: "", time: "۱۹:۰۰", guests: "۲" });
+  const [reservationForm, setReservationForm] = useState({ name: "", date: "", time: "19:00", guests: "2" });
+  const [reservationError, setReservationError] = useState("");
+  const [reservationSubmitting, setReservationSubmitting] = useState(false);
   const [notice, setNotice] = useState("");
+
+  async function loadCatalogue(signal) {
+    setCatalogueLoading(true);
+    setCatalogueError("");
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/restaurants`, { signal });
+      const body = await readJson(response);
+      setRestaurants((body.data ?? []).map(mapRestaurant));
+    } catch (error) {
+      if (error.name !== "AbortError") setCatalogueError(messageForError(error));
+    } finally {
+      if (!signal?.aborted) setCatalogueLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadCatalogue(controller.signal);
+    return () => controller.abort();
+  }, []);
 
   const visibleRestaurants = useMemo(() => restaurants.filter((item) => {
     const matchesCategory = category === "همه" || item.category === category;
-    const matchesQuery = `${item.name} ${item.area} ${item.tags.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase());
+    const matchesQuery = `${item.name} ${item.area ?? ""} ${(item.tags ?? []).join(" ")}`.toLowerCase().includes(query.trim().toLowerCase());
     return matchesCategory && matchesQuery;
-  }), [category, query]);
+  }), [restaurants, category, query]);
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
   const cartTotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+
+  async function openRestaurant(restaurant) {
+    setSelected({ ...restaurant, menu: [], menuLoading: true, menuError: "" });
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/restaurants/${encodeURIComponent(restaurant.slug)}`);
+      const body = await readJson(response);
+      setSelected((current) => current?.slug === restaurant.slug
+        ? { ...current, ...body.data, menu: body.data.menuItems ?? [], menuLoading: false, menuError: "" }
+        : current);
+    } catch (error) {
+      setSelected((current) => current?.slug === restaurant.slug
+        ? { ...current, menuLoading: false, menuError: messageForError(error) }
+        : current);
+    }
+  }
 
   function addToCart(restaurant, menuItem) {
     setCart((current) => {
@@ -39,6 +102,37 @@ function App() {
 
   function changeQuantity(id, amount) {
     setCart((current) => current.map((item) => item.id === id ? { ...item, quantity: item.quantity + amount } : item).filter((item) => item.quantity > 0));
+  }
+
+  async function submitReservation(event) {
+    event.preventDefault();
+    setReservationError("");
+    if (!reservation?.branchId) {
+      setReservationError("برای این رستوران هنوز شعبه‌ای جهت رزرو ثبت نشده است.");
+      return;
+    }
+    setReservationSubmitting(true);
+    try {
+      const startsAt = new Date(`${reservationForm.date}T${reservationForm.time}:00`).toISOString();
+      const response = await fetch(`${API_BASE_URL}/api/v1/branches/${encodeURIComponent(reservation.branchId)}/reservations`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          guestName: reservationForm.name.trim(),
+          startsAt,
+          partySize: Number(reservationForm.guests)
+        })
+      });
+      const body = await readJson(response);
+      setReservation({ open: false, confirmed: true, restaurant: reservation.restaurant, data: body.data });
+      setNotice("درخواست رزرو در سامانه ثبت شد.");
+    } catch (error) {
+      setReservationError(error.status === 400
+        ? "اطلاعات رزرو معتبر نیست؛ تاریخ آینده و تعداد مهمان را بررسی کن."
+        : messageForError(error));
+    } finally {
+      setReservationSubmitting(false);
+    }
   }
 
   return <main className="shell" dir="rtl">
@@ -66,11 +160,13 @@ function App() {
       <label className="search-box"><span aria-hidden="true">⌕</span><input aria-label="جست‌وجوی رستوران یا غذا" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="نام رستوران، محله یا غذای دلخواه..." /><kbd>جست‌وجو</kbd></label>
       <div className="category-list" role="group" aria-label="دسته‌بندی رستوران‌ها">{categories.map((item) => <button key={item} className={category === item ? "category active" : "category"} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
       <div className="restaurant-grid">
-        {visibleRestaurants.map((item, index) => <article className={`restaurant-card ${item.accent}`} key={item.id}>
-          <button className="card-visual" onClick={() => setSelected(item)} aria-label={`مشاهده‌ی منوی ${item.name}`}><span className="visual-index">۰{index + 1}</span><span className="visual-stamp">{item.category}</span><span className="visual-title">{item.name}</span></button>
-          <div className="card-body"><div className="card-title"><h3>{item.name}</h3><span className="rating">★ {item.rating}</span></div><p>{item.description}</p><div className="card-meta"><span>⌖ {item.area}</span><span>◷ {item.time}</span></div><div className="card-bottom"><span>{item.price}</span><button onClick={() => setSelected(item)}>مشاهده منو <b>←</b></button></div></div>
+        {catalogueLoading && <div className="api-state" role="status">در حال دریافت رستوران‌ها از چاشنی…</div>}
+        {catalogueError && <div className="api-error" role="alert"><strong>دریافت رستوران‌ها ناموفق بود.</strong><p>{catalogueError}</p><button onClick={() => loadCatalogue()}>تلاش دوباره</button></div>}
+        {!catalogueLoading && !catalogueError && visibleRestaurants.map((item, index) => <article className={`restaurant-card ${item.accent ?? ""}`} key={item.id}>
+          <button className="card-visual" onClick={() => openRestaurant(item)} aria-label={`مشاهده‌ی منوی ${item.name}`}><span className="visual-index">۰{index + 1}</span><span className="visual-stamp">{item.category ?? "رستوران"}</span><span className="visual-title">{item.name}</span></button>
+          <div className="card-body"><div className="card-title"><h3>{item.name}</h3><span className="rating">★ {item.rating ?? "جدید"}</span></div><p>{item.description}</p><div className="card-meta"><span>⌖ {item.area ?? item.branches?.[0]?.address}</span><span>◷ {item.time ?? "ثبت سفارش"}</span></div><div className="card-bottom"><span>{item.price ?? "مشاهده منو"}</span><button onClick={() => openRestaurant(item)}>مشاهده منو <b>←</b></button></div></div>
         </article>)}
-        {visibleRestaurants.length === 0 && <div className="empty-state"><strong>چیزی پیدا نکردیم.</strong><p>عبارت دیگری جست‌وجو کن یا دسته‌بندی را تغییر بده.</p><button onClick={() => { setQuery(""); setCategory("همه"); }}>پاک کردن فیلترها</button></div>}
+        {!catalogueLoading && !catalogueError && visibleRestaurants.length === 0 && <div className="empty-state"><strong>چیزی پیدا نکردیم.</strong><p>عبارت دیگری جست‌وجو کن یا دسته‌بندی را تغییر بده.</p><button onClick={() => { setQuery(""); setCategory("همه"); }}>پاک کردن فیلترها</button></div>}
       </div>
     </section>
 
@@ -80,18 +176,24 @@ function App() {
     {selected && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
       <section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <button className="modal-close" onClick={() => setSelected(null)} aria-label="بستن">×</button>
-        <span className="eyebrow">{selected.area} · امتیاز {selected.rating}</span><h2 id="detail-title">{selected.name}</h2><p>{selected.description}</p>
-        <div className="menu-list"><h3>منوی پیشنهادی</h3>{selected.menu.map((item) => <article className="menu-item" key={item.id}><div><strong>{item.name}</strong><p>{item.description}</p><span>{formatPrice(item.price)}</span></div><button onClick={() => addToCart(selected, item)}>افزودن +</button></article>)}</div>
-        <button className="reserve-link" onClick={() => { const restaurantName = selected.name; setReservationForm((form) => ({ ...form, restaurant: restaurantName })); setSelected(null); setReservation({ open: true, restaurant: restaurantName }); }}>درخواست رزرو میز</button>
+        <span className="eyebrow">{selected.area ?? selected.branches?.[0]?.address} · امتیاز {selected.rating ?? "جدید"}</span><h2 id="detail-title">{selected.name}</h2><p>{selected.description}</p>
+        <div className="menu-list"><h3>منوی پیشنهادی</h3>
+          {selected.menuLoading && <p className="api-state" role="status">در حال دریافت منو…</p>}
+          {selected.menuError && <p className="api-error" role="alert">{selected.menuError}</p>}
+          {!selected.menuLoading && !selected.menuError && selected.menu.length === 0 && <p>فعلاً آیتمی در منو ثبت نشده است.</p>}
+          {selected.menu.map((item) => <article className="menu-item" key={item.id}><div><strong>{item.name}</strong><p>{item.description}</p><span>{formatPrice(item.price)}</span></div><button onClick={() => addToCart(selected, item)}>افزودن +</button></article>)}
+        </div>
+        <button className="reserve-link" disabled={selected.menuLoading || !selected.branches?.length} onClick={() => { setReservationError(""); setReservationForm((form) => ({ ...form, restaurant: selected.name })); setReservation({ open: true, restaurant: selected.name, branchId: selected.branches?.[0]?.id }); setSelected(null); }}>درخواست رزرو میز</button>
       </section>
     </div>}
 
-    {reservation?.open && <div className="modal-backdrop"><form className="detail-modal reservation-form" role="dialog" aria-modal="true" aria-labelledby="reserve-title" onSubmit={(event) => { event.preventDefault(); setSelected(null); setReservation({ open: false, confirmed: true, restaurant: reservation.restaurant }); setNotice("درخواست رزرو به‌صورت آزمایشی ثبت شد."); }}><button type="button" className="modal-close" onClick={() => setReservation(null)} aria-label="بستن">×</button><span className="eyebrow">قرار خوش‌طعم شما</span><h2 id="reserve-title">رزرو میز در {reservation.restaurant}</h2><label>نام شما<input required value={reservationForm.name} onChange={(event) => setReservationForm({ ...reservationForm, name: event.target.value })} placeholder="نام و نام خانوادگی" /></label><div className="form-row"><label>تاریخ<input required type="date" value={reservationForm.date} onChange={(event) => setReservationForm({ ...reservationForm, date: event.target.value })} /></label><label>ساعت<select value={reservationForm.time} onChange={(event) => setReservationForm({ ...reservationForm, time: event.target.value })}><option>۱۸:۰۰</option><option>۱۹:۰۰</option><option>۲۰:۰۰</option><option>۲۱:۰۰</option></select></label></div><label>تعداد نفرات<select value={reservationForm.guests} onChange={(event) => setReservationForm({ ...reservationForm, guests: event.target.value })}><option value="۲">۲ نفر</option><option value="۳">۳ نفر</option><option value="۴">۴ نفر</option><option value="۵">۵ نفر</option><option value="۶">۶ نفر</option></select></label><button className="primary submit-reservation" type="submit">ثبت درخواست رزرو</button></form></div>}
+    {reservation?.open && <div className="modal-backdrop"><form className="detail-modal reservation-form" role="dialog" aria-modal="true" aria-labelledby="reserve-title" onSubmit={submitReservation}><button type="button" className="modal-close" onClick={() => setReservation(null)} aria-label="بستن">×</button><span className="eyebrow">قرار خوش‌طعم شما</span><h2 id="reserve-title">رزرو میز در {reservation.restaurant}</h2>{reservationError && <p className="api-error" role="alert">{reservationError}</p>}<label>نام شما<input required minLength="2" maxLength="100" value={reservationForm.name} onChange={(event) => setReservationForm({ ...reservationForm, name: event.target.value })} placeholder="نام و نام خانوادگی" /></label><div className="form-row"><label>تاریخ<input required type="date" min={new Date().toISOString().slice(0, 10)} value={reservationForm.date} onChange={(event) => setReservationForm({ ...reservationForm, date: event.target.value })} /></label><label>ساعت<select value={reservationForm.time} onChange={(event) => setReservationForm({ ...reservationForm, time: event.target.value })}><option value="18:00">۱۸:۰۰</option><option value="19:00">۱۹:۰۰</option><option value="20:00">۲۰:۰۰</option><option value="21:00">۲۱:۰۰</option></select></label></div><label>تعداد نفرات<select value={reservationForm.guests} onChange={(event) => setReservationForm({ ...reservationForm, guests: event.target.value })}><option value="2">۲ نفر</option><option value="3">۳ نفر</option><option value="4">۴ نفر</option><option value="5">۵ نفر</option><option value="6">۶ نفر</option></select></label><button className="primary submit-reservation" type="submit" disabled={reservationSubmitting}>{reservationSubmitting ? "در حال ثبت…" : "ثبت درخواست رزرو"}</button></form></div>}
 
-    {reservation?.confirmed && <div className="modal-backdrop"><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="confirmed-title"><button className="modal-close" onClick={() => setReservation(null)} aria-label="بستن">×</button><span className="eyebrow">درخواست آماده شد</span><h2 id="confirmed-title">ممنون، {reservationForm.name}!</h2><p>درخواست آزمایشی شما برای {reservation.restaurant} در تاریخ {reservationForm.date}، ساعت {reservationForm.time} و برای {reservationForm.guests} نفر ثبت شد.</p><button className="primary" onClick={() => setReservation(null)}>متوجه شدم</button></section></div>}
+    {reservation?.confirmed && <div className="modal-backdrop"><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="confirmed-title"><button className="modal-close" onClick={() => setReservation(null)} aria-label="بستن">×</button><span className="eyebrow">درخواست ثبت شد · کد {reservation.data?.id}</span><h2 id="confirmed-title">ممنون، {reservation.data?.guestName}!</h2><p>درخواست شما برای {reservation.restaurant} در تاریخ {new Date(reservation.data.startsAt).toLocaleString("fa-IR")} و برای {reservation.data.partySize.toLocaleString("fa-IR")} نفر در سامانه ثبت شد. وضعیت فعلی: در انتظار تأیید رستوران.</p><button className="primary" onClick={() => setReservation(null)}>متوجه شدم</button></section></div>}
 
     {cartOpen && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}><section className="detail-modal cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title"><button className="modal-close" onClick={() => setCartOpen(false)} aria-label="بستن">×</button><span className="eyebrow">انتخاب‌های خوشمزه</span><h2 id="cart-title">سبد سفارش</h2>{cart.length === 0 ? <p>سبدت هنوز خالی است. از منوی رستوران‌ها چیزی انتخاب کن.</p> : <>{cart.map((item) => <article className="cart-item" key={item.id}><div><strong>{item.name}</strong><small>{item.restaurant} · {formatPrice(item.price)}</small></div><div className="quantity"><button aria-label={`کم کردن ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button><span>{item.quantity.toLocaleString("fa-IR")}</span><button aria-label={`زیاد کردن ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button></div></article>)}<div className="cart-total"><span>جمع سفارش</span><strong>{formatPrice(cartTotal)}</strong></div><p className="prototype-note">این سبد در حال حاضر نمایشی است و به درگاه پرداخت متصل نیست.</p></>}</section></div>}
     {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice("")} aria-label="بستن پیام">×</button></div>}
   </main>;
 }
+
 export default App;
