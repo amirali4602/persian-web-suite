@@ -12,7 +12,7 @@ describe("رویدادینو event discovery", () => {
 
   it("navigates the date strip to a selected day", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "نمایش رویدادهای ۴ دی" }));
+    fireEvent.click(screen.getByRole("button", { name: "نمایش رویدادهای ۱۴ دی" }));
     expect(document.querySelectorAll(".event-card")).toHaveLength(1);
     expect(screen.getByRole("heading", { name: "اتاق آخر" })).toBeInTheDocument();
   });
