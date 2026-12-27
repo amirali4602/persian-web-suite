@@ -1,31 +1,23 @@
 # پوشاک — Figma Design File
 
-**Figma integration:** Account connection verified.  
-**File status:** Not verified — canonical URL/key verification pending.  
+**Known file key:** `gKseHyMiRuhn5mdkP9dwgd` (provided by the user; metadata not yet independently verified).  
 **Canonical URL:** Pending verification.  
-**File key:** Pending verification.  
-**Editable file existence:** Not verified.  
-**Actual page/layer inspection:** Not performed; no canonical file key or creation receipt was available.
+**File status:** Pending verification — the user supplied a known key; editability, metadata and contents are not yet independently verified.ng file is identified by a user-provided key; editability, metadata and contents remain unverified.  
+**Last access attempt:** 2026-12-27; metadata read blocked by Figma MCP Starter-plan tool-call limit.
 
-The connected Figma identity/team plan is authenticated, but the available Figma tools in this session do not provide workspace file search/listing. File inspection requires a known file key. Historical notes that a creation operation was issued are not proof that a file exists. Do not invent a URL/key or create a duplicate until the existing workspace has been checked.
-
-## Required pages
+## Required pages and coverage to inspect
 Cover/brand; collections/merchandising; desktop storefront/campaign; mobile storefront; product gallery and variants; cart/checkout; order tracking; catalog/inventory admin; design system; RTL/accessibility/responsive annotations.
 
-## Visual direction
-Bold fashion-editorial composition, distinctive typography, strong photography and deliberate asymmetry. Do not reuse other apps' layouts.
+## Required redesign direction
+Bold fashion campaign and asymmetric grids. Use strong campaign art direction, editorial typography, deliberately uneven image scales and expressive collection storytelling. Avoid a conventional product-card grid as the entire page and avoid recolored shared templates.
 
 ## Verification checklist
-- [ ] Locate the existing file in the Figma workspace.
-- [ ] Confirm its canonical editable URL and file key.
-- [ ] Inspect actual pages/layers and list what is present or missing.
-- [ ] Record design coverage and gaps; link the verified file from `apps/fashion/README.md`.
-- [ ] Do not claim design completion until required flows are reviewed against implementation.
+- [ ] Retry metadata and screenshot access when Figma tool quota is available.
+- [ ] Confirm canonical editable URL, file key and actual pages/layers.
+- [ ] Record present/missing collections/campaigns, product galleries, size/color variants, cart/checkout, tracking, admin, desktop/mobile, design system, RTL, responsive and accessibility coverage.
+- [ ] Redesign and verify asymmetric composition, campaign hierarchy, navigation and editable layers.
+- [ ] Link verified file from `apps/fashion/README.md`.
+- [ ] Do not claim design completion until required content is verified; user performs final visual acceptance of all five apps together.
 
-## Verification attempt — 2026-12-27
-
-- Figma identity and team membership verified; the account has a Full seat and admin role on the Starter team plan.
-- No canonical file URL, file key, folder/project URL, or creation receipt was available in this session.
-- The connected workspace-search tool searches Weave workflows only; it is not a Design-file search/list endpoint. File metadata and layer inspection require a known file key.
-- Consequently, no actual pages/layers, collections/campaigns, product galleries, size/color variants, cart/checkout, tracking, admin states, design-system assets, RTL behavior, or accessibility annotations could be inspected. All design coverage remains **unverified**, not assumed missing or complete.
-- Next required input: canonical editable Figma file URL for پوشاک, or a Figma project/folder URL that identifies it. Do not create a replacement before locating the existing file.
+## Session note — 2026-12-27
+User supplied the known key above. A Figma session was created for the task, but metadata access was rejected by the Starter-plan tool-call limit. No screenshot, page inventory or edit was returned. No changes are claimed.

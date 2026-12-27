@@ -1,28 +1,23 @@
 # رویدادینو — Figma Design File
 
-**Figma connection:** Authenticated.  
-**File status:** Not verified — canonical URL/key verification pending.  
-**Canonical URL:** Pending verification. **File key:** Pending verification.  
-**Editable file existence:** Unverified. **Page/layer inspection:** Not performed.
+**Known file key:** `ljgFHtRhlMkL9juzUbJXuU` (provided by the user; metadata not yet independently verified).  
+**Canonical URL:** Pending verification.  
+**File status:** Pending verification — the user supplied a known key; editability, metadata and contents are not yet independently verified.ng file is identified by a user-provided key; editability, metadata and contents remain unverified.  
+**Last access attempt:** 2026-12-27; metadata read blocked by Figma MCP Starter-plan tool-call limit.
 
-The connected Figma tools in this session expose no workspace file search/list operation; inspection requires a known key. Historical create-operation notes do not prove file existence. Do not invent a URL/key or create a duplicate before checking the existing workspace.
+## Required pages and coverage to inspect
+Cover/brand; discovery/search IA; desktop event listing/detail; mobile discovery; date navigation; seat selection; ticket checkout; QR ticket; attendee check-in; organizer dashboard; design system; RTL/accessibility/responsive annotations.
 
-## Required pages
-Cover/brand; discovery/search IA; desktop event listing/detail; mobile discovery; seat selection; ticket checkout; QR ticket; attendee check-in; organizer dashboard; design system; RTL/accessibility/responsive annotations.
-
-## Visual direction
-Vibrant, expressive and dynamic with event-led visual storytelling and clear ticket information; not an ecommerce template.
+## Required redesign direction
+Dynamic event discovery with date navigation and varied event cards. Create an energetic discovery surface with date-led browsing, changing card proportions and strong event imagery; distinguish event categories and ticket availability clearly. Avoid a static ecommerce catalogue or recolored shared template.
 
 ## Verification checklist
-- [ ] Locate existing file; verify canonical editable URL and key.
-- [ ] Inspect actual pages/layers and list present/missing content.
-- [ ] Record design coverage/gaps and link verified file from `apps/events/README.md`.
-- [ ] Do not claim completion until key flows are reviewed against implementation.
+- [ ] Retry metadata and screenshot access when Figma tool quota is available.
+- [ ] Confirm canonical editable URL, file key and actual pages/layers.
+- [ ] Record present/missing discovery/date navigation, event detail, seat selection, ticket checkout, QR ticket, check-in, organizer dashboard, desktop/mobile, design system, RTL, responsive and accessibility coverage.
+- [ ] Redesign and verify dynamic date navigation, varied event cards, visual hierarchy and editable layers.
+- [ ] Link verified file from `apps/events/README.md`.
+- [ ] Do not claim design completion until required content is verified; user performs final visual acceptance of all five apps together.
 
-## Verification attempt — 2026-12-27
-
-- Figma identity and team membership verified; the account has a Full seat and admin role on the Starter team plan.
-- No canonical file URL, file key, folder/project URL, or creation receipt was available in this session.
-- The connected workspace-search tool searches Weave workflows only; it is not a Design-file search/list endpoint. File metadata and layer inspection require a known file key.
-- Consequently, no actual pages/layers, event discovery, seat selection, ticket checkout, QR tickets, check-in, organizer dashboard, desktop/mobile states, design-system assets, RTL behavior, or accessibility annotations could be inspected. All design coverage remains **unverified**, not assumed missing or complete.
-- Next required input: canonical editable Figma file URL for رویدادینو, or a Figma project/folder URL that identifies it. Do not create a replacement before locating the existing file.
+## Session note — 2026-12-27
+User supplied the known key above. A Figma session was created for the task, but metadata access was rejected by the Starter-plan tool-call limit. No screenshot, page inventory or edit was returned. No changes are claimed.

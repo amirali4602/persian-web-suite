@@ -1,134 +1,141 @@
 # Project State — Persian Web Suite
 
-## Verified live snapshot (2026-12-27)
-- Repository: https://github.com/amirali4602/persian-web-suite
-- Main SHA: `33a28d2e58def9ebaf98213e81aad03b01d654c0`.
-- PR #8 merged at `3ac82cec0bc285d6d5ca899e9c281dab97099e7f`; branch `docs/sprint-01-handoff-refresh-v2`; head `6edb3cf1049d2ad92324def6a2cc888e7771b201`.
-- PR #9 merged at `e2ac0477b60dd6a04fc5627394f55e00b6aaab1d`; branch `feat/sprint-01-postgres-readiness-and-local-orchestration`; head `8bc55af8a5c73d40c4c9b363c2be65d81168dd63`; exact-head CI run `52022138141` passed all seven jobs.
-- PR #10 merged at current main `33a28d2e58def9ebaf98213e81aad03b01d654c0`; branch `docs/sprint-01-live-state-and-figma-verification-blocker`; head `3547f8a36a5f62cd5a39a44f1d6641d02b455ebc`; exact-head CI run `52023716322` passed all seven jobs.
-- Post-merge main CI run `52023956685` passed on exact main SHA `33a28d2e58def9ebaf98213e81aad03b01d654c0`.
-- PR #11 open: https://github.com/amirali4602/persian-web-suite/pull/11; branch `test/sprint-01-readiness-failure-coverage`. Code/test head `231cd4b34886344483047bba7708fcf8877f5e86`; after Figma handoff updates, observed head `c2fb812f87b69621b841068ed71d6918746f0d15`. Run `52026263594` was pending on that observed head; subsequent docs commits may advance it. Refresh exact tip and CI before merge.
-- PR #11 had mergeable=true, non-draft, zero reviews and zero review threads at last check. No merge has been performed.
-- One open PR (#11); issue #1 closed; issue #2 open.
-- Refresh the live branch tip and current Actions state before relying on any PR #11 SHA or run status.
+Repository: https://github.com/amirali4602/persian-web-suite
+
+## Verified live snapshot — 2026-12-27
+
+- Current main / PR #11 merge commit: `c3db807ef46654b2baefa7fcc77c4237e60283fc`.
+- PR #11: [merged](https://github.com/amirali4602/persian-web-suite/pull/11); branch `test/sprint-01-readiness-failure-coverage`; exact head `fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202`; merge commit equals current main.
+- PR #11 exact-head Actions run [52026414056](https://github.com/amirali4602/persian-web-suite/actions/runs/52026414056): all seven jobs passed.
+- Post-merge main Actions run [52030086573](https://github.com/amirali4602/persian-web-suite/actions/runs/52030086573): success on exact main SHA `c3db807ef46654b2baefa7fcc77c4237e60283fc`; all seven jobs passed.
+- Open PRs: none.
+- Open issue: [#2 Sprint 1](https://github.com/amirali4602/persian-web-suite/issues/2). Issue #1 is closed.
+- Current branches include main at the SHA above and historical merged feature/docs branches. No active development PR exists.
+- Recheck all live facts at the start of the next session.
 
 ## Sprint 1 engineering foundation
+
 Completed and merged:
 - Five independent React/Vite frontends and Express APIs, app-specific READMEs, OpenAPI descriptions, environment examples and Prisma schemas.
-- PostgreSQL 16 Docker Compose and five isolated schemas.
-- Separate liveness and Prisma SELECT 1 readiness; readiness returns 503 when PostgreSQL is unavailable.
+- PostgreSQL 16 Docker Compose with five isolated schemas.
+- Separate liveness and Prisma `SELECT 1` readiness; readiness returns HTTP 503 when PostgreSQL is unavailable.
 - Root `npm run dev` starts all ten services.
 - Vitest/RTL frontend shell tests, API tests, PostgreSQL integration tests and five-app Playwright smoke tests.
 - Root and per-app frontend/backend high-severity dependency audits.
-- PR #9 exact-head run `52022138141` and PR #10 exact-head run `52023716322`: all seven jobs passed; post-merge main run `52023956685` passed.
+- PR #11 adds one DB-independent readiness failure-path test per app: liveness remains HTTP 200 while readiness returns HTTP 503 with `not_ready` / `disconnected`.
+- Exact-head PR #11 CI and post-merge main CI both passed all seven jobs.
 
-## Engineering verification findings
-- Each frontend currently has three shallow tests: RTL main, product identity and primary h1. No meaningful interaction or workflow coverage yet.
-- Playwright has five app smoke cases validating Persian lang/RTL, visible main/h1, and API liveness. It does not test customer journeys, mobile viewports, keyboard accessibility or database readiness.
-- Audit commands use `npm audit --audit-level=high`; runs passed, but the workflow does not publish an audit report/advisory count.
-- CI starts PostgreSQL 16, waits for each app schema, runs real database readiness success tests, Prisma validation and all app audits.
-- Compose initializes five schemas using `infrastructure/postgres/init.sql`; as normal, init SQL runs only for a newly initialized Postgres data volume.
-- Playwright's webServer starts root `npm run dev`, which launches all five frontends and APIs; all five pairs are smoke-tested.
+## Engineering verification findings and remaining gaps
+
+- Each frontend currently has three shallow shell tests: RTL main, product identity and primary h1. No meaningful customer interaction/workflow coverage yet.
+- Playwright has five smoke cases validating Persian lang/RTL, visible main/h1, and API liveness. It does not test customer journeys, mobile viewports, keyboard accessibility or full readiness behavior.
+- Audit commands use `npm audit --audit-level=high`; passing runs are verified, but the workflow does not preserve a machine-readable audit report/advisory count.
+- CI starts PostgreSQL 16, waits for each app schema, runs real database readiness success tests, Prisma validation and app audits.
+- Compose initializes five schemas using `infrastructure/postgres/init.sql`; init SQL runs only for a newly initialized Postgres data volume.
 - No local Docker-capable runtime or local repository test run was performed in this session.
-- Gap found: PostgreSQL readiness 503 failure behavior was implemented but not directly tested. PR #11 adds one DB-independent failure-path test per app, asserting liveness remains 200 and readiness is 503/not_ready/disconnected when Prisma query rejects. Confirm latest exact-head CI.
 
-## Figma verification — blocker
-- Figma identity/team verified: Full seat, admin role, Starter team plan.
-- The available workspace-search tool is for Weave workflows, not ordinary Design files. File metadata and layer inspection require a known file key.
-- No canonical URLs, file keys, project/folder URL, creation receipts or actual page inventories were available. Historical create-operation notes are not proof of file existence.
-- No duplicate files were created.
-- All five Figma READMEs now record this exact blocker and app-specific unverified design coverage. Canonical URLs/keys, editable existence and actual screens remain unverified.
-- Required next action: obtain the five canonical Figma Design URLs or one Figma project/folder URL that identifies them. Then inspect real pages/layers and update the app READMEs with verified canonical references and actual present/missing findings.
+## Figma verification — blocked by Starter-plan tool-call limit
+
+The user supplied the known existing Figma file keys below. These are recorded as user-provided identifiers, not as independently re-verified metadata. A Figma session was created, but the first metadata read was rejected with the Figma MCP Starter-plan tool-call-limit message. No metadata, page inventory, screenshot or edit could be obtained in this session. No design changes are claimed, and no files were created.
+
+| App | Known file key | Canonical URL | Metadata / screenshots |
+|---|---|---|---|
+| Chashni | `p1okJQINw7XaEWQQyMy4TV` | Pending verification | Blocked by tool-call limit |
+| Cafe Negar | `jXA9ic3ahFlTrqxMU761C0` | Pending verification | Blocked by tool-call limit |
+| Ketabkhane | `fa3m5wQe1LXHtM4I5NyiPy` | Pending verification | Blocked by tool-call limit |
+| Pooshak | `gKseHyMiRuhn5mdkP9dwgd` | Pending verification | Blocked by tool-call limit |
+| Roydadino | `ljgFHtRhlMkL9juzUbJXuU` | Pending verification | Blocked by tool-call limit |
+
+Do not touch the older duplicate Chashni file `u2lA8s02kzQ5Iyl4Kmbdos`.
+
+### Required Figma work when access is available
+
+1. Retry Figma metadata access for all five supplied keys; inspect actual pages, frames, layers and screenshots.
+2. Redesign each existing file so its layout is genuinely distinct, not a recolored common template:
+   - Chashni: photography-led restaurant editorial layout.
+   - Pooshak: bold fashion campaign and asymmetric grids.
+   - Ketabkhane: search/catalogue-first bookstore layout.
+   - Cafe Negar: minimal, warm, menu-focused café layout.
+   - Roydadino: dynamic event discovery, date navigation and varied event cards.
+3. Vary header proportions, page hierarchy, grids, carousel counts, navigation and image treatments.
+4. Preserve Persian RTL, app identity and editable Figma layers.
+5. Verify the resulting changes. Record canonical links, file keys, page inventories, screenshots/verification evidence and remaining gaps in each app's Figma README and link verified files from app READMEs.
+6. Do not claim any file was inspected or edited until a successful tool result confirms it.
 
 ## Remaining Sprint 1 acceptance
-1. Verify five distinct editable Figma files and inspect actual pages/layers.
-2. Record canonical URLs/keys and IA, journeys, desktop/mobile, design systems, RTL, accessibility and responsive coverage/gaps.
-3. Verify and merge PR #11 only after latest exact-head CI passes and all review/merge conditions are met.
-4. Keep visual/manual acceptance for late QA/polish; the user reviews all five apps together.
-5. Close issue #2 only when all Sprint 1 acceptance gates genuinely pass.
+
+1. Complete the five-file Figma inspection and distinct redesign above.
+2. Update all five Figma READMEs with verified canonical references and actual design coverage.
+3. Review remaining Sprint 1 acceptance criteria and engineering gaps against current source/CI.
+4. Close issue #2 only after all hard acceptance requirements pass.
+5. Sprint 2 customer journeys start only after Sprint 1 is accepted.
+6. Visual/manual acceptance of the five apps is reserved for the user; do not perform it on the user's behalf.
 
 ## Working agreement
-- JavaScript ES modules only; five independent Persian-first apps; no shared business UI/domain abstractions.
-- Refresh GitHub state and read project docs before every session.
-- Auto-merge only with passing CI on the latest exact PR head, clean review, no unresolved threads/material risks, GitHub mergeability/no conflicts, and non-draft/non-stale status.
-- Never merge failing, stale, conflicted or unverified work.
-- Visual/manual acceptance is reserved for late QA/polish.
+
+- JavaScript ES modules only; five independent Persian-first apps; no shared business UI/domain abstractions or recolored common template.
+- Refresh live GitHub state and read project docs before every session.
+- Use focused branches and PRs.
+- Automatic merging is authorized only when exact-head CI passes, reviews are clean, there are no unresolved threads/material risks, GitHub confirms mergeability/no conflicts, and the PR is not draft or stale.
+- Never merge failing, stale, conflicted, draft or unverified work.
+- Visual/manual acceptance is reserved for the user.
 
 ## Mandatory next-session prompt
-Copy the complete prompt below into the next ChatGPT session. It is also maintained in `docs/CHATGPT_HANDOFF.md`.
+
+Copy the complete prompt below into the next ChatGPT session.
 
 ```text
-Continue Persian Web Suite — finish Sprint 1 verification:
+Continue Persian Web Suite:
 https://github.com/amirali4602/persian-web-suite
 
 MANDATORY FIRST ACTIONS
-1. Refresh live GitHub state before relying on any snapshot: main SHA, all open PRs, PR branch/head SHAs, checks/runs for exact heads, mergeability, reviews, unresolved threads, branches and issues #1/#2.
-2. Read README.md, PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/ROADMAP.md, docs/ARCHITECTURE.md, docs/SPRINT_STATUS.md, docs/CONTRIBUTING.md, docs/decisions/0001-independent-apps-and-figma.md, all five app READMEs, and all five apps/<app>/design/figma/README.md files.
-3. Inspect the latest repository tree and source before changing anything.
-4. Re-fetch the live PR #11 branch tip and Actions; this prompt's SHA/run snapshot may be stale.
+1. Refresh live GitHub state: main SHA, open PRs, issues, branches, Actions and exact-head checks. Do not trust this snapshot without rechecking.
+2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md and docs/ARCHITECTURE.md.
+3. Inspect the latest merged repository state and the five app Figma READMEs.
+4. Retry Figma metadata access first. The last session hit the Starter-plan Figma MCP tool-call limit. Do not ask for file URLs again; the five file keys are listed below.
+5. Do not touch the older duplicate Chashni file u2lA8s02kzQ5Iyl4Kmbdos.
 
-LAST VERIFIED SNAPSHOT (2026-12-27; recheck)
-- main: 33a28d2e58def9ebaf98213e81aad03b01d654c0
-- PR #8 merged: 3ac82cec0bc285d6d5ca899e9c281dab97099e7f; branch docs/sprint-01-handoff-refresh-v2; head 6edb3cf1049d2ad92324def6a2cc888e7771b201.
-- PR #9 merged: e2ac0477b60dd6a04fc5627394f55e00b6aaab1d; branch feat/sprint-01-postgres-readiness-and-local-orchestration; head 8bc55af8a5c73d40c4c9b363c2be65d81168dd63; exact-head CI run 52022138141 passed all seven jobs.
-- PR #10 merged: 33a28d2e58def9ebaf98213e81aad03b01d654c0; branch docs/sprint-01-live-state-and-figma-verification-blocker; head 3547f8a36a5f62cd5a39a44f1d6641d02b455ebc; exact-head CI run 52023716322 passed all seven jobs.
-- Post-merge main CI run 52023956685 passed on exact main SHA 33a28d2e58def9ebaf98213e81aad03b01d654c0.
-- PR #11 is open: https://github.com/amirali4602/persian-web-suite/pull/11
-  - branch test/sprint-01-readiness-failure-coverage
-  - code/test-only head was 231cd4b34886344483047bba7708fcf8877f5e86
-  - after five Figma handoff note updates, branch head was c2fb812f87b69621b841068ed71d6918746f0d15
-  - run 52026263594 was pending on c2fb812f87b69621b841068ed71d6918746f0d15 at last check; earlier run 52026201059 was in progress on the older code-only head. Documentation updates after that snapshot may have advanced the head again.
-  - PR #11 was mergeable=true, non-draft, with zero reviews and zero review threads at last check. Do not merge until the latest exact head's CI passes and review/thread/mergeability checks are refreshed.
-- Open PR count was one (#11); open issue #2 only. Issue #1 is closed.
-- The PR #11 changes add five database-independent tests proving readiness returns HTTP 503 with not_ready/disconnected when the injected Prisma query fails, while liveness remains HTTP 200. It also appends exact Figma verification blockers to all five app Figma READMEs.
-- Recheck branch head and run IDs before any merge.
+LATEST VERIFIED GITHUB STATE (recheck)
+- Main / PR #11 merge commit: c3db807ef46654b2baefa7fcc77c4237e60283fc.
+- PR #11 merged; head fbca6b9a0cab6c8c0f63feabe8f21bf30bb6c202.
+- PR #11 exact-head CI run 52026414056: all seven jobs passed.
+- Post-merge main CI run 52030086573: success on exact main SHA c3db807ef46654b2baefa7fcc77c4237e60283fc; all seven jobs passed.
+- No open PRs. Issue #2 remains open; issue #1 is closed.
+- PR #11 adds five DB-independent tests: readiness returns HTTP 503/not_ready/disconnected when Prisma query rejects, while liveness remains HTTP 200.
 
-PROJECT REQUIREMENTS
-- Five independent Persian-first apps: restaurant چاشنی, café کافه‌نگار, bookstore کتاب‌خانه, fashion پوشاک, events رویدادینو.
-- JavaScript ES modules only, no TypeScript. React + Vite, Node.js + Express, PostgreSQL + Prisma, REST/OpenAPI.
-- Each app owns its own UI/domain, backend, schema, tests, docs, visual identity and separate editable Figma file. No shared business UI/domain abstractions or recolored common template.
-- Persian RTL, accessibility, keyboard use and responsive desktop/mobile behavior are mandatory.
-- Visual/manual acceptance is reserved for the late QA/polish sprint; the user reviews all five apps together. Do not block early implementation on visual acceptance.
+FIGMA FILES — USER-PROVIDED KNOWN KEYS
+- Chashni: p1okJQINw7XaEWQQyMy4TV
+- Cafe Negar: jXA9ic3ahFlTrqxMU761C0
+- Ketabkhane: fa3m5wQe1LXHtM4I5NyiPy
+- Pooshak: gKseHyMiRuhn5mdkP9dwgd
+- Roydadino: ljgFHtRhlMkL9juzUbJXuU
+These keys were supplied by the user; metadata has not yet been re-verified because Figma MCP access was rate-limited. Do not touch duplicate Chashni key u2lA8s02kzQ5Iyl4Kmbdos.
 
-ENGINEERING FOUNDATION ALREADY MERGED
-- Five independent frontends/APIs, app-specific READMEs, OpenAPI descriptions, environment examples and Prisma schemas.
-- PostgreSQL 16 Docker Compose with five isolated schemas.
-- Separate liveness at /api/health and real Prisma SELECT 1 readiness at /api/health/ready (503 when unavailable).
-- Root npm run dev starts all ten frontend/API processes.
-- Vitest + React Testing Library, API tests, PostgreSQL integration tests, five-app Playwright smoke tests.
-- npm audit --audit-level=high for root tooling, each app frontend and backend; Prisma transitive findings were remediated.
-- PR #9 CI verified Docker PostgreSQL startup/schema initialization and success-path database readiness for all five apps; Playwright started the root orchestration and smoke-tested all five frontend/API pairs.
+FIGMA DESIGN DIRECTIONS
+- Chashni: photography-led restaurant editorial layout.
+- Pooshak: bold fashion campaign and asymmetric grids.
+- Ketabkhane: search/catalogue-first bookstore layout.
+- Cafe Negar: minimal, warm, menu-focused café layout.
+- Roydadino: dynamic event discovery, date navigation and varied event cards.
+Make the five layouts genuinely different: vary header proportions, hierarchy, grids, carousel counts, navigation and image treatments. Preserve Persian RTL, app identity and editable Figma layers.
 
-ENGINEERING REVIEW FINDINGS
-- Frontend tests are currently only three shallow assertions per app: RTL main, product identity, and h1 presence. They are shell-level tests, not component/interaction coverage.
-- Playwright currently has five smoke cases checking lang=fa, dir=rtl, visible main/h1 and each API liveness endpoint. It does not cover customer journeys, mobile viewport, keyboard/accessibility, or database readiness. Treat as foundation smoke coverage, not comprehensive E2E.
-- npm audit commands passed on PR #9 and PR #10 exact-head CI, but the workflow does not preserve a machine-readable audit report or enumerate advisory counts in the reviewed output.
-- Compose uses postgres:16-alpine, a healthcheck, a named volume and init.sql to create restaurant, cafe, bookstore, fashion and events schemas. CI exercised this per-app. Init SQL runs only on first initialization of a fresh volume, per normal Postgres image behavior.
-- Root orchestration spawns all five API and frontend processes; Playwright's webServer invokes it and tests all ten endpoints/pages. No local Docker runtime or local repository execution was performed in this session.
-- A concrete readiness failure-path test gap was found and five tests were added in PR #11. Review the current diff and CI to confirm all pass.
+WHEN FIGMA ACCESS RETURNS
+1. Inspect metadata and screenshots for all five existing files.
+2. Redesign each file; do not just recolor a shared template.
+3. Verify edits structurally and visually, without performing the user's final manual acceptance.
+4. Update all five Figma READMEs with verified canonical links, file keys, page inventories, actual coverage and gaps. Link the verified files from app READMEs.
+5. Never claim a change unless it is confirmed by Figma tool results.
 
-FIGMA — REMAINING HARD ACCEPTANCE BLOCKER
-- Figma identity is authenticated; account has Full seat and admin role on the Starter team plan.
-- The connected Figma workspace-search tool searches Weave workflows only; it is not a Figma Design file search/list endpoint. File-level metadata/layer inspection requires a known file key.
-- No canonical file URLs, file keys, project/folder URL, creation receipts, or actual page inventories were available. Old notes that creation calls were issued do not prove file existence. No duplicates were created.
-- The five apps/APP/design/figma/README.md files explicitly record the verification attempt and app-specific unverified coverage.
-- Ask the user for the five canonical editable Figma file URLs, or one project/folder URL that identifies them. Do not invent file keys/URLs or create replacements.
-- Once real URLs are provided: create one Figma session, verify file keys and editable access, inspect page inventories and actual layers/screens, then review IA, user journeys, desktop/mobile, app-specific design system, RTL, responsive states, accessibility and operations surfaces. Record precise present/missing findings and verified canonical links in each Figma README and app README. File existence alone is not design completion.
+REMAINING SPRINT 1
+- Finish the Figma work and documentation.
+- Review remaining acceptance criteria.
+- Close issue #2 only after every hard gate passes.
+- Then start Sprint 2 customer journeys.
 
-REMAINING SPRINT 1 ACCEPTANCE
-1. Verify and inspect five separate editable Figma files using actual user-supplied URLs/project link.
-2. Record canonical URLs/keys and actual screen/page coverage and gaps for all five.
-3. Confirm PR #11 readiness failure tests and exact-head CI. Merge only if latest head passes and all merge criteria hold.
-4. Consider expanding frontend/Playwright tests only where concrete, scoped acceptance requirements justify it; do not inflate tests without product flows.
-5. Revalidate Docker Compose, simultaneous startup, PostgreSQL readiness and 503 behavior through CI or Docker-capable runtime; state exactly what was actually tested.
-6. Close issue #2 only when all Sprint 1 criteria, especially five verified Figma files and actual design coverage, pass.
-7. Keep visual/manual acceptance for late QA/polish.
-
-WORKFLOW / MERGING
-- Automatic PR merging is authorized only when latest exact PR head CI passes, code review is clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and PR is not draft or stale.
-- Never merge failing, stale, conflicted, draft or unverified PRs. Verify exact head SHA and run IDs immediately before merge.
-- Use focused branches and PRs. Update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md after meaningful work. Update PROJECT_CONTEXT.md when persistent project context changes.
-
-MANDATORY SESSION CLOSEOUT
-Update and commit PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md. Keep the same complete next-session prompt in PROJECT_STATE.md and docs/CHATGPT_HANDOFF.md. Record exact main SHA, branch/PR/head SHA, Actions run IDs and results, changed files, tests actually performed, all five Figma URLs/keys or exact blockers, remaining Sprint 1 acceptance and outstanding issues. End with a complete ready-to-copy next-session prompt in the final response.
+WORKING AGREEMENT
+- Focused branches and PRs.
+- Auto-merge only when exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability, and PR is not draft/stale.
+- Do not perform visual/manual acceptance on the user's behalf; the user reviews all five apps together.
+- Update PROJECT_STATE.md, docs/CHATGPT_HANDOFF.md and docs/SPRINT_STATUS.md after meaningful work.
+- Always finish with a complete next-session prompt.
 ```
