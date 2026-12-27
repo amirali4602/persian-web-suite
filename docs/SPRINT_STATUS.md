@@ -4,19 +4,21 @@
 |---|---|---|
 | 0 — Foundation | Completed | Repository standards, architecture, contribution workflow, documentation and CI established. Issue #1 is closed. |
 | 1 — App foundations + Figma | Engineering complete; Figma redesign deferred | Five independent app foundations and CI coverage are merged. Figma metadata/contents remain unverified and issue #2 stays open. Per the user's instruction, continue using existing designs and revisit them later. |
-| 2 — Customer MVP | In progress | PR #15 delivered Chashni restaurant discovery, menu dialogs, in-memory basket and demo reservation. Next: Cafe Negar QR menu and customization, then the remaining three apps. |
+| 2 — Customer MVP | In progress | PR #15 delivered Chashni discovery/menu/basket/demo reservation. PR #17 delivered Cafe Negar QR table menu, drink customization and demo table order. Next: Ketabkhane, Pooshak and Roydadino. |
 | 3 — Domain workflows | Not started | App-specific business rules and persistence. |
 | 4 — Admin/operations | Not started | Independent dashboards and permissions. |
 | 5 — Advanced capabilities | Not started | Simulated payments, notifications, analytics and loyalty where appropriate. |
 | 6 — QA and polish | Not started | RTL, accessibility, security, E2E and Figma implementation review. |
 | 7 — Delivery | Not started | Deployment, demos and portfolio presentation. |
 
-## Verified GitHub snapshot — 2026-12-27 (refreshed after PR #15)
+## Verified GitHub snapshot — 2026-12-27 (refreshed after PR #17)
 
-- Main: `6d53969960b1664a7e462e7d0c3c93e9a7e46877` (PR #15 squash merge).
+- Main: `349782ed141f7af9930ca3fc301e9f4d2edb2dd5` (PR #17 squash merge).
 - PR #14 exact head `cfd6df47c6e9d21ab42917884b4ceee97c5099d4`; run 52081320448 passed all seven jobs; merge commit `218c19de740d90eeac28b5732371343df106ccdf`.
 - PR #15 exact head `7458ff8582695de214a08e851b66065db8b54f4a`; run 52113841395 passed all seven jobs; merge commit `6d53969960b1664a7e462e7d0c3c93e9a7e46877`.
-- Post-merge main CI 52114039980 was queued on exact main SHA; refresh before marking main validated.
+- PR #18 exact head `4f1120c81663d993763c8968c8492e6069c3cac5`; run 52114850755 passed all seven jobs; merge commit `4395dfab82b0da250e68c2e5123f0316e6d62a6c`.
+- PR #17 exact head `9ebe6d7102d8eee063babfb02feb0d575caf9e9e`; run 52114918609 passed all seven jobs; merge commit `349782ed141f7af9930ca3fc301e9f4d2edb2dd5`.
+- Post-PR18 main run 52115112029 was cancelled by PR #17 merge. Latest main CI 52115327285 was queued on exact main SHA; verify before marking validated.
 - Issue #1 closed; issue #2 remains open. Refresh open PRs, branches and Actions before next work.
 
 ## Sprint 1 implementation evidence
@@ -71,4 +73,7 @@ Vary header proportions, hierarchy, grids, carousel counts, navigation and image
 - Five focused React Testing Library tests cover RTL discovery, category filtering, search, basket and reservation.
 - Exact-head CI run [52113841395](https://github.com/amirali4602/persian-web-suite/actions/runs/52113841395) passed all seven jobs, including all five app checks and Playwright.
 - Explicit prototype limitations: no API persistence, real reservation integration or payment processing.
-- Next: Cafe Negar QR menu, drink customization and table-order prototype; then separate customer-journey PRs for Ketabkhane, Pooshak and Roydadino.
+- PR #17: Cafe Negar QR table identification, menu search/category filters, drink customization, live price calculation, in-memory table basket and demo barista confirmation. Five interaction tests; exact-head run 52114918609 passed all seven jobs.
+- PR #18: root orchestrator now starts backend APIs through stable `start` scripts to avoid Node watch restart races; exact-head run 52114850755 passed all seven jobs including five-app Playwright.
+- Both app customer journeys are frontend-only prototypes; no API persistence, live reservation/POS integration or payment processing is claimed.
+- Next: Ketabkhane search/catalogue-first bookstore journey, then separate customer-journey PRs for Pooshak and Roydadino.
