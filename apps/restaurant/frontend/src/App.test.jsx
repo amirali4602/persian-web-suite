@@ -14,14 +14,14 @@ describe("چاشنی customer discovery", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "سنتی" }));
     expect(document.querySelectorAll(".restaurant-card")).toHaveLength(1);
-    expect(screen.getByText("دیگ و دیزی")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "دیگ و دیزی" })).toBeInTheDocument();
   });
 
   it("searches restaurant names and menu tags", () => {
     render(<App />);
     fireEvent.change(screen.getByRole("textbox", { name: "جست‌وجوی رستوران یا غذا" }), { target: { value: "پستو" } });
     expect(document.querySelectorAll(".restaurant-card")).toHaveLength(1);
-    expect(screen.getByText("پاستا روم")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "پاستا روم" })).toBeInTheDocument();
   });
 
   it("opens a menu and adds an item to the basket", () => {
@@ -29,7 +29,7 @@ describe("چاشنی customer discovery", () => {
     fireEvent.click(screen.getByRole("button", { name: /مشاهده‌ی منوی نارنج/ }));
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByRole("heading", { name: "نارنج" })).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByRole("button", { name: "افزودن +" }));
+    fireEvent.click(within(dialog).getAllByRole("button", { name: "افزودن +" })[0]);
     expect(screen.getByRole("status")).toHaveTextContent("میرزاقاسمی به سبد اضافه شد");
     fireEvent.click(screen.getByRole("button", { name: /سبد سفارش/ }));
     expect(screen.getByRole("dialog", { name: "سبد سفارش" })).toHaveTextContent("میرزاقاسمی");
