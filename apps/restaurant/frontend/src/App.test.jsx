@@ -100,10 +100,8 @@ describe("چاشنی customer discovery and API integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "تلاش دوباره" }));
     expect(await screen.findByRole("heading", { name: "نارنج" })).toBeInTheDocument();
   });
-});
 
-
-it("explains reservation capacity conflicts and keeps the form available", async () => {
+  it("explains reservation capacity conflicts and keeps the form available", async () => {
   fetch.mockImplementation(async (url, options = {}) => {
     if (url.endsWith("/api/v1/restaurants")) return jsonResponse({ data: [restaurant] });
     if (url.endsWith("/api/v1/restaurants/narenj")) return jsonResponse({ data: { ...restaurant, menuItems } });
@@ -121,4 +119,5 @@ it("explains reservation capacity conflicts and keeps the form available", async
   fireEvent.click(within(dialog).getByRole("button", { name: "ثبت درخواست رزرو" }));
   expect(await within(dialog).findByRole("alert")).toHaveTextContent("ظرفیت این بازه تکمیل شده است");
   expect(within(dialog).getByRole("button", { name: "ثبت درخواست رزرو" })).toBeEnabled();
+});
 });
