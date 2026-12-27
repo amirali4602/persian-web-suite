@@ -52,27 +52,13 @@ All five applications have customer-facing frontend prototypes merged:
 - Ketabkhane (PR #19): title/author/publisher/subject search, genre filters, sorting, book details, wishlist, in-memory basket and demo checkout. Seven tests.
 - Pooshak (PR #21): campaign/collection browsing, search/filter/sort, size/color variants, SKU/stock, wishlist, variant-aware basket and demo checkout. Seven tests.
 - Roydadino (PR #22): Persian-calendar date navigation, event categories/search, varied event cards, favorites, event detail, ticket types/quantity, in-memory basket and demo checkout. Seven tests.
-
-All five exact-head PR CI runs passed all seven repository jobs, including the five-app Playwright smoke suite. PR #18 stabilized root API startup.
+- All five exact-head PR CI runs passed all seven repository jobs, including the five-app Playwright smoke suite. PR #18 stabilized root API startup.
 
 ## Sprint 3 progress — first persisted Chashni slice merged
 
-PR #24 adds a restaurant-to-menu-item relation, database-backed restaurant list/detail endpoints and validated reservation creation. A real PostgreSQL integration test creates a temporary restaurant, branch, menu item and reservation, verifies persistence and cleans up. CI now applies each isolated Prisma schema before database integration tests. Exact-head and post-merge main runs both passed 7/7.
+PR #24 adds a restaurant-to-menu-item relation, database-backed restaurant list/detail endpoints and validated reservation creation. A real PostgreSQL integration test creates a temporary restaurant, branch, menu item and reservation, verifies persistence and cleans up. CI applies each isolated Prisma schema before database integration tests. Exact-head and post-merge main runs both passed 7/7.
 
 Next: add deterministic Chashni seed data and connect its frontend catalogue/menu and reservation form to the new API. Capacity/conflict checks, authentication, order persistence, payment and notifications remain future work.
-
-All five applications now have customer-facing frontend prototypes merged:
-- Chashni (PR #15): restaurant search, category filters, menu details, in-memory basket and demo reservation. Five interaction tests.
-- Cafe Negar (PR #17): QR-style table query, menu search/filter, drink size/milk/sweetness/extras customization, live pricing, in-memory table basket and demo barista confirmation. Five tests.
-- Ketabkhane (PR #19): title/author/publisher/subject search, genre filters, sorting, book details, wishlist, in-memory basket and demo checkout. Seven tests.
-- Pooshak (PR #21): campaign/collection browsing, search/filter/sort, size/color variants, SKU/stock, wishlist, variant-aware basket and demo checkout. Seven tests.
-- Roydadino (PR #22): Persian-calendar date navigation, event categories/search, varied event cards, favorites, event detail, ticket types/quantity, in-memory basket and demo checkout. Seven tests.
-
-All five exact-head PR CI runs passed all seven repository jobs, including the five-app Playwright smoke suite. PR #18 stabilized root API startup by using backend start scripts rather than Node watch-mode dev scripts.
-
-All five experiences remain frontend-only prototypes. No API persistence, live reservations, POS/barista integration, inventory reservation, payment, shipping, QR ticket issuance or attendee check-in integration is claimed. Next: Sprint 3 app-specific domain workflows and persistence, starting with Chashni after inspecting its current API and Prisma schema.
-
-PR #15 delivered Chashni's first customer-facing prototype: search, category filtering, restaurant cards, menu dialogs, in-memory basket and demo reservation. Five interaction tests passed; all seven exact-head CI jobs passed on 7458ff8582695de214a08e851b66065db8b54f4a. PR #17 delivered Cafe Negar QR table identification, searchable/filterable menu, drink size/milk/sweetness/extras customization, live pricing, in-memory basket and demo barista confirmation. Five interaction tests passed; all seven exact-head CI jobs passed on 9ebe6d7102d8eee063babfb02feb0d575caf9e9e. PR #18 stabilized root multi-app API startup and passed all seven exact-head checks including Playwright. Both app journeys are frontend-only prototypes: no persistence, real reservation/POS integration or payment processing. Next: Ketabkhane catalogue/search journey, then Pooshak and Roydadino.
 
 ## Known engineering gaps
 
