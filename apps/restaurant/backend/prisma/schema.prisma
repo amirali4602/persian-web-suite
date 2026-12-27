@@ -6,27 +6,35 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 model Restaurant {
-  id          String   @id @default(cuid())
+  id          String     @id @default(cuid())
   name        String
-  slug        String   @unique
+  slug        String     @unique
   description String?
-  createdAt   DateTime @default(now())
+  createdAt   DateTime   @default(now())
   branches    Branch[]
+  menuItems   MenuItem[]
 }
 model Branch {
   id           String        @id @default(cuid())
   restaurantId String
-  restaurant   Restaurant   @relation(fields: [restaurantId], references: [id])
+  restaurant   Restaurant    @relation(fields: [restaurantId], references: [id])
   name         String
   address      String
   reservations Reservation[]
+
+  @@index([restaurantId])
 }
 model MenuItem {
-  id          String  @id @default(cuid())
-  name        String
-  description String?
-  price       Int
-  available   Boolean @default(true)
+  id           String     @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  description  String?
+  price        Int
+  available    Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+
+  @@index([restaurantId, available])
 }
 model Reservation {
   id        String   @id @default(cuid())
@@ -36,6 +44,9 @@ model Reservation {
   startsAt  DateTime
   partySize Int
   status    String   @default("pending")
+  createdAt DateTime @default(now())
+
+  @@index([branchId, startsAt])
 }
 model DiningOrder {
   id           String   @id @default(cuid())
