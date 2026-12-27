@@ -1,9 +1,22 @@
 # Sprint Status
 
+## Current session update — 2026-12-27
+
+- Latest main: `9d1181ea0c3b9a063a916f9f48a71b381948b1de`; exact-main CI run [52132484749](https://github.com/amirali4602/persian-web-suite/actions/runs/52132484749) passed all 7/7 jobs.
+- PR #14 merged at `218c19de740d90eeac28b5732371343df106ccdf` from exact head `cfd6df47c6e9d21ab42917884b4ceee97c5099d4`; exact-head CI [52081320448](https://github.com/amirali4602/persian-web-suite/actions/runs/52081320448) passed 7/7. No review submissions or review threads were recorded.
+- PR #28 merged at current main; exact head `54edd2860bee43c4c6fd75bb681bce7a5742eda4`, exact-head CI [52132240883](https://github.com/amirali4602/persian-web-suite/actions/runs/52132240883) passed 7/7.
+- Earlier main CI [52081132557](https://github.com/amirali4602/persian-web-suite/actions/runs/52081132557) passed 7/7 on `c57741f24a505a6034d354c35e643dfa4d2cc1a1`; this is historical, not the latest main SHA.
+- No open PRs; Issue #2 remains open. Latest known main branch is `9d1181ea0c3b9a063a916f9f48a71b381948b1de`.
+- User explicitly resumed Sprint 1 Figma work in the current request. This supersedes older handoff text saying not to inspect/call Figma until asked.
+- Figma MCP metadata retry was blocked by the Starter-plan call limit. The active Composio Figma connection was also rate-limited (HTTP 429) for Chashni, Cafe Negar, Pooshak and Roydadino. Ketabkhane metadata and frame node `2:2` were retrieved successfully through Composio: file name “Persian Web Suite — Ketabkhane | Bookstore”, role owner, link access view, one page (“01 — Brand & Homepage”), one 1440×1120 homepage frame. The inspected frame contains a wordmark/navigation, hero copy, a visual placeholder and three discovery cards; no search field was present in the returned node tree. Mobile/responsive, detail, author/publisher, cart/checkout and inventory coverage were not verified. A render URL was returned but could not be opened for visual inspection. This is partial structural evidence only, not visual acceptance.
+- No Figma canvas edits were made. Composio discovery exposed read/render and variable-management tools, but no editable frame/layer authoring action; Figma MCP canvas authoring remains blocked. Do not claim redesigns or canonical URLs.
+- Keep Issue #2 open. Do not touch duplicate Chashni key `u2lA8s02kzQ5Iyl4Kmbdos`.
+
+
 | Sprint | Status | Summary |
 |---|---|---|
 | 0 — Foundation | Completed | Repository standards, architecture, contribution workflow, documentation and CI established. Issue #1 is closed. |
-| 1 — App foundations + Figma | Engineering complete; Figma deferred | Five independent app foundations are merged. User instructed to use existing designs and make no Figma changes for now. Issue #2 remains open. |
+| 1 — App foundations + Figma | Engineering complete; Figma redesign/verification resumed by user, currently blocked by Figma rate limits | Five independent app foundations are merged. User instructed to use existing designs and make no Figma changes for now. Issue #2 remains open. |
 | 2 — Customer MVP | Completed | All five frontend prototypes are merged. Chashni, Cafe Negar, Ketabkhane, Pooshak and Roydadino each have app-specific Persian RTL customer journeys and interaction tests. |
 | 3 — Domain workflows | In progress | Chashni catalogue/menu and reservation flow are seeded, persisted and frontend-integrated (PR #27). Next: reservation capacity/overlap checks, then persisted orders; then independent backend slices for the other four apps. |
 | 4 — Admin/operations | Not started | Independent dashboards and permissions. |

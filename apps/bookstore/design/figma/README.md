@@ -21,3 +21,15 @@ Search/catalogue-first bookstore layout. Make search, filtering, categories and 
 
 ## Session note — 2026-12-27
 User supplied the known key above. A Figma session was created for the task; the metadata retry was rejected by the Starter-plan tool-call limit. No screenshot, page inventory or edit was returned. No changes are claimed.
+
+
+## Partial structural inspection — 2026-12-27
+
+A read-only Composio Figma REST request successfully returned file metadata and frame node `2:2`. Returned file name: **Persian Web Suite — Ketabkhane | Bookstore**; role: owner; link access: view; last modified: 2026-12-26T21:25:15Z; returned version: `2437364743867857006`.
+
+- Page inventory returned one page: `01 — Brand & Homepage` (`0:1`).
+- One homepage frame returned: `کتاب‌خانه — Homepage Concept` (`2:2`), 1440×1120.
+- Returned frame tree includes wordmark, brand descriptor, navigation, primary action, hero eyebrow/headline/description, a visual placeholder, three discovery cards and footer note.
+- No search field was present in the returned frame tree. Mobile/responsive layouts, book detail, author/publisher, cart/checkout, reading lists/reviews, inventory and a full design system were not verified.
+- A render URL was returned, but visual inspection could not be completed. This is structural evidence only, not visual acceptance.
+- The Figma MCP metadata call was blocked by the Starter-plan call limit; Composio file reads for the other four files returned HTTP 429. No canvas edits were made and canonical URL remains pending verification.
