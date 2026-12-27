@@ -2,7 +2,7 @@
 
 **Known file key:** `jXA9ic3ahFlTrqxMU761C0` (provided by the user; metadata not yet independently verified).  
 **Canonical URL:** Pending verification.  
-**File status:** Pending verification — the user supplied a known key; editability, metadata and contents are not yet independently verified.ng file is identified by a user-provided key; editability, metadata and contents remain unverified.  
+**File status:** Pending verification — the user supplied a known key; editability, metadata and contents are not yet independently verified.  
 **Last access attempt:** 2026-12-27; metadata read blocked by Figma MCP Starter-plan tool-call limit.
 
 ## Required pages and coverage to inspect
@@ -20,4 +20,4 @@ Minimal, warm, menu-focused café layout. Prioritize a tactile, calm menu experi
 - [ ] Do not claim design completion until required content is verified; user performs final visual acceptance of all five apps together.
 
 ## Session note — 2026-12-27
-User supplied the known key above. A Figma session was created for the task, but metadata access was rejected by the Starter-plan tool-call limit. No screenshot, page inventory or edit was returned. No changes are claimed.
+User supplied the known key above. A Figma session was created for the task; the metadata retry was rejected by the Starter-plan tool-call limit. No screenshot, page inventory or edit was returned. No changes are claimed.
