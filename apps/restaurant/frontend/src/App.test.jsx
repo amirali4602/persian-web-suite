@@ -26,7 +26,7 @@ describe("چاشنی customer discovery", () => {
 
   it("opens a menu and adds an item to the basket", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "مشاهده منو" }));
+    fireEvent.click(screen.getByRole("button", { name: /مشاهده منو/ }));
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByRole("heading", { name: "نارنج" })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "افزودن +" }));
@@ -37,7 +37,7 @@ describe("چاشنی customer discovery", () => {
 
   it("submits a clearly labelled demo reservation request", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "مشاهده منو" }));
+    fireEvent.click(screen.getByRole("button", { name: /مشاهده منو/ }));
     fireEvent.click(screen.getByRole("button", { name: "درخواست رزرو میز" }));
     const dialog = screen.getByRole("dialog", { name: /رزرو میز در نارنج/ });
     fireEvent.change(within(dialog).getByLabelText("نام شما"), { target: { value: "آزمایش" } });
