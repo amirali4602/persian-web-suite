@@ -17,6 +17,15 @@ The current Persian RTL customer-facing prototype includes:
 
 The sample restaurants, basket and reservation are frontend-only state. No backend persistence, live reservation provider, payment or order dispatch is connected yet; those belong to later domain/persistence work.
 
+## Sprint 3 API slice
+
+The first persisted domain endpoints are now available:
+- `GET /api/v1/restaurants` lists restaurants and their branches.
+- `GET /api/v1/restaurants/{slug}` returns restaurant details, branches and available menu items.
+- `POST /api/v1/branches/{branchId}/reservations` creates a pending reservation after validating guest name, future start time and party size (1–20).
+
+Menu items belong to a restaurant. Reservation creation is persisted through Prisma/PostgreSQL. Authentication, availability/capacity conflict detection, order persistence and production booking notifications are not yet implemented.
+
 ## Runtime foundations
 
 - Frontend: `cd frontend && npm install && npm run dev` (Vite).
