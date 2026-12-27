@@ -76,6 +76,11 @@ jobs:
           done
           docker compose logs postgres
           exit 1
+      - name: Apply Prisma schema to isolated app database
+        working-directory: apps/${{ matrix.app }}/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=${{ matrix.app }}
+        run: npx prisma db push --skip-generate
       - name: Test API, including real PostgreSQL readiness
         working-directory: apps/${{ matrix.app }}/backend
         env:
