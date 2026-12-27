@@ -19,7 +19,8 @@ Read `PROJECT_STATE.md`, `docs/PROJECT_CONTEXT.md`, `docs/CHATGPT_HANDOFF.md`, `
 - PR #23 exact head 7d853f4fb76967b895b2e310c0b11e2a2368d14c; run 52118745895 passed 7/7; merge f854550e6af80499e3727d3b2f245ae3b6b4c938.
 - PR #24 exact head a80d0dd80b0cb926b132a56beea63e27e2946c09; run 52119189718 passed 7/7; merge d49c19495c333349950ce3dcba7afeef64c6eefb.
 - PR #25 exact head 965965952c7cc246468dbaa9fe50d924cf16e248; run 52120057231 passed 7/7; merge 6b32d787167199d5a85e2a552729b4e6ec5cd2b3.
-- Main post-merge runs 52117159857, 52117669399, 52118003165, 52119449506 and latest 52120271633 passed all seven jobs on their exact merge SHAs.
+- Main post-merge runs 52117159857, 52117669399, 52118003165 and 52119449506 passed all seven jobs on their exact merge SHAs.
+- Latest post-merge main run 52120271633 passed all seven jobs on exact main SHA 6b32d787167199d5a85e2a552729b4e6ec5cd2b3.
 - No open PRs at the last live check. Issue #2 remains open; issue #1 is closed.
 - Figma metadata retry was blocked by the Starter-plan MCP call limit. The user explicitly authorized proceeding with existing designs and deferring major redesign until later; no Figma inspection or edits are claimed.
 
