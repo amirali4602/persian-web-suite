@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: چاشنی API
-  version: 0.1.0
+  version: 0.2.0
   description: Independent Persian-first restaurant API.
 servers:
   - url: http://localhost:41001
@@ -27,3 +27,58 @@ paths:
       responses:
         "200":
           description: Locale and application metadata.
+  /api/v1/restaurants:
+    get:
+      summary: List restaurants and branches
+      responses:
+        "200":
+          description: Restaurant catalogue.
+  /api/v1/restaurants/{slug}:
+    get:
+      summary: Get a restaurant, branches and available menu items
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Restaurant detail and menu.
+        "404":
+          description: Restaurant not found.
+  /api/v1/branches/{branchId}/reservations:
+    post:
+      summary: Create a table reservation
+      parameters:
+        - name: branchId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [guestName, startsAt, partySize]
+              properties:
+                guestName:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                startsAt:
+                  type: string
+                  format: date-time
+                partySize:
+                  type: integer
+                  minimum: 1
+                  maximum: 20
+      responses:
+        "201":
+          description: Reservation created with pending status.
+        "400":
+          description: Invalid reservation details.
+        "404":
+          description: Branch not found.
