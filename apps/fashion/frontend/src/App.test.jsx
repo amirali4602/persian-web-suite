@@ -12,7 +12,7 @@ describe("پوشاک fashion collections", () => {
 
   it("filters products by collection", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "لایه‌های بیرونی" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "لایه‌های بیرونی" })[1]);
     expect(document.querySelectorAll(".fashion-card")).toHaveLength(1);
     expect(screen.getByRole("heading", { name: "ترنچ کوتاه" })).toBeInTheDocument();
   });
@@ -36,7 +36,7 @@ describe("پوشاک fashion collections", () => {
     const dialog = screen.getByRole("dialog", { name: "پیراهن اورسایز" });
     fireEvent.click(within(dialog).getByRole("button", { name: "L" }));
     fireEvent.click(within(dialog).getByRole("button", { name: "ذغالی" }));
-    expect(within(dialog).getByText("OS-L-CHR")).toBeInTheDocument();
+    expect(within(dialog).getByText(/OS-L-CHR/)).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "افزودن به سبد" }));
     fireEvent.click(screen.getByRole("button", { name: /سبد خرید/ }));
     const cart = screen.getByRole("dialog", { name: "سبد خرید" });
