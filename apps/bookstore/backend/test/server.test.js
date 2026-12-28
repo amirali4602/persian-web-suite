@@ -61,7 +61,7 @@ test("bookstore readiness returns 503 when PostgreSQL is unavailable", async () 
 
 test("catalogue search returns database-backed book and author metadata", async () => {
   await withServer(async (base) => {
-    const response = await fetch(base + "/api/v1/books?search=حافظ");
+    const response = await fetch(base + "/api/v1/books?search=سایه");
     const body = await response.json();
     assert.equal(response.status, 200);
     assert.equal(body.total, 1);

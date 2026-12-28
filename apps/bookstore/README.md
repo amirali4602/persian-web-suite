@@ -9,24 +9,24 @@ Owns its React frontend, Express API, Prisma/PostgreSQL schema, domain logic, st
 ## Database-backed customer workflows
 
 - PostgreSQL catalogue for eight books with author, publisher and category relations, ISBN, description, tags, rating, year, price and stock.
-- Deterministic, repeatable seed: run \`npm run db:seed\` from \`backend\` after applying the Prisma schema.
+- Deterministic, repeatable seed: run `npm run db:seed` from `backend` after applying the Prisma schema.
 - Public read-only catalogue APIs support title/author/publisher/category/tag search, category filtering, sorting, category counts and book detail.
 - Customer basket remains local to the browser until checkout; checkout submits only book IDs and quantities.
 - The API calculates prices from PostgreSQL, validates customer contact and quantities, checks stock and creates order/item price snapshots in one serializable transaction.
-- Orders are recorded as \`received/unpaid\`. Stock is decremented atomically at order creation. No payment gateway, shipping integration, staff inventory endpoint or unauthenticated staff mutation exists.
+- Orders are recorded as `received/unpaid`. Stock is decremented atomically at order creation. No payment gateway, shipping integration, staff inventory endpoint or unauthenticated staff mutation exists.
 - Reading list is still browser-only. Customer order retrieval and cancellation are not exposed.
 
 ## Runtime and validation
 
-- Frontend: \`cd frontend && npm install && npm run dev\`.
-- Frontend tests/build: \`cd frontend && npm test && npm run build\`.
-- API: \`cd backend && npm install && npm run dev\`.
-- API liveness: \`GET http://localhost:41003/api/health\`.
-- PostgreSQL readiness: \`GET http://localhost:41003/api/health/ready\`.
-- Catalogue: \`GET /api/v1/books?search=...\`, optional \`category\` and \`sort\`.
-- Book detail: \`GET /api/v1/books/:bookId\`.
-- Categories: \`GET /api/v1/categories\`.
-- Checkout: \`POST /api/v1/orders\`; OpenAPI contract is in \`backend/openapi.yaml\`.
-- Backend tests: \`cd backend && npm test\`; set \`RUN_DATABASE_INTEGRATION=true\` to include real PostgreSQL integration tests.
-- Start shared PostgreSQL from the repository root with \`docker compose up -d postgres\`.
-- Copy \`backend/.env.example\` to \`backend/.env\`; it targets this app's isolated schema in the shared local database.
+- Frontend: `cd frontend && npm install && npm run dev`.
+- Frontend tests/build: `cd frontend && npm test && npm run build`.
+- API: `cd backend && npm install && npm run dev`.
+- API liveness: `GET http://localhost:41003/api/health`.
+- PostgreSQL readiness: `GET http://localhost:41003/api/health/ready`.
+- Catalogue: `GET /api/v1/books?search=...`, optional `category` and `sort`.
+- Book detail: `GET /api/v1/books/:bookId`.
+- Categories: `GET /api/v1/categories`.
+- Checkout: `POST /api/v1/orders`; OpenAPI contract is in `backend/openapi.yaml`.
+- Backend tests: `cd backend && npm test`; set `RUN_DATABASE_INTEGRATION=true` to include real PostgreSQL integration tests.
+- Start shared PostgreSQL from the repository root with `docker compose up -d postgres`.
+- Copy `backend/.env.example` to `backend/.env`; it targets this app's isolated schema in the shared local database.
