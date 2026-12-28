@@ -1,3 +1,62 @@
+## Live engineering update — 2026-12-28
+
+- User instruction: keep the current five designs. Do not inspect, edit, or redesign Figma during this development phase.
+- Main SHA: `0ea9962f91891672f0606683817ff15261c5a622`, merged PR #32. Post-merge main CI run [52242012147](https://github.com/amirali4602/persian-web-suite/actions/runs/52242012147) was in progress at the last poll; refresh it before reporting main green.
+- PR #32 [Chashni reservation capacity and overlap protection](https://github.com/amirali4602/persian-web-suite/pull/32) is merged at `0ea9962f91891672f0606683817ff15261c5a622`. Exact-head run [52165778514](https://github.com/amirali4602/persian-web-suite/actions/runs/52165778514) passed all seven jobs on `02bd96fcaf7d25c62fc17fcfc7cb2fd677b45a64`.
+- PR #33 [Chashni persisted customer checkout](https://github.com/amirali4602/persian-web-suite/pull/33) is open on `feat/chashni-persisted-checkout`. Code head before this docs sync: `b2edd5dfd750c2b6b3e2a3049fa8bdd65c2f4bb0`; refresh the current head and exact-head CI after this docs commit.
+- PR #33 adds a branch-linked `DiningOrder` and `OrderItem` model, customer name/phone, pickup/delivery mode, order/payment status, subtotal/total and immutable item name/price snapshots.
+- `POST /api/v1/orders` validates checkout data, confirms the branch, loads only currently available menu items belonging to that branch's restaurant, calculates prices server-side and persists the order and line items transactionally. Stale/unavailable/foreign-restaurant menu items return HTTP 409.
+- The customer cart now enforces one restaurant per order and submits pickup checkout. Orders are `received` and `unpaid`; no online payment integration is present. The customer sees a server-backed order confirmation.
+- Tests include order validation, server-side price calculation, unavailable-item conflict behavior, PostgreSQL persistence/snapshot integration and frontend checkout/error flows.
+- Issue #2 remains open as a deferred Figma evidence/audit item. It does not block engineering and existing designs remain the approved direction.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER'S CURRENT INSTRUCTION
+- Continue with the existing five designs. Do not call Figma, inspect files, edit layers or redesign anything unless the user explicitly asks.
+- Keep five independent Persian-first JavaScript apps and preserve RTL.
+- Sprint 3 domain workflows and persistence are active; Figma does not block engineering.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live GitHub main SHA, open PRs, issues, branches and Actions.
+2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
+3. Inspect PR #33 exact current head, changed files, mergeability, reviews, review threads and latest exact-head Actions. Do not rely on the snapshot below without refreshing.
+4. Check post-merge main CI run 52242012147 on main SHA 0ea9962f91891672f0606683817ff15261c5a622; it was in progress at last poll.
+5. Issue #2 remains open as a deferred Figma evidence/implementation-audit item. It does not block engineering. Keep current designs unchanged.
+
+CURRENT SPRINT STATE
+- Sprint 1 engineering foundation complete.
+- Sprint 2 customer-facing prototypes complete for all five apps.
+- Sprint 3 domain workflows/persistence in progress.
+- Chashni has seeded catalogue/menu APIs, persisted reservations and concurrency-safe branch capacity.
+- PR #32 merged at 0ea9962f91891672f0606683817ff15261c5a622; exact-head CI 52165778514 passed 7/7 on 02bd96fcaf7d25c62fc17fcfc7cb2fd677b45a64.
+- Chashni reservation policy: default branch capacity 40, duration 90 minutes, overlapping active bookings consume party-size capacity, cancelled bookings do not.
+- PR #33 adds persistent pickup checkout. It adds branch-linked DiningOrder and OrderItem models with order item name/price snapshots; POST /api/v1/orders validates contact/branch/items, prices items from the database, persists orders and returns 409 when menu items are no longer available.
+- Checkout is currently pickup-only in the customer UI, although API supports pickup/delivery. Payment is not integrated; orders are received/unpaid.
+- PR #33 code head before documentation sync: b2edd5dfd750c2b6b3e2a3049fa8bdd65c2f4bb0; refresh exact current head and CI.
+
+NEXT ACTIONS
+1. Verify PR #33 exact-head Actions: all seven jobs must pass, including restaurant Prisma validation, frontend tests/build, backend tests with real PostgreSQL integration and Playwright.
+2. Review the diff for Prisma relation validity, server-side pricing, branch/menu-item ownership, validation, order snapshots and checkout UI behavior.
+3. Check reviews, unresolved threads, draft/stale state and GitHub mergeability. Merge PR #33 only after all required gates pass.
+4. Verify the merge commit and post-merge main CI on the exact new main SHA.
+5. Next implement Chashni order listing/tracking and a minimal restaurant-side order status workflow, with authorization/security boundaries clearly documented. Then implement independent backend/domain workflows for Cafe Negar, Ketabkhane, Pooshak and Roydadino.
+6. Keep docs synchronized and update this continuation prompt after each meaningful milestone.
+
+WORKING AGREEMENT
+- JavaScript ES modules only; no TypeScript.
+- No shared business UI/domain abstractions across apps.
+- Use GitHub Actions if local tooling is unavailable; never claim tests passed without exact-SHA evidence.
+- Never merge failing, stale, conflicted, draft or unverified PRs.
+- Existing Figma designs are approved for continued development; do not change them.
+- No payment gateway or card capture should be implied unless actually implemented and verified.
+- Always finish with a complete continuation prompt.
+```
+
 ## Latest implementation update — 2026-12-27
 
 - User instruction: continue with the existing five designs. Do not inspect, edit, or redesign Figma during this development phase.

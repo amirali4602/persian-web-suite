@@ -84,3 +84,56 @@ paths:
           description: Branch not found.
         "409":
           description: Overlapping reservations would exceed the branch capacity.
+
+  /api/v1/orders:
+    post:
+      summary: Create a persisted restaurant pickup or delivery order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [branchId, customerName, customerPhone, items]
+              properties:
+                branchId:
+                  type: string
+                customerName:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                customerPhone:
+                  type: string
+                  minLength: 7
+                  maxLength: 20
+                fulfillmentMethod:
+                  type: string
+                  enum: [pickup, delivery]
+                  default: pickup
+                deliveryAddress:
+                  type: string
+                  minLength: 5
+                  maxLength: 300
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: object
+                    required: [menuItemId, quantity]
+                    properties:
+                      menuItemId:
+                        type: string
+                      quantity:
+                        type: integer
+                        minimum: 1
+                        maximum: 20
+      responses:
+        "201":
+          description: Order persisted with server-calculated prices and unpaid payment status.
+        "400":
+          description: Invalid checkout details or order total.
+        "404":
+          description: Branch not found.
+        "409":
+          description: One or more menu items are no longer available.

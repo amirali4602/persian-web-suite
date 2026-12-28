@@ -156,3 +156,72 @@ test("reservation creation returns 409 when overlapping bookings would exceed br
     assert.equal(body.error, "RESERVATION_CAPACITY_EXCEEDED");
   }, client);
 });
+
+
+test("order validation rejects incomplete checkout data before opening a transaction", async () => {
+  const client = { $transaction: async () => { throw new Error("must not start a transaction for invalid checkout"); } };
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/orders", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ customerName: " ", customerPhone: "12", branchId: "", items: [] })
+    });
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error, "VALIDATION_ERROR");
+  }, client);
+});
+
+test("order creation prices available menu items on the server and persists an unpaid pickup order", async () => {
+  let created;
+  const client = {
+    $transaction: async (run) => run({
+      branch: { findUnique: async () => ({ id: "branch-1", restaurantId: "restaurant-1" }) },
+      menuItem: { findMany: async () => [{ id: "menu-1", name: "میرزاقاسمی", price: 185000 }] },
+      diningOrder: { create: async ({ data }) => { created = data; return { id: "order-1", ...data, items: [{ id: "item-1", ...data.items.create[0] }] }; } }
+    })
+  };
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/orders", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        branchId: "branch-1",
+        customerName: "مهمان آزمایشی",
+        customerPhone: "09121234567",
+        fulfillmentMethod: "pickup",
+        items: [{ menuItemId: "menu-1", quantity: 2, price: 1 }]
+      })
+    });
+    const body = await response.json();
+    assert.equal(response.status, 201);
+    assert.equal(body.data.id, "order-1");
+    assert.equal(body.data.total, 370000);
+    assert.equal(body.data.paymentStatus, "unpaid");
+    assert.equal(body.data.items[0].lineTotal, 370000);
+    assert.equal(created.total, 370000);
+    assert.equal(created.items.create[0].unitPrice, 185000);
+  }, client);
+});
+
+test("order creation rejects menu items that are unavailable or belong to another restaurant", async () => {
+  const client = {
+    $transaction: async (run) => run({
+      branch: { findUnique: async () => ({ id: "branch-1", restaurantId: "restaurant-1" }) },
+      menuItem: { findMany: async () => [] }
+    })
+  };
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/orders", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        branchId: "branch-1",
+        customerName: "مهمان آزمایشی",
+        customerPhone: "09121234567",
+        items: [{ menuItemId: "foreign-menu", quantity: 1 }]
+      })
+    });
+    assert.equal(response.status, 409);
+    assert.equal((await response.json()).error, "ORDER_ITEMS_UNAVAILABLE");
+  }, client);
+});

@@ -33,6 +33,7 @@ beforeEach(() => {
     if (url.endsWith("/api/v1/restaurants")) return jsonResponse({ data: [restaurant] });
     if (url.endsWith("/api/v1/restaurants/narenj")) return jsonResponse({ data: { ...restaurant, menuItems } });
     if (url.includes("/reservations") && options.method === "POST") return jsonResponse({ data: reservation }, 201);
+    if (url.endsWith("/api/v1/orders") && options.method === "POST") return jsonResponse({ data: { id: "order-456", customerName: "آزمایش", total: 370000, status: "received", paymentStatus: "unpaid" } }, 201);
     throw new Error(`Unexpected request: ${url}`);
   }));
 });
@@ -121,3 +122,47 @@ describe("چاشنی customer discovery and API integration", () => {
   expect(within(dialog).getByRole("button", { name: "ثبت درخواست رزرو" })).toBeEnabled();
 });
 });
+
+
+  it("submits a persisted pickup order and shows its server confirmation", async () => {
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: /مشاهده‌ی منوی نارنج/ }));
+    const menuDialog = await screen.findByRole("dialog");
+    fireEvent.click(within(menuDialog).getAllByRole("button", { name: "افزودن +" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /سبد سفارش/ }));
+    const cartDialog = screen.getByRole("dialog", { name: "سبد سفارش" });
+    fireEvent.change(within(cartDialog).getByLabelText("نام شما"), { target: { value: "آزمایش" } });
+    fireEvent.change(within(cartDialog).getByLabelText("شماره تماس"), { target: { value: "09121234567" } });
+    fireEvent.click(within(cartDialog).getByRole("button", { name: "ثبت نهایی سفارش" }));
+    expect(await screen.findByRole("dialog", { name: /ممنون، آزمایش/ })).toHaveTextContent("۳۷۰");
+    const request = fetch.mock.calls.find(([url, options]) => url.endsWith("/api/v1/orders") && options.method === "POST");
+    expect(request).toBeTruthy();
+    expect(JSON.parse(request[1].body)).toMatchObject({
+      branchId: "seed-branch-narenj",
+      customerName: "آزمایش",
+      customerPhone: "09121234567",
+      fulfillmentMethod: "pickup",
+      items: [{ menuItemId: "seed-menu-mirza", quantity: 1 }]
+    });
+  });
+
+  it("keeps the cart and displays a recoverable error when an order item becomes unavailable", async () => {
+    fetch.mockImplementation(async (url, options = {}) => {
+      if (url.endsWith("/api/v1/restaurants")) return jsonResponse({ data: [restaurant] });
+      if (url.endsWith("/api/v1/restaurants/narenj")) return jsonResponse({ data: { ...restaurant, menuItems } });
+      if (url.endsWith("/api/v1/orders") && options.method === "POST") {
+        return jsonResponse({ error: "ORDER_ITEMS_UNAVAILABLE", message: "not available" }, 409);
+      }
+      throw new Error(`Unexpected request: ${url}`);
+    });
+    render(<App />);
+    fireEvent.click(await screen.findByRole("button", { name: /مشاهده‌ی منوی نارنج/ }));
+    fireEvent.click(within(await screen.findByRole("dialog")).getAllByRole("button", { name: "افزودن +" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: /سبد سفارش/ }));
+    const cartDialog = screen.getByRole("dialog", { name: "سبد سفارش" });
+    fireEvent.change(within(cartDialog).getByLabelText("نام شما"), { target: { value: "آزمایش" } });
+    fireEvent.change(within(cartDialog).getByLabelText("شماره تماس"), { target: { value: "09121234567" } });
+    fireEvent.click(within(cartDialog).getByRole("button", { name: "ثبت نهایی سفارش" }));
+    expect(await within(cartDialog).findByRole("alert")).toHaveTextContent("یکی از غذاها دیگر موجود نیست");
+    expect(within(cartDialog).getByText("میرزاقاسمی")).toBeInTheDocument();
+  });
