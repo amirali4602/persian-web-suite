@@ -1,44 +1,67 @@
-generator client {
-  provider = "prisma-client-js"
-}
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
 model Cafe {
-  id        String      @id @default(cuid())
-  name      String
-  slug      String      @unique
-  tables    CafeTable[]
-  menuItems CafeMenuItem[]
+ id String @id @default(cuid())
+ name String
+ slug String @unique
+ tables CafeTable[]
+ menuItems CafeMenuItem[]
 }
 model CafeTable {
-  id      String      @id @default(cuid())
-  cafeId  String
-  cafe    Cafe        @relation(fields: [cafeId], references: [id])
-  label   String
-  qrToken String      @unique
-  orders  CafeOrder[]
+ id String @id @default(cuid())
+ cafeId String
+ cafe Cafe @relation(fields:[cafeId],references:[id])
+ label String
+ qrToken String @unique
+ orders CafeOrder[]
+ @@unique([cafeId,label])
 }
 model CafeMenuItem {
-  id          String  @id @default(cuid())
-  cafeId      String?
-  cafe        Cafe?   @relation(fields: [cafeId], references: [id])
-  name        String
-  category    String
-  price       Int
-  isAvailable Boolean @default(true)
+ id String @id @default(cuid())
+ cafeId String
+ cafe Cafe @relation(fields:[cafeId],references:[id])
+ name String
+ category String
+ description String
+ note String
+ price Int
+ isAvailable Boolean @default(true)
+ modifiers Modifier[]
+ orderItems CafeOrderItem[]
+ @@index([cafeId,isAvailable])
 }
 model Modifier {
-  id         String @id @default(cuid())
-  name       String
-  priceDelta Int
+ id String @id @default(cuid())
+ menuItemId String
+ menuItem CafeMenuItem @relation(fields:[menuItemId],references:[id],onDelete:Cascade)
+ group String
+ name String
+ priceDelta Int @default(0)
+ isAvailable Boolean @default(true)
+ @@unique([menuItemId,group,name])
+ @@index([menuItemId,isAvailable])
 }
 model CafeOrder {
-  id        String    @id @default(cuid())
-  tableId   String
-  table     CafeTable @relation(fields: [tableId], references: [id])
-  status    String    @default("queued")
-  total     Int
-  createdAt DateTime  @default(now())
+ id String @id @default(cuid())
+ tableId String
+ table CafeTable @relation(fields:[tableId],references:[id])
+ status String @default("received")
+ paymentStatus String @default("unpaid")
+ total Int
+ createdAt DateTime @default(now())
+ items CafeOrderItem[]
+ @@index([tableId,createdAt])
+}
+model CafeOrderItem {
+ id String @id @default(cuid())
+ orderId String
+ order CafeOrder @relation(fields:[orderId],references:[id],onDelete:Cascade)
+ menuItemId String
+ menuItem CafeMenuItem @relation(fields:[menuItemId],references:[id])
+ itemName String
+ basePrice Int
+ quantity Int
+ unitPrice Int
+ lineTotal Int
+ configuration Json
 }
