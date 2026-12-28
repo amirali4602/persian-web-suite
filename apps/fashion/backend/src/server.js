@@ -5,6 +5,7 @@ import "dotenv/config";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { prisma } from "./database.js";
+import { createRateLimiter } from "./rate-limit.js";
 
 const collectionsInclude = { collection: true, variants: { orderBy: [{ size: "asc" }, { color: "asc" }] } };
 const productSelect = {
@@ -43,7 +44,8 @@ function validateCheckout(body) {
   return null;
 }
 
-export function createApp({ prismaClient = prisma } = {}) {
+export function createApp({ prismaClient = prisma, rateLimitOptions } = {}) {
+  const publicWriteRateLimit = createRateLimiter(rateLimitOptions);
   const app = express();
   app.use(helmet());
   app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? true }));
@@ -96,7 +98,7 @@ export function createApp({ prismaClient = prisma } = {}) {
     } catch (error) { next(error); }
   });
 
-  app.post("/api/v1/orders", async (req, res, next) => {
+  app.post("/api/v1/orders", publicWriteRateLimit, async (req, res, next) => {
     const validationError = validateCheckout(req.body);
     if (validationError) return fail(res, 400, "INVALID_ORDER", validationError);
     try {
