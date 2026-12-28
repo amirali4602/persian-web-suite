@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import "dotenv/config";
 import { pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
 import { prisma } from "./database.js";
 import { createRateLimiter } from "./rate-limit.js";
 
@@ -66,8 +67,42 @@ export function createApp({ prismaClient = prisma, rateLimitOptions } = {}) {
     }
     if (new Set(ids).size !== ids.length) return res.status(400).json({ error: "INVALID_ORDER" });
 
+    const idempotencyKey = req.get("Idempotency-Key") ?? "";
+    if (!/^[A-Za-z0-9._:-]{16,128}$/.test(idempotencyKey)) {
+      return res.status(400).json({ error: "IDEMPOTENCY_KEY_REQUIRED" });
+    }
+    // Store only hashes: neither the client key nor the submitted payload/QR token is persisted.
+    const idempotencyKeyHash = createHash("sha256").update(idempotencyKey).digest("hex");
+    const requestHash = createHash("sha256").update(JSON.stringify({ tableToken, items })).digest("hex");
+    const replay = existing => {
+      if (existing.requestHash !== requestHash) {
+        return res.status(409).json({ error: "IDEMPOTENCY_KEY_REUSED" });
+      }
+      return res.status(200).json({
+        order: {
+          id: existing.id,
+          tableLabel: existing.table.label,
+          status: existing.status,
+          paymentStatus: existing.paymentStatus,
+          total: existing.total,
+          createdAt: existing.createdAt
+        }
+      });
+    };
+
     try {
+      const existingOrder = await prismaClient.cafeOrder.findUnique({
+        where: { idempotencyKeyHash },
+        include: { table: { select: { label: true } } }
+      });
+      if (existingOrder) return replay(existingOrder);
+
       const result = await prismaClient.$transaction(async tx => {
+        const existing = await tx.cafeOrder.findUnique({
+          where: { idempotencyKeyHash },
+          include: { table: { select: { label: true } } }
+        });
+        if (existing) return { replay: existing };
         const table = await tx.cafeTable.findUnique({ where: { qrToken: tableToken } });
         if (!table) return { error: "TABLE_NOT_FOUND", status: 404 };
         const menuItems = await tx.cafeMenuItem.findMany({
@@ -100,14 +135,41 @@ export function createApp({ prismaClient = prisma, rateLimitOptions } = {}) {
           });
         }
         const order = await tx.cafeOrder.create({
-          data: { tableId: table.id, status: "received", paymentStatus: "unpaid", total, items: { create: orderItems } },
-          include: { items: true }
+          data: {
+            tableId: table.id,
+            status: "received",
+            paymentStatus: "unpaid",
+            total,
+            idempotencyKeyHash,
+            requestHash,
+            items: { create: orderItems }
+          },
+          include: { table: { select: { label: true } } }
         });
-        return { order: { id: order.id, tableLabel: table.label, status: order.status, paymentStatus: order.paymentStatus, total: order.total, createdAt: order.createdAt } };
+        return { order };
       });
       if (result.error) return res.status(result.status).json({ error: result.error });
-      return res.status(201).json({ order: result.order });
+      if (result.replay) return replay(result.replay);
+      return res.status(201).json({
+        order: {
+          id: result.order.id,
+          tableLabel: result.order.table.label,
+          status: result.order.status,
+          paymentStatus: result.order.paymentStatus,
+          total: result.order.total,
+          createdAt: result.order.createdAt
+        }
+      });
     } catch (error) {
+      // A concurrent request with the same key can win the unique-index race.
+      // Resolve that race into the same replay/conflict semantics as a sequential retry.
+      if (error?.code === "P2002") {
+        const existing = await prismaClient.cafeOrder.findUnique({
+          where: { idempotencyKeyHash },
+          include: { table: { select: { label: true } } }
+        });
+        if (existing) return replay(existing);
+      }
       console.error("cafe order creation failed:", error);
       return res.status(500).json({ error: "ORDER_CREATION_FAILED" });
     }
