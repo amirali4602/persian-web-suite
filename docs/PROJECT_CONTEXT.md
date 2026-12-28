@@ -1,3 +1,70 @@
+## Live engineering update — 2026-12-28 (Cafe Negar implementation correction)
+
+- Current base main remains `70ca8990011ee7702dc698c77f7755f9764cb2cf`; main CI run [52243837133](https://github.com/amirali4602/persian-web-suite/actions/runs/52243837133) passed 7/7 on that SHA.
+- PR #36 is open on `feat/cafe-negar-qr-table-orders`. The last CI run [52246308012](https://github.com/amirali4602/persian-web-suite/actions/runs/52246308012) failed on head `a6aac2db66ab58114a0725e6f73c6a07bcf9f107`: its Cafe backend job could not find `prisma/seed.js`. The other six jobs passed, including Playwright.
+- Root cause was substantive: the initial branch had a package seed command but no actual seed file, and the Cafe schema/API still needed the real persisted domain implementation. This has now been corrected in the branch: relational modifier and order-item schema; transactional QR menu/order APIs; deterministic `prisma/seed.js`; and package script alignment.
+- Current Cafe model supports Cafe, CafeTable, CafeMenuItem, item-specific Modifier, CafeOrder and immutable CafeOrderItem configuration/price snapshots. API validates QR table, same-cafe available items and modifiers, quantity and modifier groups, calculates prices server-side, and persists received/unpaid orders.
+- Frontend tests/build passed on the prior run; Playwright passed. The new schema, API and seed changes still require a fresh exact-head CI run including PostgreSQL integration.
+- PR #36 is not merged. Do not merge until all seven jobs pass on the exact latest head, reviews/threads are clean and GitHub confirms mergeability. Existing five designs remain unchanged; no Figma work.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER INSTRUCTIONS
+- Keep the existing five designs. Do not inspect, edit or redesign Figma.
+- Preserve five independent Persian-first JavaScript ES module applications and RTL.
+- Continue autonomous engineering. Do not merge without all documented gates.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live main SHA, open PRs, issues, branches and Actions.
+2. Read all seven project docs.
+3. Refresh PR #36 exact latest head and verify its newest Actions run.
+4. Inspect all seven jobs, especially Cafe PostgreSQL integration and seed execution.
+5. Check reviews, unresolved threads, draft/stale state and GitHub mergeability.
+
+LIVE BASELINE
+- Main SHA: 70ca8990011ee7702dc698c77f7755f9764cb2cf.
+- Main CI run 52243837133 passed 7/7 on that exact SHA.
+- PR #36: https://github.com/amirali4602/persian-web-suite/pull/36
+- Branch: feat/cafe-negar-qr-table-orders.
+- Last failed run 52246308012 was on a6aac2db66ab58114a0725e6f73c6a07bcf9f107.
+- Six jobs passed; Cafe backend failed because prisma/seed.js was missing.
+- That failure has been fixed by adding the seed file and implementing the actual schema/API. Refresh the current PR head; do not assume any run has passed yet.
+
+CAFE NEGAR CURRENT IMPLEMENTATION
+- Prisma models: Cafe, CafeTable, CafeMenuItem, Modifier, CafeOrder, CafeOrderItem.
+- Modifiers belong to individual menu items.
+- CafeOrderItem stores immutable item name/base price, quantity, modifier names/configuration, unit price and line total.
+- Seed script is apps/cafe/backend/prisma/seed.js; npm run db:seed is configured.
+- Seed creates Cafe Negar, tables 01–08, ten menu items and allowed item-specific modifiers using stable upserts.
+- GET /api/v1/tables/:qrToken/menu resolves the table and available menu/modifiers.
+- POST /api/v1/orders validates table/item/modifier ownership, availability, quantities and modifier groups; calculates prices on the server and persists received/unpaid orders.
+- No payment gateway or unauthenticated staff mutation endpoint.
+- Deterministic demo QR tokens must be replaced before production.
+
+VALIDATION / MERGE
+- Verify schema generation/db push, seed idempotency, backend unit tests and real PostgreSQL integration tests.
+- Verify frontend tests/build, all seven CI jobs and Playwright on the exact latest PR head.
+- Fix failures at root cause and re-run against the new exact head.
+- Merge only if all seven jobs pass, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and PR is non-draft/non-stale.
+- Verify post-merge main CI before starting Ketabkhane.
+
+NEXT DOMAIN
+After Cafe Negar, continue with Ketabkhane, then Pooshak and Roydadino.
+
+WORKING AGREEMENT
+- JavaScript ES modules only, no TypeScript.
+- No shared business UI/domain abstractions across apps.
+- Never trust frontend-submitted prices.
+- No online payment unless actually integrated.
+- Never expose unauthenticated staff mutations.
+- Update all seven docs after meaningful milestones.
+- Every session must end with a complete continuation prompt.
+```
+
 ## Live engineering update — 2026-12-28 (Cafe Negar QR/table ordering)
 
 - Baseline main SHA: `70ca8990011ee7702dc698c77f7755f9764cb2cf`; post-merge main CI run [52243837133](https://github.com/amirali4602/persian-web-suite/actions/runs/52243837133) passed all seven jobs on that exact SHA.
