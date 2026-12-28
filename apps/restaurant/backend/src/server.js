@@ -178,7 +178,106 @@ export function createApp({ prismaClient = prisma } = {}) {
     }
   });
 
-  app.use((req, res) => res.status(404).json({ error: "NOT_FOUND", path: req.path }));
+
+  app.post("/api/v1/orders", async (req, res) => {
+    const customerName = typeof req.body?.customerName === "string" ? req.body.customerName.trim() : "";
+    const customerPhone = typeof req.body?.customerPhone === "string" ? req.body.customerPhone.trim() : "";
+    const fulfillmentMethod = req.body?.fulfillmentMethod ?? "pickup";
+    const deliveryAddress = typeof req.body?.deliveryAddress === "string" ? req.body.deliveryAddress.trim() : "";
+    const branchId = typeof req.body?.branchId === "string" ? req.body.branchId.trim() : "";
+    const items = req.body?.items;
+
+    const validPhone = /^[0-9+()\\-\\s]{7,20}$/.test(customerPhone) &&
+      customerPhone.replace(/\\D/g, "").length >= 7 &&
+      customerPhone.replace(/\\D/g, "").length <= 15;
+    const validItems = Array.isArray(items) && items.length > 0 && items.length <= 50 &&
+      items.every((item) => typeof item?.menuItemId === "string" && item.menuItemId.length > 0 &&
+        Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 20) &&
+      new Set(items.map((item) => item.menuItemId)).size === items.length;
+
+    if (
+      customerName.length < 2 || customerName.length > 100 ||
+      !validPhone || !branchId ||
+      !["pickup", "delivery"].includes(fulfillmentMethod) ||
+      (fulfillmentMethod === "delivery" && (deliveryAddress.length < 5 || deliveryAddress.length > 300)) ||
+      !validItems
+    ) {
+      return res.status(400).json({
+        error: "VALIDATION_ERROR",
+        message: "نام، شماره تماس، روش دریافت و اقلام معتبر سفارش الزامی است."
+      });
+    }
+
+    try {
+      const result = await prismaClient.$transaction(async (tx) => {
+        const branch = await tx.branch.findUnique({
+          where: { id: branchId },
+          select: { id: true, restaurantId: true }
+        });
+        if (!branch) return { branchNotFound: true };
+
+        const requestedIds = items.map((item) => item.menuItemId);
+        const menuItems = await tx.menuItem.findMany({
+          where: {
+            id: { in: requestedIds },
+            restaurantId: branch.restaurantId,
+            available: true
+          },
+          select: { id: true, name: true, price: true }
+        });
+        if (menuItems.length !== requestedIds.length) return { itemsUnavailable: true };
+
+        const menuById = new Map(menuItems.map((item) => [item.id, item]));
+        const orderItems = items.map((item) => {
+          const menuItem = menuById.get(item.menuItemId);
+          const lineTotal = menuItem.price * item.quantity;
+          if (!Number.isSafeInteger(lineTotal) || lineTotal < 0) throw new Error("Invalid order line total");
+          return {
+            menuItemId: menuItem.id,
+            itemName: menuItem.name,
+            unitPrice: menuItem.price,
+            quantity: item.quantity,
+            lineTotal
+          };
+        });
+        const subtotal = orderItems.reduce((sum, item) => sum + item.lineTotal, 0);
+        if (!Number.isSafeInteger(subtotal) || subtotal > 2_000_000_000) {
+          return { totalOutOfRange: true };
+        }
+
+        const order = await tx.diningOrder.create({
+          data: {
+            branchId: branch.id,
+            customerName,
+            customerPhone,
+            fulfillmentMethod,
+            deliveryAddress: fulfillmentMethod === "delivery" ? deliveryAddress : null,
+            status: "received",
+            paymentStatus: "unpaid",
+            subtotal,
+            total: subtotal,
+            items: { create: orderItems }
+          },
+          include: { items: true }
+        });
+        return { order };
+      });
+
+      if (result.branchNotFound) return res.status(404).json({ error: "BRANCH_NOT_FOUND" });
+      if (result.itemsUnavailable) {
+        return res.status(409).json({
+          error: "ORDER_ITEMS_UNAVAILABLE",
+          message: "یک یا چند قلم سفارش دیگر در منو موجود نیست؛ سبد را به‌روزرسانی کن."
+        });
+      }
+      if (result.totalOutOfRange) return res.status(400).json({ error: "ORDER_TOTAL_INVALID" });
+      return res.status(201).json({ data: result.order });
+    } catch (error) {
+      console.error("restaurant order creation failed:", error);
+      return res.status(500).json({ error: "INTERNAL_ERROR" });
+    }
+  });
+\n  app.use((req, res) => res.status(404).json({ error: "NOT_FOUND", path: req.path }));
   return app;
 }
 
