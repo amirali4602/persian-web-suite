@@ -247,7 +247,7 @@ test("order tracking hashes the bearer token and omits customer contact details"
   };
   const token = "A".repeat(43);
   await withServer(async (base) => {
-    const response = await fetch(base + "/api/v1/orders/track/" + token);
+    const response = await fetch(base + "/api/v1/orders/track", { headers: { authorization: "Bearer " + token } });
     const body = await response.json();
     assert.equal(response.status, 200);
     assert.equal(body.data.id, "order-tracked");
@@ -261,10 +261,10 @@ test("order tracking hashes the bearer token and omits customer contact details"
 test("order tracking returns a generic not-found response for invalid or unknown tokens", async () => {
   const client = { diningOrder: { findUnique: async () => null } };
   await withServer(async (base) => {
-    const invalid = await fetch(base + "/api/v1/orders/track/short");
+    const invalid = await fetch(base + "/api/v1/orders/track", { headers: { authorization: "Bearer short" } });
     assert.equal(invalid.status, 404);
     assert.equal((await invalid.json()).error, "ORDER_NOT_FOUND");
-    const unknown = await fetch(base + "/api/v1/orders/track/" + "B".repeat(43));
+    const unknown = await fetch(base + "/api/v1/orders/track", { headers: { authorization: "Bearer " + "B".repeat(43) } });
     assert.equal(unknown.status, 404);
     assert.equal((await unknown.json()).error, "ORDER_NOT_FOUND");
   }, client);
