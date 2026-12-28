@@ -20,6 +20,8 @@ model Branch {
   restaurant   Restaurant    @relation(fields: [restaurantId], references: [id])
   name         String
   address      String
+  reservationCapacity Int @default(40)
+  reservationDurationMinutes Int @default(90)
   reservations Reservation[]
 
   @@index([restaurantId])

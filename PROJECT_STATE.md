@@ -1,3 +1,59 @@
+## Latest implementation update — 2026-12-27
+
+- User instruction: continue with the existing five designs. Do not inspect, edit, or redesign Figma during this development phase.
+- PR #31 merged at `45415125b25674f215f5b72ce4edd845c0bd63b8`; it corrected the project handoff to make Figma non-blocking and Sprint 3 the active development phase.
+- PR #32 is open: [Chashni reservation capacity and overlap protection](https://github.com/amirali4602/persian-web-suite/pull/32), branch `feat/chashni-reservation-capacity-current-main`. Code head before this documentation sync: `1b05616a1ec43918fcb6a7c04a36bd52553b7863`. Refresh the exact current head and its Actions before making any merge decision.
+- PR #31 merge commit is current main base: `45415125b25674f215f5b72ce4edd845c0bd63b8`. Post-merge main CI run [52165432539](https://github.com/amirali4602/persian-web-suite/actions/runs/52165432539) was still in progress at the last poll; refresh it.
+- PR #32 changes Chashni branch policy: default reservation capacity 40 seats, default reservation duration 90 minutes; overlapping active bookings count their party sizes; status `cancelled` does not consume capacity.
+- Reservation creation uses a PostgreSQL `SELECT ... FOR UPDATE` lock on the branch row inside a Prisma transaction, then checks the aggregate occupancy and creates the booking. Over-capacity requests return HTTP 409 `RESERVATION_CAPACITY_EXCEEDED`.
+- Tests added/updated: API unit conflict test, real PostgreSQL overlap/boundary/cancellation/concurrency integration test, and Persian RTL frontend conflict-state test. CI is the validation authority; do not claim these passed until the exact latest PR head's seven jobs pass.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER'S CURRENT INSTRUCTION
+- Continue with the existing five designs. Do not call Figma, inspect files, edit layers or redesign anything unless the user explicitly asks.
+- Keep five independent Persian-first JavaScript apps and preserve RTL.
+- Sprint 3 backend/domain work is active; Figma does not block engineering.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live GitHub main SHA, open PRs, issues, branches and Actions.
+2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
+3. Inspect PR #32, exact head SHA, changed files, mergeability, reviews, review threads and latest exact-head Actions. Do not rely on the snapshot below without refreshing.
+4. Check post-merge main CI run 52165432539 on main SHA 45415125b25674f215f5b72ce4edd845c0bd63b8; it was in progress at last poll.
+5. Issue #2 remains open as a deferred Figma evidence/implementation-audit item. It does not block Sprint 3. User approved continuing with existing designs.
+
+CURRENT SPRINT STATE
+- Sprint 1 engineering foundation complete.
+- Sprint 2 customer-facing prototypes complete for all five apps.
+- Sprint 3 domain workflows/persistence in progress.
+- Chashni has seeded catalogue/menu APIs and persisted reservation creation.
+- PR #32 adds branch reservationCapacity (default 40) and reservationDurationMinutes (default 90), overlap occupancy aggregation, per-branch PostgreSQL row locking inside Prisma transaction, HTTP 409 capacity conflict response, frontend conflict messaging and tests.
+- Cancelled reservations (status "cancelled") do not consume capacity.
+- PR #32 code head before documentation sync: 1b05616a1ec43918fcb6a7c04a36bd52553b7863; docs sync creates a newer head. Always refresh the current PR head and exact-head CI.
+- PR #31 docs PR merged at 45415125b25674f215f5b72ce4edd845c0bd63b8.
+
+NEXT ACTIONS
+1. Verify PR #32 exact-head CI (all seven jobs), PostgreSQL integration test results, reviews, threads and mergeability.
+2. Fix any failing test or material implementation issue; rerun CI on the new exact head.
+3. Review the diff for SQL row-lock correctness, half-open overlap boundaries, status semantics and safe concurrent requests. Do not merge if CI is pending/failing or branch is stale/conflicted.
+4. Merge PR #32 automatically only when exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and PR is non-draft/non-stale.
+5. Verify the merge commit and post-merge main CI on the exact new main SHA.
+6. Next: persist Chashni order creation/checkout. Then build independent backend/domain workflows for Cafe Negar, Ketabkhane, Pooshak and Roydadino.
+7. Update all seven project docs after meaningful milestones and refresh this prompt.
+
+WORKING AGREEMENT
+- JavaScript ES modules only; no TypeScript.
+- No shared business UI/domain abstractions across apps.
+- Use GitHub Actions if local tooling is unavailable; never claim tests passed without exact-SHA evidence.
+- Never merge failing, stale, conflicted, draft or unverified PRs.
+- User approved existing designs; do not change Figma.
+- Always finish with a complete continuation prompt.
+```
+
 ## Latest user instruction and live continuation — 2026-12-27
 
 **The user has explicitly approved continuing with the existing designs. Do not inspect, edit, redesign, or retry Figma in the current development phase.** Keep all five current Figma designs as-is. Figma is not a blocker to engineering progress. Preserve the existing five distinct app identities and Persian RTL implementation. Revisit design only if the user explicitly asks or during later implementation QA.

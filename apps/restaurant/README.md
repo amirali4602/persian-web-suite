@@ -20,7 +20,7 @@ The basket remains browser-memory state and checkout/order persistence is not im
 
 The reservation form posts to `POST /api/v1/branches/{branchId}/reservations`. It sends the selected branch, guest name, an ISO date-time and party size. A successful response displays the server-created reservation ID, guest, date/time and pending status. Validation/network errors remain in the form for correction.
 
-The API validates guest name, future start time and party size (1–20), verifies the branch and persists the reservation through Prisma/PostgreSQL. Capacity/availability conflict detection, authentication and production booking notifications are not yet implemented.
+The API validates guest name, future start time and party size (1–20), verifies the branch and persists reservations through Prisma/PostgreSQL. Each branch has a configurable seat capacity (default 40) and reservation duration (default 90 minutes). Overlapping bookings consume capacity until their status is `cancelled`; the API serializes reservation decisions per branch in PostgreSQL and returns HTTP 409 when a new party would exceed capacity. Authentication and production booking notifications are not yet implemented.
 
 ## Deterministic demo data
 
