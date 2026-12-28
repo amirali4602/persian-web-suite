@@ -5,6 +5,7 @@ import "dotenv/config";
 import { randomBytes, randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { prisma } from "./database.js";
+import { createRateLimiter } from "./rate-limit.js";
 
 const eventInclude = {
   organizer: { select: { id: true, name: true } },
@@ -38,7 +39,8 @@ function makeQrToken() {
   return randomBytes(24).toString("base64url");
 }
 
-export function createApp({ prismaClient = prisma } = {}) {
+export function createApp({ prismaClient = prisma, rateLimitOptions } = {}) {
+  const publicWriteRateLimit = createRateLimiter(rateLimitOptions);
   const app = express();
   app.use(helmet());
   app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? true }));
@@ -93,7 +95,7 @@ export function createApp({ prismaClient = prisma } = {}) {
     } catch (error) { return next(error); }
   });
 
-  app.post("/api/v1/events/:eventId/bookings", async (req, res, next) => {
+  app.post("/api/v1/events/:eventId/bookings", publicWriteRateLimit, async (req, res, next) => {
     const validationError = validateBooking(req.body);
     if (validationError) return fail(res, 400, "INVALID_BOOKING", validationError);
     try {

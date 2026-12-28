@@ -5,6 +5,7 @@ import "dotenv/config";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { prisma } from "./database.js";
+import { createRateLimiter } from "./rate-limit.js";
 
 const bookSelection = {
   id: true, title: true, isbn: true, price: true, stock: true, year: true,
@@ -28,7 +29,8 @@ function badRequest(res, message) {
   return res.status(400).json({ error: "VALIDATION_ERROR", message });
 }
 
-export function createApp({ prismaClient = prisma } = {}) {
+export function createApp({ prismaClient = prisma, rateLimitOptions } = {}) {
+  const publicWriteRateLimit = createRateLimiter(rateLimitOptions);
   const app = express();
   app.use(helmet());
   app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? true }));
@@ -117,7 +119,7 @@ export function createApp({ prismaClient = prisma } = {}) {
     }
   });
 
-  app.post("/api/v1/orders", async (req, res) => {
+  app.post("/api/v1/orders", publicWriteRateLimit, async (req, res) => {
     const customerName = typeof req.body?.customerName === "string" ? req.body.customerName.trim() : "";
     const customerPhone = typeof req.body?.customerPhone === "string" ? req.body.customerPhone.trim() : "";
     const submittedItems = req.body?.items;

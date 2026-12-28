@@ -4,8 +4,10 @@ import helmet from "helmet";
 import "dotenv/config";
 import { pathToFileURL } from "node:url";
 import { prisma } from "./database.js";
+import { createRateLimiter } from "./rate-limit.js";
 
-export function createApp({ prismaClient = prisma } = {}) {
+export function createApp({ prismaClient = prisma, rateLimitOptions } = {}) {
+  const publicWriteRateLimit = createRateLimiter(rateLimitOptions);
   const app = express();
   app.use(helmet());
   app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? true }));
@@ -47,7 +49,7 @@ export function createApp({ prismaClient = prisma } = {}) {
     }
   });
 
-  app.post("/api/v1/orders", async (req, res) => {
+  app.post("/api/v1/orders", publicWriteRateLimit, async (req, res) => {
     const { tableToken, items } = req.body ?? {};
     if (typeof tableToken !== "string" || !tableToken || !Array.isArray(items) || items.length < 1 || items.length > 30) {
       return res.status(400).json({ error: "INVALID_ORDER" });

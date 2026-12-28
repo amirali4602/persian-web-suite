@@ -97,3 +97,5 @@ paths:
           description: Event not found.
         "409":
           description: Ticket capacity changed or is insufficient.
+        "429":
+          description: Public write rate limit exceeded; retry after the supplied Retry-After interval.

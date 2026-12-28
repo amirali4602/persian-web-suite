@@ -5,8 +5,10 @@ import "dotenv/config";
 import { pathToFileURL } from "node:url";
 import { createHash, randomBytes } from "node:crypto";
 import { prisma } from "./database.js";
+import { createRateLimiter } from "./rate-limit.js";
 
-export function createApp({ prismaClient = prisma } = {}) {
+export function createApp({ prismaClient = prisma, rateLimitOptions } = {}) {
+  const publicWriteRateLimit = createRateLimiter(rateLimitOptions);
   const app = express();
   app.use(helmet());
   app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? true }));
@@ -88,7 +90,7 @@ export function createApp({ prismaClient = prisma } = {}) {
     }
   });
 
-  app.post("/api/v1/branches/:branchId/reservations", async (req, res) => {
+  app.post("/api/v1/branches/:branchId/reservations", publicWriteRateLimit, async (req, res) => {
     const guestName = typeof req.body?.guestName === "string" ? req.body.guestName.trim() : "";
     const startsAt = typeof req.body?.startsAt === "string" ? new Date(req.body.startsAt) : null;
     const partySize = req.body?.partySize;
@@ -180,7 +182,7 @@ export function createApp({ prismaClient = prisma } = {}) {
   });
 
 
-  app.post("/api/v1/orders", async (req, res) => {
+  app.post("/api/v1/orders", publicWriteRateLimit, async (req, res) => {
     const customerName = typeof req.body?.customerName === "string" ? req.body.customerName.trim() : "";
     const customerPhone = typeof req.body?.customerPhone === "string" ? req.body.customerPhone.trim() : "";
     const fulfillmentMethod = req.body?.fulfillmentMethod ?? "pickup";

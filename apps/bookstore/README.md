@@ -30,3 +30,7 @@ Owns its React frontend, Express API, Prisma/PostgreSQL schema, domain logic, st
 - Backend tests: `cd backend && npm test`; set `RUN_DATABASE_INTEGRATION=true` to include real PostgreSQL integration tests.
 - Start shared PostgreSQL from the repository root with `docker compose up -d postgres`.
 - Copy `backend/.env.example` to `backend/.env`; it targets this app's isolated schema in the shared local database.
+
+## Public write protection
+
+Public reservation/checkout writes are limited to 20 requests per client IP per 60 seconds by default. The API returns HTTP 429 with `Retry-After` and `RateLimit-*` headers when the limit is exceeded. Configure `PUBLIC_WRITE_RATE_LIMIT_MAX` and `PUBLIC_WRITE_RATE_LIMIT_WINDOW_MS` to change the defaults. The current limiter uses a bounded in-process memory store; it resets on restart and is not shared across instances. Multi-instance deployments need a shared rate-limit store. When running behind a trusted reverse proxy, set `TRUST_PROXY_HOPS` to the exact number of controlled proxy hops; leave it at 0 for direct access.
