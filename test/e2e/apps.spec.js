@@ -89,3 +89,16 @@ test("Chashni frontend consumes catalogue/menu API and submits a reservation", a
   await dialog.getByRole("button", { name: "ثبت درخواست رزرو" }).click();
   await expect(page.getByRole("dialog", { name: "ممنون، آزمایش!" })).toContainText("reservation-e2e");
 });
+
+test("Ketabkhane reads seeded books and creates a server-priced unpaid order", async ({ page }) => {
+  await page.goto("http://127.0.0.1:5175");
+  await expect(page.getByRole("heading", { name: "در ستایش سایه‌ها" })).toBeVisible();
+  await page.getByRole("button", { name: "افزودن +", exact: false }).first().click();
+  await page.getByRole("button", { name: /سبد خرید/ }).click();
+  await page.getByLabel("نام گیرنده").fill("آزمایش");
+  await page.getByLabel("شماره تماس").fill("09123456789");
+  await page.getByRole("button", { name: "ثبت سفارش" }).click();
+  await expect(page.getByRole("heading", { name: "سفارش ثبت شد." })).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("KB-");
+  await expect(page.getByRole("dialog")).toContainText("پرداخت نشده است");
+});

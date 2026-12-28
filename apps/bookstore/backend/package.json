@@ -1,15 +1,14 @@
 {
   "name": "persian-suite-bookstore-api",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
+  "engines": { "node": ">=22" },
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "test": "node --test",
+    "db:seed": "node prisma/seed.js",
     "prisma:validate": "prisma validate"
   },
   "dependencies": {

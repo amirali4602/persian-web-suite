@@ -87,6 +87,12 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=cafe
         run: npm run db:seed
+      - name: Seed Ketabkhane catalogue fixtures
+        if: matrix.app == 'bookstore'
+        working-directory: apps/bookstore/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=bookstore
+        run: npm run db:seed
       - name: Test API, including real PostgreSQL readiness
         working-directory: apps/${{ matrix.app }}/backend
         env:

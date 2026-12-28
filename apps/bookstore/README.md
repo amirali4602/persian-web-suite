@@ -1,30 +1,32 @@
 # کتاب‌خانه — Online Bookstore
 
-Book discovery, catalog search, author/publisher profiles, cart/checkout, reading lists, ratings, reviews and inventory. Visual direction: literary/editorial, spacious and book-cover-led.
+Book discovery, catalogue search, author/publisher profiles, reading lists and customer orders. Visual direction: literary/editorial, spacious and book-cover-led. The existing Persian RTL search-first interface is preserved.
 
-Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests and docs. No imports from other app domains.
+Owns its React frontend, Express API, Prisma/PostgreSQL schema, domain logic, styles, tests and docs. No imports from other app domains.
 
-**Design:** [Open Figma design](https://www.figma.com/file/fa3m5wQe1LXHtM4I5NyiPy/Persian-Web-Suite-%E2%80%94-Ketabkhane-Bookstore) · [Design audit and implementation handoff](design/figma/README.md).
+**Design:** [Open Figma design](https://www.figma.com/file/fa3m5wQe1LXHtM4I5NyiPy/Persian-Web-Suite-%E2%80%94-Ketabkhane-Bookstore) · [Design audit and implementation handoff](design/figma/README.md). Figma was not inspected or modified during this engineering slice.
 
-## Sprint 2 customer prototype
+## Database-backed customer workflows
 
-The current Persian RTL, search-first catalogue includes:
-- Search by title, author, publisher and subject keywords.
-- Filter by genre and sort by newest, lowest price or title.
-- Open book details with synopsis, author, publisher, ISBN, stock and tags.
-- Save books to an in-memory reading list.
-- Add books to an in-memory basket, change quantities and view a demo checkout confirmation.
+- PostgreSQL catalogue for eight books with author, publisher and category relations, ISBN, description, tags, rating, year, price and stock.
+- Deterministic, repeatable seed: run \`npm run db:seed\` from \`backend\` after applying the Prisma schema.
+- Public read-only catalogue APIs support title/author/publisher/category/tag search, category filtering, sorting, category counts and book detail.
+- Customer basket remains local to the browser until checkout; checkout submits only book IDs and quantities.
+- The API calculates prices from PostgreSQL, validates customer contact and quantities, checks stock and creates order/item price snapshots in one serializable transaction.
+- Orders are recorded as \`received/unpaid\`. Stock is decremented atomically at order creation. No payment gateway, shipping integration, staff inventory endpoint or unauthenticated staff mutation exists.
+- Reading list is still browser-only. Customer order retrieval and cancellation are not exposed.
 
-The catalogue is seeded with sample data. Reading list and basket state are frontend-only; no API persistence, inventory reservation, payment or shipping integration is connected yet.
+## Runtime and validation
 
-## Runtime foundations
-
-- Frontend: `cd frontend && npm install && npm run dev`.
-- Frontend tests/build: `cd frontend && npm test && npm run build`.
-- API: `cd backend && npm install && npm run dev`.
-- API liveness: `GET http://localhost:41003/api/health`.
-- PostgreSQL readiness: `GET http://localhost:41003/api/health/ready` (real `SELECT 1`; 503 if unavailable).
-- Backend tests: `cd backend && npm test`.
-- PostgreSQL schema: `backend/prisma/schema.prisma`; OpenAPI: `backend/openapi.yaml`.
-- Start shared PostgreSQL from the repository root with `docker compose up -d postgres`.
-- Copy `backend/.env.example` to `backend/.env`; it targets this app's isolated schema in the shared local database.
+- Frontend: \`cd frontend && npm install && npm run dev\`.
+- Frontend tests/build: \`cd frontend && npm test && npm run build\`.
+- API: \`cd backend && npm install && npm run dev\`.
+- API liveness: \`GET http://localhost:41003/api/health\`.
+- PostgreSQL readiness: \`GET http://localhost:41003/api/health/ready\`.
+- Catalogue: \`GET /api/v1/books?search=...\`, optional \`category\` and \`sort\`.
+- Book detail: \`GET /api/v1/books/:bookId\`.
+- Categories: \`GET /api/v1/categories\`.
+- Checkout: \`POST /api/v1/orders\`; OpenAPI contract is in \`backend/openapi.yaml\`.
+- Backend tests: \`cd backend && npm test\`; set \`RUN_DATABASE_INTEGRATION=true\` to include real PostgreSQL integration tests.
+- Start shared PostgreSQL from the repository root with \`docker compose up -d postgres\`.
+- Copy \`backend/.env.example\` to \`backend/.env\`; it targets this app's isolated schema in the shared local database.
