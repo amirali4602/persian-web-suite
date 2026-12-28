@@ -102,3 +102,24 @@ test("Ketabkhane reads seeded books and creates a server-priced unpaid order", a
   await expect(page.getByRole("dialog")).toContainText("KB-");
   await expect(page.getByRole("dialog")).toContainText("پرداخت نشده است");
 });
+
+test("Pooshak reads seeded fashion variants and creates a server-priced unpaid order", async ({ page }) => {
+  await expect.poll(async () => (await page.request.get("http://127.0.0.1:41004/api/health")).status()).toBe(200);
+  await page.goto("http://127.0.0.1:5176");
+  await expect(page.getByRole("heading", { name: "پیراهن اورسایز" })).toBeVisible();
+  await page.getByRole("button", { name: "مشاهده‌ی پیراهن اورسایز" }).click();
+  const product = page.getByRole("dialog", { name: "پیراهن اورسایز" });
+  await product.getByRole("button", { name: "S" }).click();
+  await product.getByRole("button", { name: "شیری" }).click();
+  await expect(product.getByText(/OS-S-CRM/)).toBeVisible();
+  await product.getByRole("button", { name: "افزودن به سبد" }).click();
+  await page.getByRole("button", { name: /سبد خرید/ }).click();
+  const cart = page.getByRole("dialog", { name: "سبد خرید" });
+  await cart.getByLabel("نام و نام خانوادگی").fill("آزمایش مرورگر");
+  await cart.getByLabel("ایمیل").fill("pooshak-e2e@example.com");
+  await cart.getByLabel("شماره تماس").fill("09123456789");
+  await cart.getByRole("button", { name: "ثبت سفارش و دریافت شماره" }).click();
+  await expect(page.getByRole("heading", { name: "سفارش دریافت شد." })).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("PS-");
+  await expect(page.getByRole("dialog")).toContainText("پرداخت‌نشده");
+});

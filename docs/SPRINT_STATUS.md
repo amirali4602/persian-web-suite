@@ -1,3 +1,11 @@
+## Live sprint status — 2026-12-28
+
+- PR #39 merged at `286231c009775f1fcd9bdc43f16a0c00b6792d6d`; exact-head run 52252451192 and post-merge main run 52253147122 both passed 7/7.
+- Current sprint target: Pooshak Fashion database-backed catalogue and checkout (PR #40).
+- PR #40 latest head: `8f9b3a6c331cc16449dd049640d29447ee728b49`. Backend schema/seed/API, frontend integration, unit/integration tests, OpenAPI and CI changes are in place.
+- First PR40 CI on prior head `83c5343ca6811c97c337355e88b7ae0937799fb6`: six jobs passed; Playwright failed because it expected a specific first variant. Variant sorting and test selection were fixed; exact latest head must be rechecked.
+- Do not merge until all seven jobs pass on exact latest head and other merge gates are clean. Existing designs unchanged; no Figma inspection/modification.
+
 ## Live engineering update — 2026-12-28 (Ketabkhane merged)
 
 - PR #38 is merged by squash at main SHA `24b60def7ccddcb5fbab289c1ab2f94b024c0904`, from exact PR head `89efdbe160f7e08f89c46304c09713f0db59ed0f`.

@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: پوشاک API
-  version: 0.1.0
-  description: Independent Persian-first fashion API.
+  version: 0.2.0
+  description: Persian-first fashion catalogue and server-authoritative checkout.
 servers:
   - url: http://localhost:41004
 paths:
@@ -10,20 +10,78 @@ paths:
     get:
       summary: Process liveness
       responses:
-        "200":
-          description: The API process is running.
+        "200": { description: The API process is running. }
   /api/health/ready:
     get:
-      summary: Database readiness
-      description: Executes SELECT 1 against the app's PostgreSQL schema.
+      summary: PostgreSQL readiness
       responses:
-        "200":
-          description: PostgreSQL is reachable.
-        "503":
-          description: PostgreSQL is unavailable.
+        "200": { description: PostgreSQL is reachable. }
+        "503": { description: PostgreSQL is unavailable. }
   /api/v1:
     get:
       summary: Application metadata
       responses:
-        "200":
-          description: Locale and application metadata.
+        "200": { description: Locale and application metadata. }
+  /api/v1/collections:
+    get:
+      summary: List public collections
+      responses:
+        "200": { description: Collections and product counts. }
+  /api/v1/products:
+    get:
+      summary: Search and filter the public catalogue
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string, maxLength: 100 }
+        - in: query
+          name: collection
+          schema: { type: string }
+        - in: query
+          name: sort
+          schema: { type: string, enum: [featured, price, name], default: featured }
+      responses:
+        "200": { description: Products with available variant stock and server prices. }
+        "400": { description: Invalid sorting option. }
+  /api/v1/products/{slug}:
+    get:
+      summary: Read one product and its variants
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Product detail with variant-specific prices and stock. }
+        "404": { description: Product not found. }
+  /api/v1/orders:
+    post:
+      summary: Create a received and unpaid order
+      description: Client submits customer contact information and variant IDs with quantities only. Prices, totals and stock are loaded and validated on the server in a serializable transaction.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [customerName, customerEmail, customerPhone, items]
+              properties:
+                customerName: { type: string, minLength: 2, maxLength: 100 }
+                customerEmail: { type: string, format: email, maxLength: 254 }
+                customerPhone: { type: string, minLength: 7, maxLength: 24 }
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 30
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [variantId, quantity]
+                    properties:
+                      variantId: { type: string }
+                      quantity: { type: integer, minimum: 1, maximum: 20 }
+      responses:
+        "201": { description: Order persisted with received/unpaid status and immutable item snapshots. }
+        "400": { description: Invalid customer, item or payload data. }
+        "409": { description: Variant unavailable or stock changed. }

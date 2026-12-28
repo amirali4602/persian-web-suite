@@ -1,3 +1,11 @@
+## Pooshak architecture update — 2026-12-28
+
+Pooshak remains an independent JavaScript ES-module React/Vite frontend, Express API and Prisma/PostgreSQL schema in `apps/fashion/`.
+
+The current implementation adds relational Collection, FashionProduct, ProductVariant, Campaign, FashionOrder and FashionOrderItem models. Variant rows own SKU, size, color, price and stock. Order items persist product title, SKU, size, color, unit price, quantity and line total as immutable snapshots. Checkout validates customer contact plus variant IDs/quantities, rejects client-supplied prices/totals, checks and conditionally decrements each variant's stock inside a serializable transaction, and creates orders with `received`/`unpaid` status. No public staff mutation, payment, shipping or customer order lookup endpoint is exposed.
+
+Public routes: `GET /api/v1/collections`, `GET /api/v1/products` (search, collection and sort), `GET /api/v1/products/:slug`, and `POST /api/v1/orders`. A deterministic seed creates six products and three collections; upserts refresh catalogue metadata without resetting mutable variant stock.
+
 ## Live engineering update — 2026-12-28 (Ketabkhane merged)
 
 - PR #38 is merged by squash at main SHA `24b60def7ccddcb5fbab289c1ab2f94b024c0904`, from exact PR head `89efdbe160f7e08f89c46304c09713f0db59ed0f`.
