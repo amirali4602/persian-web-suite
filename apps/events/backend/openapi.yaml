@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: رویدادینو API
-  version: 0.1.0
-  description: Independent Persian-first events API.
+  version: 0.2.0
+  description: Independent Persian-first event discovery and ticket reservation API.
 servers:
   - url: http://localhost:41005
 paths:
@@ -14,8 +14,7 @@ paths:
           description: The API process is running.
   /api/health/ready:
     get:
-      summary: Database readiness
-      description: Executes SELECT 1 against the app's PostgreSQL schema.
+      summary: PostgreSQL readiness
       responses:
         "200":
           description: PostgreSQL is reachable.
@@ -26,4 +25,75 @@ paths:
       summary: Application metadata
       responses:
         "200":
-          description: Locale and application metadata.
+          description: Persian locale and RTL metadata.
+  /api/v1/events:
+    get:
+      summary: Search and filter public events
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string, maxLength: 100 }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: date
+          schema: { type: string, format: date }
+        - in: query
+          name: city
+          schema: { type: string, maxLength: 80 }
+      responses:
+        "200":
+          description: Events with organizer, venue, ticket prices and remaining capacity.
+  /api/v1/events/{slug}:
+    get:
+      summary: Read one event and its ticket types
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Event details.
+        "404":
+          description: Event not found.
+  /api/v1/events/{eventId}/bookings:
+    post:
+      summary: Reserve tickets and issue unique bearer QR tokens
+      parameters:
+        - in: path
+          name: eventId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [customerName, customerEmail, tickets]
+              properties:
+                customerName: { type: string, minLength: 2, maxLength: 100 }
+                customerEmail: { type: string, format: email, maxLength: 254 }
+                tickets:
+                  type: array
+                  minItems: 1
+                  maxItems: 10
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [ticketTypeId, quantity]
+                    properties:
+                      ticketTypeId: { type: string }
+                      quantity: { type: integer, minimum: 1, maximum: 4 }
+      responses:
+        "201":
+          description: Reserved unpaid booking with immutable ticket snapshots and unique QR bearer tokens.
+        "400":
+          description: Invalid booking or client-supplied price.
+        "404":
+          description: Event not found.
+        "409":
+          description: Ticket capacity changed or is insufficient.
