@@ -1,31 +1,26 @@
 # پوشاک — Fashion Commerce
 
-Editorial collections, product galleries, size/color variants, cart/checkout, campaigns, stock and order management. Visual direction: bold fashion editorial, distinctive typography and strong photography.
+Pooshak is an independent Persian-first fashion storefront with an editorial campaign, collections, search, product variants, a browser wishlist and a cart connected to a PostgreSQL-backed checkout API.
 
-Owns its React frontend, Express API, Prisma schema, domain logic, styles, tests and docs. No imports from other app domains.
+## Product experience
 
-**Design:** [Open Figma design](https://www.figma.com/file/gKseHyMiRuhn5mdkP9dwgd/Persian-Web-Suite-%E2%80%94-Pooshak-Fashion) · [Design audit and implementation handoff](design/figma/README.md).
+- Preserve the existing bold fashion-editorial visual identity and responsive Persian RTL layout.
+- Catalogue, search, collection filtering and sorting are loaded from this app's API.
+- Product detail exposes size/color-specific SKU, price and stock.
+- Wishlist and pre-checkout cart state remain in the browser.
+- Checkout submits customer contact information and variant IDs with quantities only. The API reads authoritative prices and stock, decrements variant inventory transactionally and persists immutable order-item snapshots.
+- Orders are persisted as `received` and `unpaid`. There is no payment gateway, shipping integration, staff inventory endpoint or unauthenticated staff mutation API.
 
-## Sprint 2 customer prototype
+## Runtime
 
-The current Persian RTL campaign storefront includes:
-- Campaign-led landing section and collection navigation.
-- Search, collection filters and sorting.
-- Product detail selection for size and color variants.
-- Variant-specific SKU, stock and price display.
-- Wishlist and variant-aware in-memory cart with quantity controls.
-- Clearly labelled demo checkout confirmation.
-
-Products, wishlist and cart are frontend-only sample state. No API persistence, inventory reservation, payment or fulfilment integration is connected yet; these are Sprint 3 domain-workflow tasks.
-
-## Runtime foundations
-
-- Frontend: `cd frontend && npm install && npm run dev`.
+- Frontend: `cd frontend && npm install && npm run dev` (Vite on port 5176).
 - Frontend tests/build: `cd frontend && npm test && npm run build`.
-- API: `cd backend && npm install && npm run dev`.
+- API: `cd backend && npm install && npm run dev` (port 41004).
 - API liveness: `GET http://localhost:41004/api/health`.
-- PostgreSQL readiness: `GET http://localhost:41004/api/health/ready` (real `SELECT 1`; 503 if unavailable).
-- Backend tests: `cd backend && npm test`.
-- PostgreSQL schema: `backend/prisma/schema.prisma`; OpenAPI: `backend/openapi.yaml`.
-- Start shared PostgreSQL from the repository root with `docker compose up -d postgres`.
-- Copy `backend/.env.example` to `backend/.env`; it targets this app's isolated schema in the shared local database.
+- PostgreSQL readiness: `GET http://localhost:41004/api/health/ready`.
+- Catalogue: `GET /api/v1/collections`, `GET /api/v1/products`, `GET /api/v1/products/:slug`.
+- Checkout: `POST /api/v1/orders`; send customer name/email/phone and `items: [{ variantId, quantity }]`. Do not send price or total.
+- Prisma schema: `backend/prisma/schema.prisma`; OpenAPI: `backend/openapi.yaml`.
+- Seed: `cd backend && npm run db:seed`. Seed upserts catalogue metadata and creates initial variant stock only once; reruns do not reset mutable inventory.
+- Start PostgreSQL from the repository root with `docker compose up -d postgres`.
+- Copy `backend/.env.example` to `backend/.env`; its URL targets the isolated `fashion` schema.
