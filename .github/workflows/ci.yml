@@ -87,6 +87,12 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=cafe
         run: npm run db:seed
+      - name: Seed Ketabkhane catalogue fixtures
+        if: matrix.app == 'bookstore'
+        working-directory: apps/bookstore/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=bookstore
+        run: npm run db:seed
       - name: Test API, including real PostgreSQL readiness
         working-directory: apps/${{ matrix.app }}/backend
         env:
@@ -124,9 +130,33 @@ jobs:
           for app in restaurant cafe bookstore fashion events; do
             (cd apps/$app/backend && npm install && npx prisma generate)
           done
+      - name: Start PostgreSQL for bookstore browser workflow
+        run: docker compose up -d postgres
+      - name: Wait for bookstore PostgreSQL readiness
+        run: |
+          for attempt in $(seq 1 60); do
+            if docker compose exec -T postgres pg_isready -U postgres -d persian_suite >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs postgres
+          exit 1
+      - name: Apply bookstore schema for browser workflow
+        working-directory: apps/bookstore/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=bookstore
+        run: npx prisma db push --skip-generate
+      - name: Seed bookstore browser workflow
+        working-directory: apps/bookstore/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=bookstore
+        run: npm run db:seed
       - name: Audit root tooling dependencies
         run: npm audit --audit-level=high
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run five-app browser smoke tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=bookstore
         run: npm run test:e2e

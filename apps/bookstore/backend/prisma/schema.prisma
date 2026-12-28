@@ -5,38 +5,84 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum BookOrderStatus {
+  received
+  cancelled
+}
+
+enum BookPaymentStatus {
+  unpaid
+  paid
+}
+
 model Author {
-  id        String @id @default(cuid())
-  name      String
+  id        String   @id
+  name      String   @unique
   biography String?
   books     Book[]
 }
+
 model Publisher {
-  id    String @id @default(cuid())
-  name  String
+  id    String @id
+  name  String @unique
   books Book[]
 }
+
+model Category {
+  id    String @id
+  name  String @unique
+  books Book[]
+}
+
 model Book {
-  id          String    @id @default(cuid())
+  id          String    @id
   title       String
   isbn        String    @unique
   authorId    String
   author      Author    @relation(fields: [authorId], references: [id])
-  publisherId String?
-  publisher   Publisher? @relation(fields: [publisherId], references: [id])
+  publisherId String
+  publisher   Publisher @relation(fields: [publisherId], references: [id])
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id])
   price       Int
   stock       Int       @default(0)
+  year        Int
+  cover       String    @default("green")
+  rating      String    @default("۴٫۵")
+  blurb       String
+  tags        String[]
+  featured    Boolean   @default(false)
+  orderItems  BookOrderItem[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([categoryId, title])
+  @@index([authorId])
+  @@index([publisherId])
 }
-model ReadingList {
-  id        String   @id @default(cuid())
-  title     String
-  ownerId   String
-  createdAt DateTime @default(now())
+
+model BookOrder {
+  id           String            @id @default(cuid())
+  orderNumber  String            @unique
+  customerName String
+  customerPhone String
+  status       BookOrderStatus   @default(received)
+  paymentStatus BookPaymentStatus @default(unpaid)
+  total        Int
+  items        BookOrderItem[]
+  createdAt    DateTime          @default(now())
 }
-model BookReview {
-  id        String   @id @default(cuid())
+
+model BookOrderItem {
+  id        String    @id @default(cuid())
+  orderId   String
+  order     BookOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
   bookId    String
-  rating    Int
-  body      String?
-  createdAt DateTime @default(now())
+  book      Book      @relation(fields: [bookId], references: [id], onDelete: Restrict)
+  title     String
+  isbn      String
+  unitPrice Int
+  quantity  Int
+  lineTotal Int
 }
