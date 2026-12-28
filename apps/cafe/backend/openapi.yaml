@@ -1,29 +1,56 @@
 openapi: 3.1.0
 info:
   title: کافه‌نگار API
-  version: 0.1.0
-  description: Independent Persian-first cafe API.
-servers:
-  - url: http://localhost:41002
+  version: 0.2.0
 paths:
   /api/health:
     get:
       summary: Process liveness
       responses:
-        "200":
-          description: The API process is running.
+        "200": {description: API is running.}
   /api/health/ready:
     get:
       summary: Database readiness
-      description: Executes SELECT 1 against the app's PostgreSQL schema.
       responses:
-        "200":
-          description: PostgreSQL is reachable.
-        "503":
-          description: PostgreSQL is unavailable.
-  /api/v1:
+        "200": {description: PostgreSQL is reachable.}
+        "503": {description: PostgreSQL unavailable.}
+  /api/v1/tables/{qrToken}/menu:
     get:
-      summary: Application metadata
+      summary: Resolve QR table and available menu/modifiers
+      parameters:
+        - in: path
+          name: qrToken
+          required: true
+          schema: {type: string}
       responses:
-        "200":
-          description: Locale and application metadata.
+        "200": {description: Table and cafe menu.}
+        "404": {description: Unknown QR token.}
+  /api/v1/orders:
+    post:
+      summary: Create persisted table order
+      description: Server calculates all prices from database menu and allowed modifiers; client totals are ignored.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tableToken, items]
+              properties:
+                tableToken: {type: string}
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 30
+                  items:
+                    type: object
+                    required: [menuItemId, quantity, modifierIds]
+                    properties:
+                      menuItemId: {type: string}
+                      quantity: {type: integer, minimum: 1, maximum: 20}
+                      modifierIds: {type: array, items: {type: string}}
+      responses:
+        "201": {description: Received/unpaid persisted order with snapshots.}
+        "400": {description: Invalid order shape or duplicate selection.}
+        "404": {description: Unknown table token.}
+        "409": {description: Unavailable item or invalid modifier.}
