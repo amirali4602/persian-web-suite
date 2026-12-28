@@ -56,6 +56,8 @@ test("restaurant checkout persists server-priced order and item snapshots", {
     assert.equal(body.data.subtotal, 370000);
     assert.equal(body.data.status, "received");
     assert.equal(body.data.paymentStatus, "unpaid");
+    assert.match(body.data.trackingToken, /^[A-Za-z0-9_-]{43}$/);
+    assert.equal(body.data.trackingTokenHash, undefined);
     assert.equal(body.data.items.length, 1);
     assert.equal(body.data.items[0].itemName, "میرزاقاسمی سفارش");
     assert.equal(body.data.items[0].unitPrice, 185000);
@@ -68,6 +70,13 @@ test("restaurant checkout persists server-priced order and item snapshots", {
     });
     assert.equal(persisted.items[0].menuItemId, menuItemId);
     assert.equal(persisted.total, 370000);
+    assert.match(persisted.trackingTokenHash, /^[a-f0-9]{64}$/);
+    const trackedResponse = await fetch(baseUrl() + "/api/v1/orders/track/" + body.data.trackingToken);
+    const trackedBody = await trackedResponse.json();
+    assert.equal(trackedResponse.status, 200);
+    assert.equal(trackedBody.data.id, body.data.id);
+    assert.equal(trackedBody.data.status, "received");
+    assert.equal(trackedBody.data.customerPhone, undefined);
 
     const unavailable = await postOrder([{ menuItemId: restaurant.menuItems[1].id, quantity: 1 }]);
     assert.equal(unavailable.status, 409);
