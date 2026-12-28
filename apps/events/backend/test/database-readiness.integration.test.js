@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { PrismaClient } from "@prisma/client";
 import { createApp } from "../src/server.js";
+import { seed } from "../src/seed.js";
 
 test("events PostgreSQL catalogue and booking flow", {
   skip: process.env.RUN_DATABASE_INTEGRATION !== "true"
@@ -46,6 +47,10 @@ test("events PostgreSQL catalogue and booking flow", {
 
     const refreshed = await prisma.ticketType.findUnique({ where: { id: standard.id } });
     assert.equal(refreshed.availableCount, standard.availableCount - 2);
+
+    await seed(prisma);
+    const afterSeed = await prisma.ticketType.findUnique({ where: { id: standard.id } });
+    assert.equal(afterSeed.availableCount, refreshed.availableCount, "seed reruns must preserve mutable ticket availability");
 
     const tampered = await fetch(base + "/api/v1/events/" + eventBody.event.id + "/bookings", {
       method: "POST",

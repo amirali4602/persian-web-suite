@@ -14,21 +14,21 @@ const events = [
   { id: "event-family", slug: "colorful-stories", title: "قصه‌های رنگی", category: "خانواده", description: "نمایش تعاملی و موسیقی برای کودکان و خانواده‌ها.", startsAt: "2027-01-03T17:00:00+03:30", artwork: "pink", featured: false, organizer: ["org-play", "گروه بازی", "play@example.test"], venue: ["venue-baran", "تالار باران", "baran", "رشت، بلوار گیلان", "رشت"], tickets: [["ticket-family", "بلیت خانواده", 600000, 60]] }
 ];
 
-async function seed() {
+export async function seed(client = prisma) {
   for (const item of events) {
     const [organizerId, organizerName, organizerEmail] = item.organizer;
-    await prisma.organizer.upsert({
+    await client.organizer.upsert({
       where: { email: organizerEmail },
       create: { id: organizerId, name: organizerName, email: organizerEmail },
       update: { name: organizerName }
     });
     const [venueId, venueName, venueSlug, address, city] = item.venue;
-    await prisma.venue.upsert({
+    await client.venue.upsert({
       where: { slug: venueSlug },
       create: { id: venueId, name: venueName, slug: venueSlug, address, city },
       update: { name: venueName, address, city }
     });
-    await prisma.event.upsert({
+    await client.event.upsert({
       where: { slug: item.slug },
       create: {
         id: item.id, slug: item.slug, title: item.title, category: item.category,
@@ -42,7 +42,7 @@ async function seed() {
       }
     });
     for (const [id, title, price, capacity] of item.tickets) {
-      await prisma.ticketType.upsert({
+      await client.ticketType.upsert({
         where: { id },
         create: { id, eventId: item.id, title, price, capacity, availableCount: capacity },
         update: { title, price, capacity, eventId: item.id }
