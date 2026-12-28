@@ -1,3 +1,122 @@
+## Live engineering update — 2026-12-28 (cross-app public write rate limits merged)
+
+- PR #44 merged by squash at main SHA `812ebb1d6eb00f2ceb49465c76ade554bef237e4`.
+- Exact PR head `efa56e18654137b53c1dc99bffa215e0d3f02f27`; exact-head CI run [52259574293](https://github.com/amirali4602/persian-web-suite/actions/runs/52259574293) passed all seven jobs.
+- Post-merge main CI run [52259916339](https://github.com/amirali4602/persian-web-suite/actions/runs/52259916339) was queued on the exact merge SHA; refresh its final status before calling post-merge verification complete.
+- Added per-app bounded in-memory IP rate limiters to all public reservation/order/ticket-booking POST routes: default 20 requests per IP per 60 seconds, configurable with `PUBLIC_WRITE_RATE_LIMIT_MAX` and `PUBLIC_WRITE_RATE_LIMIT_WINDOW_MS`. `TRUST_PROXY_HOPS` configures controlled reverse-proxy hops.
+- All five backend suites test 429 responses and retry headers; OpenAPI 429 responses and per-app README operational notes are updated. Read-only routes remain unaffected.
+- Limitation: in-memory limits reset on restart and are not shared across instances; multi-instance production requires a shared store. This is not a distributed production rate-limiting solution.
+- PR #43 docs handoff and PR #42 Roydadino are merged and their exact-head/post-merge CI runs passed 7/7. Issue #2 remains open/deferred. No Figma changes.
+- Next audit focus: idempotency and retry safety for public writes, plus CORS configuration review. All five core app workflows are present and designs remain unchanged.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER RULES
+- Preserve the existing five visual designs. Do not inspect, edit or redesign Figma unless explicitly asked.
+- Keep five independent Persian-first JavaScript ES module applications and RTL.
+- No TypeScript and no shared business UI/domain abstractions.
+- Continue autonomous implementation; automatic merge is authorized only after all documented gates pass.
+- Verify every CI result against the exact current commit SHA.
+- End every session with a complete ready-to-copy continuation prompt.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live main SHA, open PRs, issues, branches and Actions.
+2. Verify post-merge main CI run 52259916339 on exact merge SHA
+   812ebb1d6eb00f2ceb49465c76ade554bef237e4. It was queued at last refresh.
+3. Read all seven project documents:
+   PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md,
+   docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md,
+   CONTRIBUTING.md.
+4. Confirm PR #44 is merged and issue #2 remains open/deferred.
+5. Do not use Figma tools.
+
+LATEST VERIFIED MILESTONE
+- PR #44 (cross-app public write rate limiting) merged by squash at
+  812ebb1d6eb00f2ceb49465c76ade554bef237e4.
+- Exact PR head: efa56e18654137b53c1dc99bffa215e0d3f02f27.
+- Exact-head CI run 52259574293 passed all seven jobs.
+- All five backend test suites include rate-limit coverage; frontend tests,
+  builds, audits, Prisma validation and five-app Playwright also passed.
+- Post-merge main CI run 52259916339 was queued on the exact merge SHA;
+  refresh before claiming post-merge verification is complete.
+- PR #43 docs handoff merged at 47463f9660b2ba3b0396eb6871d935a9e49dd335;
+  exact-head CI 52258458596 and post-merge main CI 52258811485 both passed 7/7.
+- PR #42 Roydadino merged at 2b0e24798d22e720d8de89ebd4ba164dd763b7ca;
+  exact-head CI 52257900110 and post-merge main CI 52258305582 both passed 7/7.
+- Issue #2 remains open/deferred. Preserve all designs; no Figma work.
+
+RATE-LIMIT IMPLEMENTATION
+- Added independent app-local `src/rate-limit.js` middleware to all five APIs.
+- Applied only to public write routes:
+  Chashni reservations and orders; Cafe Negar orders; Ketabkhane orders;
+  Pooshak orders; Roydadino ticket bookings.
+- Default: 20 writes per client IP per 60 seconds.
+- Environment configuration: PUBLIC_WRITE_RATE_LIMIT_MAX,
+  PUBLIC_WRITE_RATE_LIMIT_WINDOW_MS and TRUST_PROXY_HOPS.
+- Returns 429 RATE_LIMITED with Retry-After and RateLimit headers.
+- Read-only catalogue and health routes are not rate limited.
+- Tests verify the limit and that health reads remain available.
+- OpenAPI contracts now document 429 responses; each app README documents
+  configuration and operational caveats.
+- Important limitation: limiter is bounded process-local memory, resets on
+  restart and is not shared across instances. Multi-instance production
+  needs a shared store (such as Redis). Configure proxy hops only for
+  controlled reverse proxies; direct access uses 0.
+
+COMPLETED CORE WORKFLOWS
+- Chashni: database-backed restaurants/menus, reservations, orders,
+  server-authoritative totals and private bearer-token order tracking.
+- Cafe Negar: QR/table menu, item-specific modifiers, transactional
+  server-priced unpaid orders.
+- Ketabkhane: persisted catalogue and transactional server-priced checkout.
+- Pooshak: persisted products, size/color variants, stock and checkout.
+- Roydadino: persisted events, ticket capacity, reservations and unique
+  per-ticket bearer QR tokens. No attendee check-in or redemption API.
+- Each app remains independent and retains its distinct Persian RTL design.
+- No payment gateway or unauthenticated staff/organizer mutation APIs.
+
+NEXT FOCUS: IDEMPOTENCY AND RETRY-SAFETY AUDIT
+1. Verify run 52259916339 first.
+2. Inspect all five public POST flows and frontend retry/error handling.
+3. Determine whether network retries/double-clicks can create duplicate
+   reservations, orders or ticket bookings.
+4. Compare app-specific schema and response patterns; do not assume one
+   common design fits every app.
+5. Design idempotency keys and safe replay semantics, including payload
+   mismatch handling, transaction boundaries, key expiry/retention and
+   response privacy.
+6. Implement one bounded app-specific slice first, with real PostgreSQL
+   integration tests and frontend regression coverage. Expand only after
+   validating the approach.
+7. Also record CORS defaults as an audit item. CORS is not authentication;
+   don't claim it protects APIs from non-browser clients.
+8. Do not add payment gateways, public deployment or staff mutations.
+9. Update all seven docs after a meaningful milestone.
+10. Open a focused PR; verify all seven jobs on exact latest head.
+11. Merge only when exact-head CI is 7/7, reviews/threads clean, mergeability
+    confirmed, PR non-draft/non-stale and not behind main.
+12. Verify post-merge main CI.
+
+GITHUB MERGE GATES
+- No merge with pending, failed, stale or incomplete exact-head CI.
+- Reviews must be clean; no unresolved review threads or material risks.
+- PR must be mergeable, conflict-free, non-draft and not behind main.
+- Verify the exact merge SHA's main CI after merging.
+
+WORKING AGREEMENT
+- Five independent JavaScript ES module apps, Persian-first RTL.
+- Preserve each app's distinct visual identity.
+- No Figma access/work unless explicitly requested.
+- No TypeScript.
+- No unauthenticated staff/organizer mutations.
+- No invented payment, shipping, QR scan or organizer integrations.
+- Update project docs and handoff prompt every milestone.
+```
+
 ## Live engineering update — 2026-12-28 (Roydadino merged)
 
 - PR #42 merged by squash at main SHA `2b0e24798d22e720d8de89ebd4ba164dd763b7ca`.
