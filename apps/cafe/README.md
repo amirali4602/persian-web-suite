@@ -25,3 +25,15 @@ The existing Persian RTL menu/customizer/basket is API-backed and retains the wa
 ## Public write protection
 
 Public reservation/checkout writes are limited to 20 requests per client IP per 60 seconds by default. The API returns HTTP 429 with `Retry-After` and `RateLimit-*` headers when the limit is exceeded. Configure `PUBLIC_WRITE_RATE_LIMIT_MAX` and `PUBLIC_WRITE_RATE_LIMIT_WINDOW_MS` to change the defaults. The current limiter uses a bounded in-process memory store; it resets on restart and is not shared across instances. Multi-instance deployments need a shared rate-limit store. When running behind a trusted reverse proxy, set `TRUST_PROXY_HOPS` to the exact number of controlled proxy hops; leave it at 0 for direct access.
+
+## Checkout retry safety
+
+The public `POST /api/v1/orders` endpoint requires an `Idempotency-Key` header. The browser generates a random key for a checkout attempt and reuses it when retrying the same cart after an ambiguous network failure. The server stores SHA-256 hashes of the key and normalized request payload on the order; it does not persist the raw key, QR table token or submitted payload in an idempotency record.
+
+- Same key + same payload: returns the original order (HTTP 200 on replay).
+- Same key + different payload: returns HTTP 409 `IDEMPOTENCY_KEY_REUSED`.
+- Concurrent requests with the same key are protected by a PostgreSQL unique constraint; only one order is created.
+- The hashes are retained for the lifetime of the order. There is no separate TTL/cleanup job, so deleting an order also removes its idempotency record.
+- If the customer changes the cart, the browser starts a new idempotency key. Cart controls are locked while a checkout request is in flight.
+
+This is app-local to Cafe Negar. Other applications have not yet adopted this contract.
