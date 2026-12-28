@@ -71,7 +71,7 @@ test("restaurant checkout persists server-priced order and item snapshots", {
     assert.equal(persisted.items[0].menuItemId, menuItemId);
     assert.equal(persisted.total, 370000);
     assert.match(persisted.trackingTokenHash, /^[a-f0-9]{64}$/);
-    const trackedResponse = await fetch(baseUrl() + "/api/v1/orders/track/" + body.data.trackingToken);
+    const trackedResponse = await fetch(baseUrl() + "/api/v1/orders/track", { headers: { authorization: "Bearer " + body.data.trackingToken } });
     const trackedBody = await trackedResponse.json();
     assert.equal(trackedResponse.status, 200);
     assert.equal(trackedBody.data.id, body.data.id);
