@@ -123,3 +123,22 @@ test("Pooshak reads seeded fashion variants and creates a server-priced unpaid o
   await expect(page.getByRole("dialog")).toContainText("PS-");
   await expect(page.getByRole("dialog")).toContainText("پرداخت‌نشده");
 });
+
+test("Roydadino reads seeded events and creates a server-priced unpaid ticket booking", async ({ page }) => {
+  await expect.poll(async () => (await page.request.get("http://127.0.0.1:41005/api/health/ready")).status()).toBe(200);
+  await page.goto("http://127.0.0.1:5177");
+  await expect(page.getByRole("heading", { name: "شب موسیقی مستقل" })).toBeVisible();
+  await page.getByRole("button", { name: "جزئیات رویداد شب موسیقی مستقل" }).click();
+  const event = page.getByRole("dialog", { name: "شب موسیقی مستقل" });
+  await event.getByRole("button", { name: /ویژه/ }).click();
+  await event.getByRole("combobox", { name: "تعداد بلیت" }).selectOption("2");
+  await event.getByRole("button", { name: "افزودن بلیت به سبد" }).click();
+  await page.getByRole("button", { name: /سبد بلیت/ }).click();
+  const cart = page.getByRole("dialog", { name: "سبد بلیت" });
+  await cart.getByLabel("نام و نام خانوادگی").fill("آزمایش مرورگر");
+  await cart.getByLabel("ایمیل").fill("roydadino-e2e@example.test");
+  await cart.getByRole("button", { name: "ثبت رزرو و دریافت بلیت" }).click();
+  await expect(page.getByRole("heading", { name: "رزرو ثبت شد." })).toBeVisible();
+  await expect(page.getByRole("dialog")).toContainText("RD-");
+  await expect(page.getByRole("dialog")).toContainText("در انتظار پرداخت");
+});

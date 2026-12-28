@@ -99,6 +99,12 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=fashion
         run: npm run db:seed
+      - name: Seed Roydadino event and ticket fixtures
+        if: matrix.app == 'events'
+        working-directory: apps/events/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=events
+        run: npm run db:seed
       - name: Test API, including real PostgreSQL readiness
         working-directory: apps/${{ matrix.app }}/backend
         env:
@@ -167,6 +173,16 @@ jobs:
         working-directory: apps/fashion/backend
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=fashion
+        run: npm run db:seed
+      - name: Apply events schema for browser workflow
+        working-directory: apps/events/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=events
+        run: npx prisma db push --skip-generate
+      - name: Seed events browser workflow
+        working-directory: apps/events/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=events
         run: npm run db:seed
       - name: Audit root tooling dependencies
         run: npm audit --audit-level=high

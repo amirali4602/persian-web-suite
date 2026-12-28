@@ -16,15 +16,10 @@ function stopAll(exitCode = 0) {
 
 for (const app of applications) {
   for (const part of ["backend", "frontend"]) {
-    // Use the stable start command for APIs; Node --watch can race its own
-    // restart and briefly leave the API port occupied during parallel smoke tests.
     const script = part === "backend" ? "start" : "dev";
     const childEnv = { ...process.env };
-    // The browser workflow supplies the bookstore URL for its existing checkout test.
-    // Give Pooshak its own isolated schema instead of accidentally pointing its API
-    // at the bookstore schema when all ten processes start together.
-    if (app === "fashion" && childEnv.DATABASE_URL) {
-      childEnv.DATABASE_URL = childEnv.DATABASE_URL.replace(/schema=[^&]+/, "schema=fashion");
+    if (["fashion", "events"].includes(app) && childEnv.DATABASE_URL) {
+      childEnv.DATABASE_URL = childEnv.DATABASE_URL.replace(/schema=[^&]+/, "schema=" + app);
     }
     const child = spawn(npmCommand, ["run", script], {
       cwd: new URL(`../apps/${app}/${part}/`, import.meta.url),
