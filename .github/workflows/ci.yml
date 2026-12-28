@@ -130,9 +130,23 @@ jobs:
           for app in restaurant cafe bookstore fashion events; do
             (cd apps/$app/backend && npm install && npx prisma generate)
           done
+      - name: Start PostgreSQL for bookstore browser workflow
+        run: docker compose up -d postgres
+      - name: Apply bookstore schema for browser workflow
+        working-directory: apps/bookstore/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=bookstore
+        run: npx prisma db push --skip-generate
+      - name: Seed bookstore browser workflow
+        working-directory: apps/bookstore/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=bookstore
+        run: npm run db:seed
       - name: Audit root tooling dependencies
         run: npm audit --audit-level=high
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run five-app browser smoke tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=bookstore
         run: npm run test:e2e
