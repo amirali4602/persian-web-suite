@@ -1,3 +1,14 @@
+## Live engineering update — 2026-12-28 (latest)
+
+- User instruction: keep the current five designs. Do not inspect, edit or redesign Figma during this development phase.
+- Main SHA: `4f2b73943adef4e8587e652aaae8fb11001839e4`.
+- PR #32 reservation capacity/overlap protection merged at `0ea9962f91891672f0606683817ff15261c5a622`; exact-head CI [52242354403](https://github.com/amirali4602/persian-web-suite/actions/runs/52242354403) passed all seven jobs on `7d472ff6ef68efda1a95cd2f7cda3093e669f909`. Post-merge main CI run [52242631159](https://github.com/amirali4602/persian-web-suite/actions/runs/52242631159) passed on main SHA `4f2b73943adef4e8587e652aaae8fb11001839e4`.
+- PR #33 [Chashni persisted customer checkout](https://github.com/amirali4602/persian-web-suite/pull/33) merged at `4f2b73943adef4e8587e652aaae8fb11001839e4`. It adds branch-linked orders and order-item snapshots, server-authoritative pricing, single-restaurant pickup checkout and received/unpaid order confirmation. No payment gateway is implemented.
+- PR #34 [Private customer order tracking](https://github.com/amirali4602/persian-web-suite/pull/34) is open on `feat/chashni-secure-order-tracking`. Code head before this docs sync: `04be8c13b666e7061ac80f44931edd9eb226be09`; refresh the current head and exact-head CI after this docs commit.
+- PR #34 generates a cryptographically random 256-bit bearer token, stores only its SHA-256 hash with a unique constraint, and returns the raw token once. `GET /api/v1/orders/track/{trackingToken}` returns a limited status/item summary without customer contact details or stored hash. The customer confirmation displays the token and can refresh status.
+- No unauthenticated staff status-update endpoint is exposed. Restaurant-side order management remains deferred until a secure authenticated staff workflow is designed.
+- Issue #2 remains open as a deferred Figma evidence/audit item. It does not block engineering; existing designs remain the approved direction.
+
 ## Live engineering update — 2026-12-28
 
 - User instruction: keep the current five designs. Do not inspect, edit, or redesign Figma during this development phase.
