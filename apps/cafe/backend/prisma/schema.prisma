@@ -56,8 +56,10 @@ model CafeOrder {
   table         CafeTable       @relation(fields: [tableId], references: [id])
   status        String          @default("received")
   paymentStatus String          @default("unpaid")
-  total         Int
-  items         CafeOrderItem[]
+  total              Int
+  idempotencyKeyHash String          @unique
+  requestHash        String
+  items              CafeOrderItem[]
   createdAt     DateTime        @default(now())
   @@index([tableId, createdAt])
 }
