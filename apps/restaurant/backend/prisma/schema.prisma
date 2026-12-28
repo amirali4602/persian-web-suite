@@ -62,6 +62,7 @@ model DiningOrder {
   deliveryAddress   String?
   status            String      @default("received")
   paymentStatus     String      @default("unpaid")
+  trackingTokenHash String      @unique
   subtotal          Int
   total             Int
   createdAt         DateTime    @default(now())
