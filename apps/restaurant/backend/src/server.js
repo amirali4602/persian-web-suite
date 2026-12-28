@@ -298,8 +298,9 @@ export function createApp({ prismaClient = prisma } = {}) {
     }
   });
 
-  app.get("/api/v1/orders/track/:trackingToken", async (req, res) => {
-    const token = req.params.trackingToken;
+  app.get("/api/v1/orders/track", async (req, res) => {
+    const authorization = req.get("authorization") ?? "";
+    const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
     if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
       return res.status(404).json({ error: "ORDER_NOT_FOUND" });
     }
