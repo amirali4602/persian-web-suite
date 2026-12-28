@@ -85,3 +85,4 @@ paths:
         "201": { description: Order persisted with received/unpaid status and immutable item snapshots. }
         "400": { description: Invalid customer, item or payload data. }
         "409": { description: Variant unavailable or stock changed. }
+        "429": { description: Public write rate limit exceeded; retry after the supplied Retry-After interval. }

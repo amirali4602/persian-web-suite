@@ -54,3 +54,4 @@ paths:
         "400": {description: Invalid order shape or duplicate selection.}
         "404": {description: Unknown table token.}
         "409": {description: Unavailable item or invalid modifier.}
+        "429": {description: Public write rate limit exceeded; retry after the supplied Retry-After interval.}

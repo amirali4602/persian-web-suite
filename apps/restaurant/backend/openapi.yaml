@@ -84,6 +84,8 @@ paths:
           description: Branch not found.
         "409":
           description: Overlapping reservations would exceed the branch capacity.
+        "429":
+          description: Public write rate limit exceeded; retry after the supplied Retry-After interval.
 
   /api/v1/orders:
     post:
@@ -137,6 +139,8 @@ paths:
           description: Branch not found.
         "409":
           description: One or more menu items are no longer available.
+        "429":
+          description: Public write rate limit exceeded; retry after the supplied Retry-After interval.
 
   /api/v1/orders/track:
     get:

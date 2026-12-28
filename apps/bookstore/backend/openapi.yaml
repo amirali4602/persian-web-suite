@@ -81,3 +81,4 @@ paths:
         "201": { description: Persisted received/unpaid order with server-calculated total. }
         "400": { description: Invalid customer details or basket. }
         "409": { description: Book unavailable or stock conflict. }
+        "429": { description: Public write rate limit exceeded; retry after the supplied Retry-After interval. }
