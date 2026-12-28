@@ -1,3 +1,74 @@
+## Live engineering update — 2026-12-28 (Cafe Negar QR ordering merged)
+
+- Main now points to merge commit `923428e877aeb86e6d69fe509bf71ed35d2f82d5`. PR #36 was merged by squash from exact head `7cd507b6f25a1ea3954e0a60552fb052e2eaf474`.
+- PR #36 exact-head CI run [52248072683](https://github.com/amirali4602/persian-web-suite/actions/runs/52248072683) completed successfully: all seven jobs passed, including Cafe frontend tests/build, dependency audits, PostgreSQL schema application, deterministic seed, backend unit/integration tests, Prisma validation and five-app Playwright smoke tests.
+- Post-merge main CI run [52248345310](https://github.com/amirali4602/persian-web-suite/actions/runs/52248345310) was queued on exact merge SHA `923428e877aeb86e6d69fe509bf71ed35d2f82d5` at this documentation update. Refresh it before reporting main green.
+- Cafe Negar now has relational Cafe/CafeTable/CafeMenuItem/Modifier/CafeOrder/CafeOrderItem models; deterministic seed data for one cafe, eight tables, ten menu items and item-specific modifiers; QR menu lookup; transactional server-priced persisted orders; immutable item/configuration/price snapshots; and API-connected existing Persian RTL frontend.
+- Orders start `received/unpaid`. Client totals are ignored. No payment gateway or unauthenticated staff mutation endpoint was added. Demo QR tokens must be replaced before production.
+- Issue #2 remains open as a deferred Figma audit. Keep the existing five designs unchanged; no Figma work was performed.
+- Next app-domain slice: Ketabkhane bookstore.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER INSTRUCTIONS
+- Keep the existing five designs. Do not inspect, edit or redesign Figma.
+- Preserve five independent Persian-first JavaScript ES module applications and RTL.
+- Continue autonomous engineering. Never merge without all documented gates.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live main SHA, open PRs, issues, branches and Actions.
+2. Verify post-merge main CI run 52248345310 on exact SHA:
+   923428e877aeb86e6d69fe509bf71ed35d2f82d5
+3. Read all seven project docs:
+   PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md,
+   docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md,
+   CONTRIBUTING.md.
+4. Confirm PR #36 remains merged and check for any new PRs/issues.
+
+COMPLETED CAFE NEGAR SLICE
+- PR #36 merged at 923428e877aeb86e6d69fe509bf71ed35d2f82d5.
+- Exact-head CI run 52248072683 passed all seven jobs on
+  7cd507b6f25a1ea3954e0a60552fb052e2eaf474.
+- Added relational Cafe/CafeTable/CafeMenuItem/Modifier/CafeOrder/CafeOrderItem schema.
+- Added deterministic seed: Cafe Negar, tables 01–08, ten menu items and item-specific modifiers.
+- Added QR-token menu lookup and transactional server-priced order creation.
+- Persisted item/configuration/price snapshots. Orders start received/unpaid.
+- Connected existing Persian RTL menu/customizer/cart while preserving visual identity.
+- No payment gateway or unauthenticated staff mutation endpoint.
+- Development QR tokens must be replaced before production.
+- Post-merge main CI run 52248345310 was queued at last refresh; verify it first.
+
+NEXT TASK: KETABKHANE BOOKSTORE
+1. Inspect the current bookstore schema, API, frontend, tests, seed strategy, OpenAPI and README.
+2. Preserve Ketabkhane's existing search/catalogue-first bookstore design and Persian RTL.
+3. Implement a database-backed catalogue with deterministic seed data, category/author/publisher metadata, availability and stock rules appropriate to the existing model.
+4. Add customer-facing catalogue search/filter/detail APIs and connect the existing frontend.
+5. Define and implement a persistent basket/checkout/order workflow only after inspecting existing requirements and architecture; server-authoritative prices and stock validation are mandatory.
+6. Do not expose unauthenticated staff inventory/order mutations.
+7. Add backend unit tests, PostgreSQL integration tests, frontend regression tests and Playwright coverage.
+8. Keep this domain independent from Cafe Negar and Chashni.
+
+GITHUB WORKFLOW
+- Use a focused branch and PR.
+- Verify all seven CI jobs on the exact latest PR head SHA.
+- Fix failures at root cause and re-run.
+- Merge only after exact-head CI passes all seven jobs, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and PR is non-draft/non-stale.
+- Verify post-merge main CI.
+
+WORKING AGREEMENT
+- JavaScript ES modules only, no TypeScript.
+- No shared business UI/domain abstractions across apps.
+- Never trust frontend-submitted prices or stock claims.
+- No payment gateway unless actually implemented.
+- Never expose unauthenticated staff mutations.
+- Update all seven docs after meaningful milestones.
+- Every session must end with a complete continuation prompt.
+```
+
 ## Live engineering update — 2026-12-28 (Cafe Negar implementation correction)
 
 - Current base main remains `70ca8990011ee7702dc698c77f7755f9764cb2cf`; main CI run [52243837133](https://github.com/amirali4602/persian-web-suite/actions/runs/52243837133) passed 7/7 on that SHA.
