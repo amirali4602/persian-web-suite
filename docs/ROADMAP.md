@@ -1,3 +1,9 @@
+## Roadmap update — 2026-12-28
+
+**Current active slice: Pooshak Fashion (PR #40).** Complete the database-backed catalogue, variant-level inventory, deterministic seed, public search/filter/detail APIs, server-authoritative checkout, immutable order-item snapshots, frontend integration and CI/browser coverage. Preserve the existing visual design and Persian RTL. Orders remain received/unpaid; payment and shipping integrations are out of scope. Do not add unauthenticated staff inventory/order mutation endpoints.
+
+PR #39 is merged at `286231c009775f1fcd9bdc43f16a0c00b6792d6d`, with 7/7 exact-head and post-merge main CI. PR #40 latest head `8f9b3a6c331cc16449dd049640d29447ee728b49` needs fresh exact-head CI after a Playwright variant-order test correction. Figma remains deferred; all five designs must be preserved.
+
 ## Live engineering update — 2026-12-28 (Ketabkhane merged)
 
 - PR #38 is merged by squash at main SHA `24b60def7ccddcb5fbab289c1ab2f94b024c0904`, from exact PR head `89efdbe160f7e08f89c46304c09713f0db59ed0f`.

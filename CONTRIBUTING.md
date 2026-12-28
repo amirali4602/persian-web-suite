@@ -1,3 +1,100 @@
+## Current engineering handoff — 2026-12-28
+
+- PR #39 merged at `286231c009775f1fcd9bdc43f16a0c00b6792d6d`; exact-head and post-merge main CI each passed 7/7.
+- Pooshak PR #40 is active at latest head `8f9b3a6c331cc16449dd049640d29447ee728b49`. A stale run failed only the Playwright size/color assumption after six successful jobs; the test and API variant ordering were corrected. Fresh exact-head CI is mandatory.
+- Never merge with pending, failed, stale or incomplete CI. Verify all seven jobs against the exact latest head, clean reviews/threads and mergeability, then verify post-merge main CI.
+- Preserve all five designs; do not inspect or change Figma unless explicitly asked. Keep each app's frontend, API, schema, domain and tests independent. JavaScript ES modules only; no TypeScript.
+
+## Authoritative continuation prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER INSTRUCTIONS
+- Preserve all five existing designs.
+- Do not inspect or modify Figma unless explicitly asked.
+- Maintain five independent Persian-first JavaScript ES module applications.
+- No TypeScript and no shared business UI/domain abstractions.
+- Continue autonomous implementation and verification.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live main SHA, open PRs, issues, branches and Actions.
+2. Verify PR #40's exact latest head SHA and all seven CI jobs.
+3. Read all seven project documents:
+   PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md,
+   docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md,
+   CONTRIBUTING.md.
+4. Confirm PR #39 is merged and issue #2 remains open/deferred.
+5. Do not use Figma tools.
+
+LATEST VERIFIED BASELINE
+- PR #39 merged by squash at main SHA 286231c009775f1fcd9bdc43f16a0c00b6792d6d.
+- PR #39 exact-head CI run 52252451192 passed all seven jobs on
+  ae4ebdfc08459d8b731b8693b525950ac4f9ad68.
+- Post-merge main CI run 52253147122 passed all seven jobs on
+  286231c009775f1fcd9bdc43f16a0c00b6792d6d.
+- Issue #2 remains open/deferred for Figma audit.
+
+CURRENT POOSHAK PR
+- PR #40:
+  https://github.com/amirali4602/persian-web-suite/pull/40
+- Branch: feat/pooshak-database-catalogue-checkout.
+- Latest head at this handoff:
+  8f9b3a6c331cc16449dd049640d29447ee728b49.
+- The previous CI run 52253497970 was on stale head
+  83c5343ca6811c97c337355e88b7ae0937799fb6.
+- Six jobs passed; Playwright failed because the test assumed the first size/color
+  variant was S/شیری although Prisma returned variants alphabetically.
+- Fixed product variant presentation order to XS, S, M, L, XL, XXL, ONE and
+  made the browser test explicitly select S/شیری. This fix requires fresh
+  exact-head CI; do not treat the stale run as passing.
+- Refresh the latest run and verify every job on the exact current head before
+  considering merge. Do not merge while pending, failed, stale or incomplete.
+
+POOSHAK IMPLEMENTATION IN PR #40
+- Prisma/PostgreSQL models for collections, products, size/color variants,
+  variant SKUs/prices/stock, campaigns, orders and order items.
+- Deterministic seed for six products, three collections and their variants.
+  Seed reruns update catalogue metadata without resetting mutable stock.
+- Public APIs: GET /api/v1/collections, GET /api/v1/products,
+  GET /api/v1/products/:slug.
+- POST /api/v1/orders validates customer contact and variant IDs/quantities;
+  rejects client prices/totals; reads server prices; atomically decrements
+  variant stock in a serializable transaction; stores immutable item snapshots.
+- Orders are received/unpaid. No payment gateway, shipping integration,
+  customer order lookup or unauthenticated staff mutation endpoints.
+- Existing editorial Persian RTL storefront remains visually unchanged and
+  is connected to database catalogue/search/filter/sort and checkout APIs.
+- Wishlist and pre-checkout cart remain browser state; server is authoritative
+  at checkout.
+- Backend unit tests, real PostgreSQL integration, frontend regression tests,
+  OpenAPI and five-app Playwright checkout coverage are included.
+- CI seeds Pooshak in its backend job and provisions/seeds its schema in the
+  Playwright job. Root dev orchestration gives Pooshak its own fashion schema.
+
+NEXT ACTIONS
+1. Refresh PR #40's head and Actions; inspect the new exact-head CI after the
+   variant-order fix.
+2. Diagnose any failing job from its actual logs, fix root causes, and rerun.
+3. Verify frontend tests/build, backend tests, PostgreSQL integration, seed,
+   Prisma validation, dependency audit and Pooshak Playwright checkout.
+4. Review the final PR diff for API security, stock concurrency, order snapshots,
+   test isolation and preservation of the existing UI.
+5. Merge only after all seven jobs pass on the exact latest head, reviews are
+   clean, no unresolved threads/material risks remain, GitHub confirms
+   mergeability/no conflicts, and PR is non-draft/non-stale.
+6. Verify post-merge main CI on the exact merge SHA.
+7. Update all seven documents and end with a complete continuation prompt.
+
+WORKING AGREEMENT
+- Never trust frontend-submitted prices or stock claims.
+- Never expose unauthenticated staff inventory/order mutations.
+- Never claim payment or shipping integration unless actually implemented.
+- Keep all five app domains independent.
+- Every work session must end with a ready-to-copy continuation prompt.
+```
+
 ## Live engineering update — 2026-12-28 (Ketabkhane merged)
 
 - PR #38 is merged by squash at main SHA `24b60def7ccddcb5fbab289c1ab2f94b024c0904`, from exact PR head `89efdbe160f7e08f89c46304c09713f0db59ed0f`.
