@@ -132,6 +132,16 @@ jobs:
           done
       - name: Start PostgreSQL for bookstore browser workflow
         run: docker compose up -d postgres
+      - name: Wait for bookstore PostgreSQL readiness
+        run: |
+          for attempt in $(seq 1 60); do
+            if docker compose exec -T postgres pg_isready -U postgres -d persian_suite >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs postgres
+          exit 1
       - name: Apply bookstore schema for browser workflow
         working-directory: apps/bookstore/backend
         env:
