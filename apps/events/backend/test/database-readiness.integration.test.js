@@ -59,16 +59,17 @@ test("events PostgreSQL catalogue and booking flow", {
     });
     assert.equal(tampered.status, 400);
 
+    await prisma.ticketType.update({ where: { id: standard.id }, data: { availableCount: 0 } });
     const unavailable = await fetch(base + "/api/v1/events/" + eventBody.event.id + "/bookings", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         customerName: "آزمایش",
         customerEmail: "capacity@example.test",
-        tickets: [{ ticketTypeId: standard.id, quantity: 999 }]
+        tickets: [{ ticketTypeId: standard.id, quantity: 1 }]
       })
     });
-    assert.equal(unavailable.status, 400);
+    assert.equal(unavailable.status, 409);
   } finally {
     await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
     await prisma.$disconnect();

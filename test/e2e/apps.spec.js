@@ -136,7 +136,7 @@ test("Roydadino reads seeded events and creates a server-priced unpaid ticket bo
   await page.getByRole("button", { name: /سبد بلیت/ }).click();
   const cart = page.getByRole("dialog", { name: "سبد بلیت" });
   await cart.getByLabel("نام و نام خانوادگی").fill("آزمایش مرورگر");
-  await cart.getByLabel("ایمیل").fill("roy dadino-e2e@example.test".replace(" ", ""));
+  await cart.getByLabel("ایمیل").fill("roydadino-e2e@example.test");
   await cart.getByRole("button", { name: "ثبت رزرو و دریافت بلیت" }).click();
   await expect(page.getByRole("heading", { name: "رزرو ثبت شد." })).toBeVisible();
   await expect(page.getByRole("dialog")).toContainText("RD-");
