@@ -50,6 +50,9 @@ function App() {
   const [checkoutError, setCheckoutError] = useState("");
   const [checkoutSubmitting, setCheckoutSubmitting] = useState(false);
   const [orderConfirmation, setOrderConfirmation] = useState(null);
+  const [orderTracking, setOrderTracking] = useState(null);
+  const [trackingError, setTrackingError] = useState("");
+  const [trackingLoading, setTrackingLoading] = useState(false);
 
   async function loadCatalogue(signal) {
     setCatalogueLoading(true);
@@ -177,6 +180,8 @@ function App() {
         })
       });
       const body = await readJson(response);
+      setOrderTracking(null);
+      setTrackingError("");
       setOrderConfirmation(body.data);
       setCart([]);
       setCartOpen(false);
@@ -192,6 +197,20 @@ function App() {
     }
   }
 
+  async function loadOrderTracking() {
+    if (!orderConfirmation?.trackingToken) return;
+    setTrackingLoading(true);
+    setTrackingError("");
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/orders/track`, { headers: { authorization: `Bearer ${orderConfirmation.trackingToken}` } });
+      const body = await readJson(response);
+      setOrderTracking(body.data);
+    } catch (error) {
+      setTrackingError(messageForError(error));
+    } finally {
+      setTrackingLoading(false);
+    }
+  }
   return <main className="shell" dir="rtl">
     <nav className="nav">
       <a className="brand" href="#top" aria-label="چاشنی، صفحه‌ی اصلی">چاشنی<span>.</span></a>
@@ -249,7 +268,7 @@ function App() {
     {reservation?.confirmed && <div className="modal-backdrop"><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="confirmed-title"><button className="modal-close" onClick={() => setReservation(null)} aria-label="بستن">×</button><span className="eyebrow">درخواست ثبت شد · کد {reservation.data?.id}</span><h2 id="confirmed-title">ممنون، {reservation.data?.guestName}!</h2><p>درخواست شما برای {reservation.restaurant} در تاریخ {new Date(reservation.data.startsAt).toLocaleString("fa-IR")} و برای {reservation.data.partySize.toLocaleString("fa-IR")} نفر در سامانه ثبت شد. وضعیت فعلی: در انتظار تأیید رستوران.</p><button className="primary" onClick={() => setReservation(null)}>متوجه شدم</button></section></div>}
 
     {cartOpen && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}><section className="detail-modal cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title"><button className="modal-close" onClick={() => setCartOpen(false)} aria-label="بستن">×</button><span className="eyebrow">انتخاب‌های خوشمزه</span><h2 id="cart-title">سبد سفارش</h2>{cart.length === 0 ? <p>سبدت هنوز خالی است. از منوی رستوران‌ها چیزی انتخاب کن.</p> : <>{cart.map((item) => <article className="cart-item" key={item.id}><div><strong>{item.name}</strong><small>{item.restaurant} · {formatPrice(item.price)}</small></div><div className="quantity"><button aria-label={`کم کردن ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button><span>{item.quantity.toLocaleString("fa-IR")}</span><button aria-label={`زیاد کردن ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button></div></article>)}<div className="cart-total"><span>جمع سفارش</span><strong>{formatPrice(cartTotal)}</strong></div><form className="reservation-form checkout-form" onSubmit={submitOrder}><span className="eyebrow">ثبت سفارش · تحویل حضوری</span><label>نام شما<input required minLength="2" maxLength="100" value={checkoutForm.customerName} onChange={(event) => setCheckoutForm({ ...checkoutForm, customerName: event.target.value })} placeholder="نام و نام خانوادگی" /></label><label>شماره تماس<input required type="tel" minLength="7" maxLength="20" value={checkoutForm.customerPhone} onChange={(event) => setCheckoutForm({ ...checkoutForm, customerPhone: event.target.value })} placeholder="مثلاً 09121234567" /></label>{checkoutError && <p className="api-error" role="alert">{checkoutError}</p>}<p className="prototype-note">پرداخت آنلاین فعال نیست؛ پرداخت هنگام دریافت سفارش انجام می‌شود.</p><button className="primary submit-reservation" type="submit" disabled={checkoutSubmitting}>{checkoutSubmitting ? "در حال ثبت سفارش…" : "ثبت نهایی سفارش"}</button></form></>}</section></div>}
-    {orderConfirmation && <div className="modal-backdrop"><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="order-confirmed-title"><button className="modal-close" onClick={() => setOrderConfirmation(null)} aria-label="بستن">×</button><span className="eyebrow">سفارش ثبت شد · کد {orderConfirmation.id}</span><h2 id="order-confirmed-title">ممنون، {orderConfirmation.customerName}!</h2><p>سفارش شما با مبلغ {formatPrice(orderConfirmation.total)} ثبت شد. وضعیت سفارش: دریافت‌شده؛ وضعیت پرداخت: پرداخت‌نشده. هزینه را هنگام دریافت حضوری پرداخت می‌کنی.</p><button className="primary" onClick={() => setOrderConfirmation(null)}>متوجه شدم</button></section></div>}
+    {orderConfirmation && <div className="modal-backdrop"><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="order-confirmed-title"><button className="modal-close" onClick={() => setOrderConfirmation(null)} aria-label="بستن">×</button><span className="eyebrow">سفارش ثبت شد · کد {orderConfirmation.id}</span><h2 id="order-confirmed-title">ممنون، {orderConfirmation.customerName}!</h2><p>سفارش شما با مبلغ {formatPrice(orderConfirmation.total)} ثبت شد. وضعیت سفارش: دریافت‌شده؛ وضعیت پرداخت: پرداخت‌نشده. هزینه را هنگام دریافت حضوری پرداخت می‌کنی.</p><p className="tracking-token">کد خصوصی پیگیری: <strong>{orderConfirmation.trackingToken}</strong></p><button className="primary" disabled={trackingLoading} onClick={loadOrderTracking}>{trackingLoading ? "در حال دریافت وضعیت…" : "پیگیری وضعیت سفارش"}</button>{trackingError && <p className="api-error" role="alert">{trackingError}</p>}{orderTracking && <p className="tracking-result" role="status">وضعیت فعلی سفارش: {orderTracking.status} · {orderTracking.items.length} قلم</p>}<button className="reserve-link" onClick={() => setOrderConfirmation(null)}>بستن</button></section></div>}
     {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice("")} aria-label="بستن پیام">×</button></div>}
   </main>;
 }

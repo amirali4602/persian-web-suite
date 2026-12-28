@@ -33,7 +33,8 @@ beforeEach(() => {
     if (url.endsWith("/api/v1/restaurants")) return jsonResponse({ data: [restaurant] });
     if (url.endsWith("/api/v1/restaurants/narenj")) return jsonResponse({ data: { ...restaurant, menuItems } });
     if (url.includes("/reservations") && options.method === "POST") return jsonResponse({ data: reservation }, 201);
-    if (url.endsWith("/api/v1/orders") && options.method === "POST") return jsonResponse({ data: { id: "order-456", customerName: "آزمایش", total: 370000, status: "received", paymentStatus: "unpaid" } }, 201);
+    if (url.endsWith("/api/v1/orders") && options.method === "POST") return jsonResponse({ data: { id: "order-456", customerName: "آزمایش", total: 370000, status: "received", paymentStatus: "unpaid", trackingToken: "A".repeat(43) } }, 201);
+    if (url.endsWith("/api/v1/orders/track")) return jsonResponse({ data: { id: "order-456", customerName: "آزمایش", status: "preparing", paymentStatus: "unpaid", total: 370000, items: [{ itemName: "میرزاقاسمی", quantity: 1, lineTotal: 185000 }] } });
     throw new Error(`Unexpected request: ${url}`);
   }));
 });
@@ -134,7 +135,11 @@ describe("چاشنی customer discovery and API integration", () => {
     fireEvent.change(within(cartDialog).getByLabelText("نام شما"), { target: { value: "آزمایش" } });
     fireEvent.change(within(cartDialog).getByLabelText("شماره تماس"), { target: { value: "09121234567" } });
     fireEvent.click(within(cartDialog).getByRole("button", { name: "ثبت نهایی سفارش" }));
-    expect(await screen.findByRole("dialog", { name: /ممنون، آزمایش/ })).toHaveTextContent("۳۷۰");
+    const confirmation = await screen.findByRole("dialog", { name: /ممنون، آزمایش/ });
+    expect(confirmation).toHaveTextContent("۳۷۰");
+    expect(confirmation).toHaveTextContent("کد خصوصی پیگیری");
+    fireEvent.click(within(confirmation).getByRole("button", { name: "پیگیری وضعیت سفارش" }));
+    expect(await within(confirmation).findByRole("status")).toHaveTextContent("preparing");
     const request = fetch.mock.calls.find(([url, options]) => url.endsWith("/api/v1/orders") && options.method === "POST");
     expect(request).toBeTruthy();
     expect(JSON.parse(request[1].body)).toMatchObject({

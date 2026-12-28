@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createApp } from "../src/server.js";
 
 async function withServer(run, prismaClient = { $queryRawUnsafe: async () => [{ result: 1 }] }) {
@@ -223,5 +224,48 @@ test("order creation rejects menu items that are unavailable or belong to anothe
     });
     assert.equal(response.status, 409);
     assert.equal((await response.json()).error, "ORDER_ITEMS_UNAVAILABLE");
+  }, client);
+});
+
+test("order tracking hashes the bearer token and omits customer contact details", async () => {
+  let queriedHash;
+  const client = {
+    diningOrder: {
+      findUnique: async ({ where }) => {
+        queriedHash = where.trackingTokenHash;
+        return {
+          id: "order-tracked",
+          customerName: "مهمان",
+          status: "preparing",
+          paymentStatus: "unpaid",
+          total: 250000,
+          createdAt: new Date("2026-12-28T07:00:00.000Z"),
+          items: [{ itemName: "کباب", quantity: 1, lineTotal: 250000 }]
+        };
+      }
+    }
+  };
+  const token = "A".repeat(43);
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/orders/track", { headers: { authorization: "Bearer " + token } });
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.data.id, "order-tracked");
+    assert.equal(body.data.status, "preparing");
+    assert.equal(body.data.items[0].itemName, "کباب");
+    assert.equal(body.data.customerPhone, undefined);
+    assert.equal(queriedHash, createHash("sha256").update(token).digest("hex"));
+  }, client);
+});
+
+test("order tracking returns a generic not-found response for invalid or unknown tokens", async () => {
+  const client = { diningOrder: { findUnique: async () => null } };
+  await withServer(async (base) => {
+    const invalid = await fetch(base + "/api/v1/orders/track", { headers: { authorization: "Bearer short" } });
+    assert.equal(invalid.status, 404);
+    assert.equal((await invalid.json()).error, "ORDER_NOT_FOUND");
+    const unknown = await fetch(base + "/api/v1/orders/track", { headers: { authorization: "Bearer " + "B".repeat(43) } });
+    assert.equal(unknown.status, 404);
+    assert.equal((await unknown.json()).error, "ORDER_NOT_FOUND");
   }, client);
 });

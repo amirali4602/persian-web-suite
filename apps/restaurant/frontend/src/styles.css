@@ -8,3 +8,5 @@
 .api-state{grid-column:1/-1;padding:22px;text-align:center;border:1px solid #d8a45c55;color:#d8a45c;font-size:12px}.api-error{grid-column:1/-1;padding:18px;border:1px solid #d47a65;color:#f0b2a2;font-size:12px;line-height:2}.api-error p{margin:5px 0}.api-error button{margin-top:8px;padding:8px 14px;border:1px solid #d47a65;background:transparent;color:inherit}.submit-reservation:disabled,.reserve-link:disabled{opacity:.5;cursor:wait}
 
 .checkout-form{border-top:1px solid #ffffff35;margin-top:22px;padding-top:18px}.checkout-form>.eyebrow{display:block;margin-bottom:12px}.checkout-form .api-error{margin:12px 0}.checkout-form .submit-reservation{margin-top:4px}
+
+.tracking-token{font-size:10px!important;color:#d8a45c;overflow-wrap:anywhere}.tracking-token strong{display:block;direction:ltr;text-align:left;word-break:break-all;margin-top:8px}.tracking-result{border:1px solid #d8a45c70;padding:10px;color:#d8a45c!important}

@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import "dotenv/config";
 import { pathToFileURL } from "node:url";
+import { createHash, randomBytes } from "node:crypto";
 import { prisma } from "./database.js";
 
 export function createApp({ prismaClient = prisma } = {}) {
@@ -208,6 +209,9 @@ export function createApp({ prismaClient = prisma } = {}) {
       });
     }
 
+    const trackingToken = randomBytes(32).toString("base64url");
+    const trackingTokenHash = createHash("sha256").update(trackingToken).digest("hex");
+
     try {
       const result = await prismaClient.$transaction(async (tx) => {
         const branch = await tx.branch.findUnique({
@@ -254,11 +258,25 @@ export function createApp({ prismaClient = prisma } = {}) {
             deliveryAddress: fulfillmentMethod === "delivery" ? deliveryAddress : null,
             status: "received",
             paymentStatus: "unpaid",
+            trackingTokenHash,
             subtotal,
             total: subtotal,
             items: { create: orderItems }
           },
-          include: { items: true }
+          select: {
+            id: true,
+            branchId: true,
+            customerName: true,
+            fulfillmentMethod: true,
+            status: true,
+            paymentStatus: true,
+            subtotal: true,
+            total: true,
+            createdAt: true,
+            items: {
+              select: { id: true, itemName: true, unitPrice: true, quantity: true, lineTotal: true }
+            }
+          }
         });
         return { order };
       });
@@ -271,13 +289,42 @@ export function createApp({ prismaClient = prisma } = {}) {
         });
       }
       if (result.totalOutOfRange) return res.status(400).json({ error: "ORDER_TOTAL_INVALID" });
-      return res.status(201).json({ data: result.order });
+      const safeOrder = { ...result.order };
+      delete safeOrder.trackingTokenHash;
+      return res.status(201).json({ data: { ...safeOrder, trackingToken } });
     } catch (error) {
       console.error("restaurant order creation failed:", error);
       return res.status(500).json({ error: "INTERNAL_ERROR" });
     }
   });
 
+  app.get("/api/v1/orders/track", async (req, res) => {
+    const authorization = req.get("authorization") ?? "";
+    const token = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+    if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+      return res.status(404).json({ error: "ORDER_NOT_FOUND" });
+    }
+    const trackingTokenHash = createHash("sha256").update(token).digest("hex");
+    try {
+      const order = await prismaClient.diningOrder.findUnique({
+        where: { trackingTokenHash },
+        select: {
+          id: true,
+          customerName: true,
+          status: true,
+          paymentStatus: true,
+          total: true,
+          createdAt: true,
+          items: { select: { itemName: true, quantity: true, lineTotal: true } }
+        }
+      });
+      if (!order) return res.status(404).json({ error: "ORDER_NOT_FOUND" });
+      return res.status(200).json({ data: order });
+    } catch (error) {
+      console.error("restaurant order tracking failed:", error);
+      return res.status(500).json({ error: "INTERNAL_ERROR" });
+    }
+  });
   app.use((req, res) => res.status(404).json({ error: "NOT_FOUND", path: req.path }));
   return app;
 }
