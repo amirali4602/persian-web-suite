@@ -1297,3 +1297,122 @@ WORKING AGREEMENT
 - Update project state and handoff docs after meaningful work.
 - Always finish with a complete continuation prompt.
 ```
+
+
+## Live engineering update — 2026-12-28 (Cafe Negar idempotent checkout slice)
+
+### Cross-app audit findings
+
+- Audited all five public POST surfaces: Chashni reservations and orders, Cafe Negar table orders, Ketabkhane checkout, Pooshak checkout and Roydadino ticket bookings.
+- Before this slice, none accepted or persisted idempotency keys. Frontends prevent ordinary repeat clicks while a request is pending, but recoverable/ambiguous network errors leave the cart available for another POST. If the first request committed and its response was lost, retrying could create a second order or booking.
+- Each API already persists its write in an app-specific PostgreSQL transaction; transaction boundaries alone do not deduplicate separate requests.
+- All five API servers currently configure CORS with `origin: process.env.CORS_ORIGIN?.split(",") ?? true`. The default reflects requesting origins. This is a separate browser policy review, not authentication: non-browser clients are not constrained by CORS. Do not treat CORS as protection for public writes.
+
+### First bounded implementation: Cafe Negar
+
+- `POST /api/v1/orders` now requires a client-generated `Idempotency-Key` header (16–128 permitted characters).
+- The server hashes the key and canonical submitted payload with SHA-256. Only the two hashes are stored on `CafeOrder`; the raw key, QR table token and request payload are not persisted in an idempotency record.
+- PostgreSQL unique constraint on the key hash arbitrates concurrent requests. Same key + same payload returns the original order (201 initially, 200 on replay); same key + different payload returns 409 `IDEMPOTENCY_KEY_REUSED`.
+- Key hashes are retained for the lifetime of the order; there is no independent expiry/cleanup process. Deleting the order also deletes its idempotency record. The two schema fields are nullable for compatibility with any pre-existing orders, while new API writes always populate them.
+- Cafe Negar frontend generates a key for a checkout attempt and reuses it after an ambiguous failure. Editing the cart resets the key; cart quantity controls are disabled while a request is in flight.
+- OpenAPI and Cafe Negar README document the contract. No visual design changes.
+
+### Verification added
+
+- Backend route tests cover missing keys, replay and same-key/different-payload conflict.
+- PostgreSQL integration test covers sequential replay and simultaneous duplicate submissions, asserting exactly one persisted order for a shared key.
+- Frontend regression test simulates a network failure followed by a retry and asserts that both requests reuse the same key.
+- Exact-head GitHub Actions validation is required before merge; no local test result is claimed.
+
+### Remaining scope
+
+- Idempotency has only been implemented for Cafe Negar. Chashni reservations/orders, Ketabkhane, Pooshak and Roydadino remain exposed to duplicate-write retries and need app-specific follow-up slices.
+- CORS defaults are recorded for a separate review. CORS is not authentication.
+- Issue #2 remains open/deferred. Preserve all five designs and do not use Figma.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER RULES
+- Preserve all five existing visual designs. Do not use or modify Figma unless explicitly asked.
+- Five independent Persian-first JavaScript ES module applications.
+- No TypeScript or shared business-domain abstractions.
+- Continue autonomous implementation.
+- Automatic merging is authorized only when all documented gates pass.
+- Verify CI against the exact latest commit SHA.
+- End every session with a complete continuation prompt.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live main SHA, open PRs, issues, branches and Actions.
+2. Inspect branch feat/cafe-order-idempotency and its open PR/CI state.
+3. Read all seven project documents:
+   PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md,
+   docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md,
+   CONTRIBUTING.md.
+4. Confirm Issue #2 remains open/deferred and do not use Figma.
+
+LATEST VERIFIED BASELINE
+- Main before this slice: 95a0dcc1ea96afc1542d9cc9d942ad82e8cbe85e.
+- Main CI run 52260456255 passed 7/7 on that exact SHA.
+- No open PRs at the start of this work; Issue #2 was the only open issue.
+- PR #42 Roydadino, #43 docs, #44 rate limiting and #45 documentation/handoff are merged.
+- Five designs remain unchanged.
+
+IDEMPOTENCY AUDIT
+- Audited Chashni reservation/order POSTs, Cafe Negar order POST,
+  Ketabkhane order POST, Pooshak order POST and Roydadino booking POST.
+- None had idempotency support before this slice. All public writes can
+  duplicate after an ambiguous network failure even though the UI has a
+  pending-submit state.
+- All five APIs use permissive reflected-origin CORS by default:
+  CORS_ORIGIN?.split(",") ?? true. CORS is not authentication and is
+  a separate review; do not claim it protects non-browser clients.
+
+CAFE NEGAR IMPLEMENTATION ON feat/cafe-order-idempotency
+- Requires Idempotency-Key header on POST /api/v1/orders.
+- SHA-256 hashes the random key and normalized request payload; stores only
+  the hashes on CafeOrder, not the raw key, QR token or request payload.
+- Same key + same payload replays the original order (HTTP 200).
+- Same key + different payload returns HTTP 409 IDEMPOTENCY_KEY_REUSED.
+- Unique PostgreSQL constraint resolves concurrent duplicates; only one
+  order should be persisted for concurrent requests sharing the same key.
+- Key hash retained for order lifetime; no TTL job. Deleting the order
+  deletes its key record. Fields are nullable for existing-row compatibility.
+- Frontend reuses key after ambiguous network errors, resets it if cart
+  changes and locks cart quantity controls while submitting.
+- OpenAPI and app README updated.
+- Tests added for route replay/mismatch, real PostgreSQL sequential and
+  concurrent retries, and frontend retry-key reuse.
+- Do not claim tests pass until GitHub Actions passes on exact PR head.
+
+NEXT ACTIONS
+1. Verify all seven CI jobs on the exact latest PR head SHA.
+2. Inspect test results and changed files; fix any issues on the same branch
+   and re-verify the new exact head.
+3. Check reviews, review threads, mergeability, conflicts, draft state and
+   whether the PR is behind main.
+4. Merge only if all documented gates pass; then verify post-merge main CI
+   on the exact merge SHA.
+5. Continue app-specific idempotency audits/implementation for Chashni,
+   Ketabkhane, Pooshak and Roydadino, one bounded slice at a time.
+6. Review CORS defaults separately; do not confuse CORS with authentication.
+7. Update all seven project documents after meaningful milestones.
+
+MERGE GATES
+- Exact latest PR head CI passes 7/7.
+- No unresolved reviews, threads or material risks.
+- GitHub confirms mergeability and no conflicts.
+- PR is non-draft and not behind main.
+- Verify post-merge main CI against exact merge SHA.
+
+WORKING AGREEMENT
+- Preserve all five designs; no Figma unless explicitly requested.
+- No TypeScript.
+- No unauthenticated staff mutations.
+- No invented payment or shipping integrations.
+- Keep five app domains independent.
+- Always provide a complete ready-to-copy next-session prompt.
+```
