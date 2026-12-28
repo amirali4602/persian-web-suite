@@ -2,6 +2,17 @@
 
 - User instruction: keep the current five designs. Do not inspect, edit or redesign Figma during this development phase.
 - Main SHA: `4f2b73943adef4e8587e652aaae8fb11001839e4`.
+- PR #32 reservation capacity/overlap protection merged at `0ea9962f91891672f0606683817ff15261c5a622`; exact-head CI [52165778514](https://github.com/amirali4602/persian-web-suite/actions/runs/52165778514) passed 7/7. PR #33 persisted checkout merged at `4f2b73943adef4e8587e652aaae8fb11001839e4`; exact-head CI [52242354403](https://github.com/amirali4602/persian-web-suite/actions/runs/52242354403) passed 7/7 and post-merge main CI [52242631159](https://github.com/amirali4602/persian-web-suite/actions/runs/52242631159) passed.
+- PR #34 [Private customer order tracking](https://github.com/amirali4602/persian-web-suite/pull/34) is open on `feat/chashni-secure-order-tracking`. Code head before this docs sync: `ae898146e9ae963e2a0f26acab6e671144e85d22`; refresh the current head and exact-head CI after this docs commit.
+- PR #34 generates a cryptographically random 256-bit bearer token per order and stores only its SHA-256 hash with a unique database constraint. The raw token is returned once and displayed in the customer confirmation.
+- Customer tracking uses `GET /api/v1/orders/track` with `Authorization: Bearer <token>`; token is kept out of the URL/browser history. Response includes a limited order status/item summary and excludes customer phone/address and stored hash.
+- No unauthenticated staff status-update endpoint is exposed. Restaurant-side order management remains deferred until an authenticated staff workflow is designed.
+- Issue #2 remains open as a deferred Figma evidence/audit item. It does not block engineering; existing designs remain the approved direction.
+
+## Live engineering update — 2026-12-28 (latest)
+
+- User instruction: keep the current five designs. Do not inspect, edit or redesign Figma during this development phase.
+- Main SHA: `4f2b73943adef4e8587e652aaae8fb11001839e4`.
 - PR #32 reservation capacity/overlap protection merged at `0ea9962f91891672f0606683817ff15261c5a622`; exact-head CI [52242354403](https://github.com/amirali4602/persian-web-suite/actions/runs/52242354403) passed all seven jobs on `7d472ff6ef68efda1a95cd2f7cda3093e669f909`. Post-merge main CI run [52242631159](https://github.com/amirali4602/persian-web-suite/actions/runs/52242631159) passed on main SHA `4f2b73943adef4e8587e652aaae8fb11001839e4`.
 - PR #33 [Chashni persisted customer checkout](https://github.com/amirali4602/persian-web-suite/pull/33) merged at `4f2b73943adef4e8587e652aaae8fb11001839e4`. It adds branch-linked orders and order-item snapshots, server-authoritative pricing, single-restaurant pickup checkout and received/unpaid order confirmation. No payment gateway is implemented.
 - PR #34 [Private customer order tracking](https://github.com/amirali4602/persian-web-suite/pull/34) is open on `feat/chashni-secure-order-tracking`. Code head before this docs sync: `04be8c13b666e7061ac80f44931edd9eb226be09`; refresh the current head and exact-head CI after this docs commit.
