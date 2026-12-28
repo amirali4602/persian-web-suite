@@ -69,7 +69,7 @@ describe("کتاب‌خانه database-backed catalogue", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<App />);
     await screen.findByRole("heading", { name: "در ستایش سایه‌ها" });
-    fireEvent.click(screen.getByRole("button", { name: "افزودن +", exact: false }));
+    fireEvent.click(screen.getAllByRole("button", { name: "افزودن +" })[0]);
     fireEvent.click(screen.getByRole("button", { name: /سبد خرید/ }));
     fireEvent.change(screen.getByLabelText("نام گیرنده"), { target: { value: "مشتری آزمایشی" } });
     fireEvent.change(screen.getByLabelText("شماره تماس"), { target: { value: "09123456789" } });
@@ -97,7 +97,7 @@ describe("کتاب‌خانه database-backed catalogue", () => {
     vi.stubGlobal("fetch", failed);
     render(<App />);
     await screen.findByRole("heading", { name: "در ستایش سایه‌ها" });
-    fireEvent.click(screen.getByRole("button", { name: "افزودن +", exact: false }));
+    fireEvent.click(screen.getAllByRole("button", { name: "افزودن +" })[0]);
     fireEvent.click(screen.getByRole("button", { name: /سبد خرید/ }));
     fireEvent.change(screen.getByLabelText("نام گیرنده"), { target: { value: "مشتری آزمایشی" } });
     fireEvent.change(screen.getByLabelText("شماره تماس"), { target: { value: "09123456789" } });
