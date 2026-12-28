@@ -138,17 +138,18 @@ paths:
         "409":
           description: One or more menu items are no longer available.
 
-  /api/v1/orders/track/{trackingToken}:
+  /api/v1/orders/track:
     get:
       summary: Track an order using its private bearer token
       description: The token is returned only once at order creation. Only its SHA-256 hash is stored; the tracking response omits customer contact details.
       parameters:
-        - name: trackingToken
-          in: path
+        - name: Authorization
+          in: header
           required: true
+          description: Bearer token returned once when the order is created.
           schema:
             type: string
-            pattern: "^[A-Za-z0-9_-]{43}$"
+            pattern: "^Bearer [A-Za-z0-9_-]{43}$"
       responses:
         "200":
           description: Limited order status and item summary.
