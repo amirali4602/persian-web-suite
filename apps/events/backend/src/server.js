@@ -156,7 +156,7 @@ export function createApp({ prismaClient = prisma } = {}) {
       }, { isolationLevel: "Serializable" });
       return res.status(201).json({ booking: created });
     } catch (error) {
-      if (error.statusCode) return fail(res, error.statusCode, error.statusCode === 409 ? "CAPACITY_CONFLICT" : "INVALID_BOOKING", error.message);
+      if (error.statusCode) return fail(res, error.statusCode, error.statusCode === 409 ? "CAPACITY_CONFLICT" : error.statusCode === 404 ? "EVENT_NOT_FOUND" : "INVALID_BOOKING", error.message);
       if (error.code === "P2034") return fail(res, 409, "CAPACITY_CONFLICT", "ظرفیت هم‌زمان تغییر کرده است؛ دوباره تلاش کنید.");
       return next(error);
     }

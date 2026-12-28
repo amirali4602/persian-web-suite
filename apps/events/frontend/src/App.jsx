@@ -84,6 +84,11 @@ function App() {
       return;
     }
     const amount = Number(quantity);
+    const existing = cart.find((item) => item.signature === ticket.id);
+    if ((existing?.quantity || 0) + amount > 4 || cartCount + amount > 10) {
+      setCartError("حداکثر ۴ بلیت از هر نوع و ۱۰ بلیت در هر رزرو مجاز است.");
+      return;
+    }
     const signature = ticket.id;
     setCart((current) => {
       const existing = current.find((item) => item.signature === signature);
@@ -100,7 +105,7 @@ function App() {
   }
   function changeQuantity(signature, amount) {
     setCart((current) => current.map((item) => item.signature === signature
-      ? { ...item, quantity: Math.max(0, Math.min(item.quantity + amount, 10)) } : item)
+      ? { ...item, quantity: Math.max(0, Math.min(item.quantity + amount, 4)) } : item)
       .filter((item) => item.quantity > 0));
   }
   async function checkout(event) {
