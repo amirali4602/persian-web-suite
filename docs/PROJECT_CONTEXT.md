@@ -1,13 +1,12 @@
-## Live engineering update — 2026-12-28 (Ketabkhane database-backed catalogue and checkout)
+## Live engineering update — 2026-12-28 (Ketabkhane merged)
 
-- PR #37 is merged at main SHA `8e0962dea7cb567232151bcab8e29b30e7afdc96`; exact-head CI run [52248490020](https://github.com/amirali4602/persian-web-suite/actions/runs/52248490020) passed 7/7.
-- Post-merge main CI run [52250721441](https://github.com/amirali4602/persian-web-suite/actions/runs/52250721441) passed all seven jobs on exact SHA `8e0962dea7cb567232151bcab8e29b30e7afdc96`.
-- PR #38 is open: [Ketabkhane database-backed catalogue and checkout](https://github.com/amirali4602/persian-web-suite/pull/38). Branch `feat/ketabkhane-database-catalogue-checkout`; refresh the exact latest head before further action.
-- PR #38 adds relational PostgreSQL catalogue data, deterministic seed, search/filter/sort/detail/category APIs, server-priced transactional checkout, stock validation, immutable order-item snapshots, frontend integration, unit/integration/frontend/Playwright tests and OpenAPI updates.
-- The seed does not reset mutable stock on reruns. Checkout decrements stock atomically and creates received/unpaid orders. No payment gateway, shipping integration, customer order lookup, staff inventory route or unauthenticated staff mutation exists. Reading list remains browser-only.
-- The first exact-head CI run [52251695654](https://github.com/amirali4602/persian-web-suite/actions/runs/52251695654) passed repository validation and all six app foundation jobs, including bookstore frontend tests/build, backend tests, PostgreSQL integration, audit and Prisma validation. Playwright failed because the browser job attempted Prisma schema application before PostgreSQL was ready (P1001).
-- The root cause is fixed with an explicit PostgreSQL readiness wait before the browser-job schema push. The updated exact-head CI must pass all seven jobs before merge.
-- Existing five designs are preserved. No Figma inspection or changes. Issue #2 remains open/deferred.
+- PR #38 is merged by squash at main SHA `24b60def7ccddcb5fbab289c1ab2f94b024c0904`, from exact PR head `89efdbe160f7e08f89c46304c09713f0db59ed0f`.
+- PR #38 exact-head CI run [52252043957](https://github.com/amirali4602/persian-web-suite/actions/runs/52252043957) passed all seven jobs. This included bookstore frontend tests/build, PostgreSQL schema application and seed, backend tests and real PostgreSQL checkout integration, dependency audits, Prisma validation and five-app Playwright checkout.
+- Post-merge main CI run [52252332873](https://github.com/amirali4602/persian-web-suite/actions/runs/52252332873) was queued on exact merge SHA `24b60def7ccddcb5fbab289c1ab2f94b024c0904`; refresh before reporting main green.
+- Ketabkhane now has a relational database-backed catalogue, deterministic seed, category/search/filter/sort/detail APIs, server-priced transactional checkout, stock validation and immutable order snapshots. Orders are received/unpaid. No payment gateway, shipping integration, customer order lookup, staff inventory route or unauthenticated staff mutation exists. Reading list remains browser-only.
+- The initial Playwright run failed because PostgreSQL was not ready before Prisma schema push. The root cause was fixed with an explicit readiness wait; exact-head run 52252043957 passed 7/7 after that fix.
+- Existing five designs remain unchanged. No Figma inspection or changes. Issue #2 remains open/deferred.
+- Next app-domain target: Pooshak fashion.
 
 ## Authoritative next-session prompt
 
@@ -18,51 +17,59 @@ https://github.com/amirali4602/persian-web-suite
 USER INSTRUCTIONS
 - Preserve the existing five designs. Do not inspect, edit or redesign Figma unless explicitly asked.
 - Keep five independent Persian-first JavaScript ES module applications and RTL.
-- Continue autonomous engineering, but never merge without every documented gate.
-- No TypeScript and no shared business UI/domain abstractions across apps.
+- Continue autonomous engineering. Never merge without all documented gates.
+- JavaScript only; no TypeScript and no shared business UI/domain abstractions.
 
 MANDATORY FIRST ACTIONS
 1. Refresh live main SHA, open PRs, issues, branches, Actions and exact-head CI.
-2. Refresh PR #38's latest head SHA and verify all seven jobs against that exact SHA.
-3. Read all seven project documents: PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
-4. Confirm PR #37 is merged and issue #2 remains open/deferred.
+2. Verify post-merge main CI run 52252332873 against exact SHA 24b60def7ccddcb5fbab289c1ab2f94b024c0904; refresh status first.
+3. Read all seven project docs: PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
+4. Confirm PR #38 remains merged and issue #2 remains open/deferred.
 5. Do not use Figma tools.
 
-LATEST BASELINE (REFRESH BEFORE RELYING ON IT)
-- Main: 8e0962dea7cb567232151bcab8e29b30e7afdc96.
-- Main CI run 52250721441 passed 7/7 on that exact SHA.
-- PR #37 merged at main SHA 8e0962dea7cb567232151bcab8e29b30e7afdc96; exact-head CI run 52248490020 passed 7/7.
-- PR #38: https://github.com/amirali4602/persian-web-suite/pull/38
-- Branch: feat/ketabkhane-database-catalogue-checkout.
-- Always refresh its current head; the next commit after this docs update will be a new exact head.
-- PR reviews and review threads were empty at the latest check. Recheck.
+LATEST VERIFIED MILESTONE
+- PR #37 merged at 8e0962dea7cb567232151bcab8e29b30e7afdc96; exact-head CI run 52248490020 passed 7/7.
+- Post-merge main CI run 52250721441 passed 7/7 on 8e0962dea7cb567232151bcab8e29b30e7afdc96.
+- PR #38 merged by squash at 24b60def7ccddcb5fbab289c1ab2f94b024c0904 from exact head 89efdbe160f7e08f89c46304c09713f0db59ed0f.
+- PR #38 exact-head CI run 52252043957 passed all seven jobs. Bookstore frontend tests/build, backend unit tests, real PostgreSQL catalogue/checkout integration, dependency audits, Prisma validation and five-app Playwright checkout all passed.
+- Post-merge main CI run 52252332873 was queued on exact merge SHA 24b60def7ccddcb5fbab289c1ab2f94b024c0904; verify it first.
+- Issue #2 remains open as deferred Figma audit. Preserve all five designs and do not use Figma.
 
-KETABKHANE IMPLEMENTATION IN PR #38
-- PostgreSQL/Prisma models for books, authors, publishers, categories, orders and immutable order items.
-- Deterministic idempotent seed for eight books, eight authors, seven publishers and six categories. Seed does not reset mutable stock on reruns.
+KETABKHANE COMPLETED
+- Relational Prisma/PostgreSQL models for books, authors, publishers, categories, orders and immutable order items.
+- Deterministic idempotent seed for eight books, eight authors, seven publishers and six categories; reruns update catalogue metadata without resetting mutable stock.
 - Read-only category, catalogue search/filter/sort and book-detail APIs.
-- Checkout submits only book IDs and quantities. Server validates customer contact and quantities, reads authoritative prices, atomically decrements stock and creates order plus immutable snapshots in a serializable transaction.
+- Checkout submits only book IDs and quantities; server validates customer contact and quantities, reads authoritative prices, atomically decrements stock and creates order plus immutable snapshots in a serializable transaction.
 - Orders are received/unpaid. No payment gateway, shipping integration, customer order lookup, staff inventory endpoint or unauthenticated staff mutation.
-- Existing Persian RTL search-first storefront remains visually unchanged and reads from the API.
-- Reading list remains browser-only; basket stays client-side until checkout.
-- Backend unit tests, real PostgreSQL catalogue/checkout integration, frontend regression tests, OpenAPI and Playwright checkout coverage are included.
-- CI seeds Ketabkhane before its API integration tests and provisions the bookstore database for Playwright.
-- First exact-head CI run 52251695654 on f4bbdfe13090fe05a43a4b8b997e010919518436: repository validation and all six app foundation jobs passed; Playwright failed because the browser job attempted Prisma db push before PostgreSQL was ready (P1001 localhost:5432).
-- Root cause is fixed by adding an explicit pg_isready wait loop before applying the bookstore schema in the browser job. Verify the new exact head and rerun all seven jobs.
+- Existing Persian RTL search-first storefront retained and connected to the API. Reading list remains browser-only; basket stays client-side until checkout.
+- Added backend unit tests, PostgreSQL integration, frontend regression, OpenAPI and Playwright checkout tests.
+- CI provisions/awaits PostgreSQL and seeds the bookstore for both API integration and Playwright.
+
+NEXT TARGET: POOSHAK FASHION
+1. Verify main CI run 52252332873 first.
+2. Inspect Pooshak's existing schema, API, frontend, tests, seed strategy, OpenAPI and README.
+3. Preserve its existing visual identity and Persian RTL; do not redesign Figma.
+4. Implement a database-backed fashion catalogue with product variants (such as size/color), variant-specific stock, deterministic seed and safe customer-facing catalogue/search/filter/detail APIs.
+5. Inspect current requirements before adding basket/checkout. Server must own prices and variant availability; never trust submitted totals or stock.
+6. Do not expose unauthenticated staff inventory/order mutation endpoints.
+7. Add backend unit tests, PostgreSQL integration tests, frontend regression tests and Playwright coverage.
+8. Keep Pooshak independent from Chashni, Cafe Negar, Ketabkhane and Roydadino.
 
 GITHUB WORKFLOW
-- Do not merge while exact-head CI is pending, failed, stale or incomplete.
-- Merge only after all seven jobs pass on exact latest PR head, reviews clean, no unresolved threads/material risks, GitHub confirms mergeability/no conflicts, and PR is non-draft/non-stale.
-- Verify post-merge main CI on exact merge SHA.
+- Use focused branch and PR.
+- Verify all seven CI jobs on exact latest PR head SHA.
+- Fix failures at root cause and re-run.
+- Merge only after all seven jobs pass on exact latest head, reviews clean, no unresolved threads/material risks, GitHub confirms mergeability/no conflicts, and PR is non-draft/non-stale.
+- Verify post-merge main CI.
 
 WORKING AGREEMENT
-- JavaScript ES modules only, no TypeScript.
-- Keep each app's domain, UI, schema, API and tests independent.
+- Five independent JavaScript ES module applications; no TypeScript.
+- No shared business UI/domain abstractions.
 - Never trust frontend-submitted prices or stock claims.
 - No payment gateway unless actually implemented.
 - Never expose unauthenticated staff mutations.
 - Update all seven docs after meaningful milestones.
-- Every work session must end with a complete ready-to-copy continuation prompt.
+- Every session must end with a complete ready-to-copy continuation prompt.
 ```
 
 ## Live engineering update — 2026-12-28 (Cafe Negar QR ordering merged)
