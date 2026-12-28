@@ -39,7 +39,7 @@ async function main() {
       update: {
         title: book.title, isbn: book.isbn, authorId: book.authorId,
         publisherId: book.publisherId, categoryId: book.categoryId,
-        price: book.price, stock: book.stock, year: book.year,
+        price: book.price, year: book.year,
         cover: book.cover, rating: book.rating, blurb: book.blurb,
         tags: book.tags, featured: book.featured
       },

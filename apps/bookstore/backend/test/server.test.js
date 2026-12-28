@@ -95,6 +95,25 @@ test("checkout ignores client price and returns a server-priced unpaid order", a
   }, cataloguePrisma());
 });
 
+test("checkout returns 409 when current stock cannot satisfy the basket", async () => {
+  const db = cataloguePrisma();
+  db.$transaction = async (operation) => operation({
+    book: {
+      findMany: async () => [{ id: "shadows", title: sampleBook.title, isbn: sampleBook.isbn, price: 245000, stock: 1 }],
+      updateMany: async () => ({ count: 0 })
+    },
+    bookOrder: { create: async () => { throw new Error("must not create order"); } }
+  });
+  await withServer(async (base) => {
+    const response = await fetch(base + "/api/v1/orders", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ customerName: "آزمایش", customerPhone: "09123456789", items: [{ bookId: "shadows", quantity: 2 }] })
+    });
+    assert.equal(response.status, 409);
+    assert.equal((await response.json()).error, "STOCK_CONFLICT");
+  }, db);
+});
+
 test("checkout rejects invalid contact details and quantities", async () => {
   await withServer(async (base) => {
     const response = await fetch(base + "/api/v1/orders", {
