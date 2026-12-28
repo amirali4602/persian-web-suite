@@ -187,9 +187,9 @@ export function createApp({ prismaClient = prisma } = {}) {
     const branchId = typeof req.body?.branchId === "string" ? req.body.branchId.trim() : "";
     const items = req.body?.items;
 
-    const validPhone = /^[0-9+()\\-\\s]{7,20}$/.test(customerPhone) &&
-      customerPhone.replace(/\\D/g, "").length >= 7 &&
-      customerPhone.replace(/\\D/g, "").length <= 15;
+    const validPhone = /^[0-9+()\-\s]{7,20}$/.test(customerPhone) &&
+      customerPhone.replace(/\D/g, "").length >= 7 &&
+      customerPhone.replace(/\D/g, "").length <= 15;
     const validItems = Array.isArray(items) && items.length > 0 && items.length <= 50 &&
       items.every((item) => typeof item?.menuItemId === "string" && item.menuItemId.length > 0 &&
         Number.isInteger(item.quantity) && item.quantity >= 1 && item.quantity <= 20) &&
