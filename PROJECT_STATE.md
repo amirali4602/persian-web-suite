@@ -1,3 +1,71 @@
+## Live engineering update — 2026-12-28 (post-PR #34)
+
+- User instruction: keep the current five designs. Do not inspect, edit or redesign Figma during this development phase.
+- Main SHA: `3f6abdaf5c21751b8193f8b2c97ebdc8c70ed36f`; PR #34 is merged.
+- PR #32 reservation capacity/overlap protection merged at `0ea9962f91891672f0606683817ff15261c5a622`; exact-head CI [52165778514](https://github.com/amirali4602/persian-web-suite/actions/runs/52165778514) passed 7/7.
+- PR #33 persisted Chashni checkout merged at `4f2b73943adef4e8587e652aaae8fb11001839e4`; exact-head CI [52242354403](https://github.com/amirali4602/persian-web-suite/actions/runs/52242354403) passed 7/7 and post-merge main CI [52242631159](https://github.com/amirali4602/persian-web-suite/actions/runs/52242631159) passed.
+- PR #34 private order tracking merged at `3f6abdaf5c21751b8193f8b2c97ebdc8c70ed36f`; exact-head CI [52243183003](https://github.com/amirali4602/persian-web-suite/actions/runs/52243183003) passed 7/7 on `241379150d3af0991ba800ca5f82dfd85e93683c`.
+- Post-merge main CI run [52243434254](https://github.com/amirali4602/persian-web-suite/actions/runs/52243434254) was queued at the last poll; refresh it before reporting main green.
+- Chashni now supports catalogue/menu reads, persisted reservations with branch capacity/overlap protection, server-priced pickup checkout, stored order/item snapshots, and private order tracking. Tracking uses a random 256-bit bearer token, stores only SHA-256 hash, and sends the token in an Authorization header rather than URL. Tracking returns limited status/item data without customer contact details.
+- No payment gateway or authenticated staff order-management workflow exists. Staff status mutation is deliberately not exposed without authentication.
+- Issue #2 remains open as a deferred Figma evidence/audit item. It does not block engineering; existing designs remain the approved direction.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER'S CURRENT INSTRUCTION
+- Continue with the existing five designs. Do not call Figma, inspect files, edit layers or redesign anything unless the user explicitly asks.
+- Keep five independent Persian-first JavaScript apps and preserve RTL.
+- Sprint 3 domain workflows and persistence are active; Figma does not block engineering.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live GitHub main SHA, open PRs, issues, branches and Actions.
+2. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
+3. Check post-merge main CI run 52243434254 on main SHA 3f6abdaf5c21751b8193f8b2c97ebdc8c70ed36f; it was queued at last poll.
+4. Issue #2 remains open as a deferred Figma evidence/audit item. Keep current designs unchanged.
+
+CURRENT SPRINT STATE
+- Sprint 1 engineering foundation complete.
+- Sprint 2 customer-facing prototypes complete for all five apps.
+- Sprint 3 domain workflows/persistence in progress.
+- Chashni now has persisted menu catalogue, reservations with concurrency-safe branch capacity, pickup checkout with server-authoritative prices, immutable order-item snapshots, and private customer order tracking.
+- PR #32 merged at 0ea9962f91891672f0606683817ff15261c5a622; exact-head CI 52165778514 passed 7/7.
+- PR #33 merged at 4f2b73943adef4e8587e652aaae8fb11001839e4; exact-head CI 52242354403 passed 7/7; post-merge main CI 52242631159 passed.
+- PR #34 merged at 3f6abdaf5c21751b8193f8b2c97ebdc8c70ed36f; exact-head CI 52243183003 passed 7/7 on 241379150d3af0991ba800ca5f82dfd85e93683c.
+- Chashni orders start received/unpaid; no online payment is implemented. Staff status mutation is not exposed until authentication exists.
+- Tracking token is generated from 32 random bytes, only its SHA-256 hash is stored, and the token is returned once. GET /api/v1/orders/track requires Authorization: Bearer <token>; response excludes customer phone/address/hash.
+- Cafe Negar is the next app-domain slice. Current schema has Cafe, CafeTable(qrToken), CafeMenuItem, Modifier and CafeOrder, but its API only exposes health and metadata. Current frontend is a static in-memory menu/customizer/cart with demo-only table order confirmation. See apps/cafe/backend/prisma/schema.prisma, apps/cafe/backend/src/server.js, apps/cafe/frontend/src/App.jsx and apps/cafe/README.md.
+
+NEXT ACTIONS
+1. Refresh live GitHub state and confirm main CI 52243434254.
+2. Implement Cafe Negar's independent QR/table-order domain workflow:
+   - Inspect current schema, tests, OpenAPI, seed strategy, frontend tests and CI before coding.
+   - Add deterministic cafe/table/menu seed data with non-secret stable table identifiers and QR tokens.
+   - Add API endpoints to resolve a table token, fetch available menu/customization options, and create a persisted table order.
+   - Calculate configured item prices on the server from menu item base price, allowed size/milk/extras/modifiers; never trust client totals.
+   - Validate that requested menu items/modifiers belong to the same cafe and are available.
+   - Persist order and item/configuration snapshots, with clear order/payment states; no online payment unless explicitly integrated.
+   - Connect existing Persian RTL menu/customizer/cart to API; preserve warm, minimal, menu-focused identity.
+   - Add unit, PostgreSQL integration and frontend regression tests.
+3. Use a focused branch/PR and verify all seven CI jobs on the exact latest PR head.
+4. Merge only after exact-head CI passes, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability, and PR is non-draft/non-stale.
+5. Verify merge and post-merge main CI. Then continue with Ketabkhane, Pooshak and Roydadino independent domain workflows.
+6. Keep all seven project docs and this prompt updated after meaningful milestones.
+
+WORKING AGREEMENT
+- JavaScript ES modules only; no TypeScript.
+- No shared business UI/domain abstractions across apps.
+- Use GitHub Actions if local tooling is unavailable; never claim tests passed without exact-SHA evidence.
+- Never merge failing, stale, conflicted, draft or unverified PRs.
+- Existing Figma designs are approved for continued development; do not change them.
+- No payment gateway or card capture should be implied unless implemented and verified.
+- Tracking token is a bearer secret; keep it out of URLs, logs and public sharing.
+- Always finish with a complete continuation prompt.
+```
+
 ## Live engineering update — 2026-12-28 (latest)
 
 - User instruction: keep the current five designs. Do not inspect, edit or redesign Figma during this development phase.
