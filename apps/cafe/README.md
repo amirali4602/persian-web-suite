@@ -21,3 +21,7 @@ The existing Persian RTL menu/customizer/basket is API-backed and retains the wa
 - Prisma: `npx prisma db push` and `npx prisma validate` from backend.
 - Menu: `GET http://localhost:41002/api/v1/tables/cafenegar-table-04-qr/menu`.
 - Order: `POST http://localhost:41002/api/v1/orders`.
+
+## Public write protection
+
+Public reservation/checkout writes are limited to 20 requests per client IP per 60 seconds by default. The API returns HTTP 429 with `Retry-After` and `RateLimit-*` headers when the limit is exceeded. Configure `PUBLIC_WRITE_RATE_LIMIT_MAX` and `PUBLIC_WRITE_RATE_LIMIT_WINDOW_MS` to change the defaults. The current limiter uses a bounded in-process memory store; it resets on restart and is not shared across instances. Multi-instance deployments need a shared rate-limit store. When running behind a trusted reverse proxy, set `TRUST_PROXY_HOPS` to the exact number of controlled proxy hops; leave it at 0 for direct access.
