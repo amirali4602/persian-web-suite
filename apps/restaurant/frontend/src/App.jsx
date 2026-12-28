@@ -202,7 +202,7 @@ function App() {
     setTrackingLoading(true);
     setTrackingError("");
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/orders/track/${encodeURIComponent(orderConfirmation.trackingToken)}`);
+      const response = await fetch(`${API_BASE_URL}/api/v1/orders/track`);
       const body = await readJson(response);
       setOrderTracking(body.data);
     } catch (error) {
