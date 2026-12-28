@@ -1,3 +1,16 @@
+## Live engineering update — 2026-12-28 (Cafe Negar QR/table ordering)
+
+- Baseline main SHA: `70ca8990011ee7702dc698c77f7755f9764cb2cf`; post-merge main CI run [52243837133](https://github.com/amirali4602/persian-web-suite/actions/runs/52243837133) passed all seven jobs on that exact SHA.
+- No open PRs at baseline refresh. Issue #2 remains open as a deferred Figma audit; keep the existing designs unchanged.
+- Branch `feat/cafe-negar-qr-table-orders` adds Cafe Negar schema relations, deterministic seed data, QR-token menu lookup, server-priced transactional table orders, order-item/configuration snapshots and frontend API integration.
+- Orders start received/unpaid. Client totals are ignored. No payment gateway or unauthenticated staff mutation API.
+- Backend unit/PostgreSQL integration tests, frontend regression tests, OpenAPI and README are updated. CI seeds the cafe before running the PostgreSQL integration test.
+- PR #36 is the intended pull request. Refresh exact latest head and all seven Actions jobs before any merge decision; work is not merged yet.
+
+## Active slice — Cafe Negar QR ordering
+
+Implementation is on `feat/cafe-negar-qr-table-orders`. Validation remains pending until GitHub Actions completes all seven jobs on the exact latest PR head. No merge is authorized before clean reviews, no unresolved threads/material risks and GitHub-confirmed mergeability. The next domain after Cafe Negar is Ketabkhane.
+
 ## Live engineering update — 2026-12-28 (post-PR #34)
 
 - User instruction: keep the current five designs. Do not inspect, edit or redesign Figma during this development phase.
