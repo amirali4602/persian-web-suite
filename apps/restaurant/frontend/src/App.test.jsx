@@ -34,7 +34,7 @@ beforeEach(() => {
     if (url.endsWith("/api/v1/restaurants/narenj")) return jsonResponse({ data: { ...restaurant, menuItems } });
     if (url.includes("/reservations") && options.method === "POST") return jsonResponse({ data: reservation }, 201);
     if (url.endsWith("/api/v1/orders") && options.method === "POST") return jsonResponse({ data: { id: "order-456", customerName: "آزمایش", total: 370000, status: "received", paymentStatus: "unpaid", trackingToken: "A".repeat(43) } }, 201);
-    if (url.includes("/api/v1/orders/track/")) return jsonResponse({ data: { id: "order-456", customerName: "آزمایش", status: "preparing", paymentStatus: "unpaid", total: 370000, items: [{ itemName: "میرزاقاسمی", quantity: 1, lineTotal: 185000 }] } });
+    if (url.endsWith("/api/v1/orders/track")) return jsonResponse({ data: { id: "order-456", customerName: "آزمایش", status: "preparing", paymentStatus: "unpaid", total: 370000, items: [{ itemName: "میرزاقاسمی", quantity: 1, lineTotal: 185000 }] } });
     throw new Error(`Unexpected request: ${url}`);
   }));
 });
