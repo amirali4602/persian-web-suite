@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
+import { fileURLToPath } from "node:url";
 
 const prisma = new PrismaClient();
 
@@ -58,7 +59,7 @@ export async function seedFashion(client = prisma) {
   return { products: catalogue.length, variants: catalogue.reduce((sum, item) => sum + item.variants.length, 0), collections: collections.size };
 }
 
-if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     const result = await seedFashion();
     console.log("Pooshak seed complete:", result);
