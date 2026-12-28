@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/server.js";
 
-async function withServer(run, prismaClient) {
-  const server = createApp({ prismaClient }).listen(0);
+async function withServer(run, prismaClient, rateLimitOptions) {
+  const server = createApp({ prismaClient, rateLimitOptions }).listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
   try { await run("http://127.0.0.1:" + server.address().port); }
   finally { await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve())); }
@@ -131,4 +131,17 @@ test("bookstore API returns Persian RTL metadata and no staff mutation routes", 
     assert.equal((await meta.json()).direction, "rtl");
     assert.equal(forbidden.status, 404);
   }, cataloguePrisma());
+});
+
+test("public bookstore checkout is rate limited", async () => {
+  await withServer(async (base) => {
+    const send = () => fetch(base + "/api/v1/orders", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({})
+    });
+    assert.equal((await send()).status, 400);
+    assert.equal((await send()).status, 400);
+    const limited = await send();
+    assert.equal(limited.status, 429);
+    assert.equal((await limited.json()).error, "RATE_LIMITED");
+  }, cataloguePrisma(), { maxRequests: 2, windowMs: 60_000 });
 });

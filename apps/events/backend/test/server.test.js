@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/server.js";
 
-async function withServer(run, prismaClient = { $queryRawUnsafe: async () => [{ result: 1 }] }) {
-  const server = createApp({ prismaClient }).listen(0);
+async function withServer(run, prismaClient = { $queryRawUnsafe: async () => [{ result: 1 }] }, rateLimitOptions) {
+  const server = createApp({ prismaClient, rateLimitOptions }).listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
   try {
     await run("http://127.0.0.1:" + server.address().port);
@@ -65,4 +65,17 @@ test("booking rejects client supplied prices and totals before database access",
     assert.equal(response.status, 400);
     assert.equal((await response.json()).error, "INVALID_BOOKING");
   }, unavailable);
+});
+
+test("public ticket bookings are rate limited", async () => {
+  await withServer(async (base) => {
+    const send = () => fetch(base + "/api/v1/events/event-indie/bookings", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({})
+    });
+    assert.equal((await send()).status, 400);
+    assert.equal((await send()).status, 400);
+    const limited = await send();
+    assert.equal(limited.status, 429);
+    assert.equal((await limited.json()).error, "RATE_LIMITED");
+  }, { $queryRawUnsafe: async () => [{ result: 1 }] }, { maxRequests: 2, windowMs: 60_000 });
 });
