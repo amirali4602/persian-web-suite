@@ -289,7 +289,9 @@ export function createApp({ prismaClient = prisma } = {}) {
         });
       }
       if (result.totalOutOfRange) return res.status(400).json({ error: "ORDER_TOTAL_INVALID" });
-      return res.status(201).json({ data: { ...result.order, trackingToken } });
+      const safeOrder = { ...result.order };
+      delete safeOrder.trackingTokenHash;
+      return res.status(201).json({ data: { ...safeOrder, trackingToken } });
     } catch (error) {
       console.error("restaurant order creation failed:", error);
       return res.status(500).json({ error: "INTERNAL_ERROR" });
