@@ -1,56 +1,13 @@
-import { describe, expect, it } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {beforeEach,afterEach,describe,expect,it,vi} from "vitest";
+import {fireEvent,render,screen,within} from "@testing-library/react";
 import App from "./App.jsx";
-
-describe("کافه‌نگار QR menu", () => {
-  it("renders a Persian RTL menu and resolves the table from the QR URL", () => {
-    window.history.replaceState({}, "", "/?table=07");
-    render(<App />);
-    expect(screen.getByRole("main")).toHaveAttribute("dir", "rtl");
-    expect(screen.getByRole("heading", { name: /چند دقیقه/ })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "میز شماره ۷" })).toBeInTheDocument();
-    window.history.replaceState({}, "", "/");
-  });
-
-  it("filters menu items by category", () => {
-    render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "قهوه سرد" }));
-    expect(document.querySelectorAll(".menu-row")).toHaveLength(2);
-    expect(screen.getByRole("heading", { name: "کلدبرو" })).toBeInTheDocument();
-  });
-
-  it("searches drinks and menu descriptions", () => {
-    render(<App />);
-    fireEvent.change(screen.getByRole("textbox", { name: "جست‌وجو در منو" }), { target: { value: "فوم لطیف" } });
-    expect(document.querySelectorAll(".menu-row")).toHaveLength(1);
-    expect(screen.getByRole("heading", { name: "لاته" })).toBeInTheDocument();
-  });
-
-  it("customizes a drink and adds the configured price to the table order", () => {
-    render(<App />);
-    const latteRow = screen.getByRole("heading", { name: "لاته" }).closest(".menu-row");
-    fireEvent.click(within(latteRow).getByRole("button", { name: /سفارشی‌سازی/ }));
-    const dialog = screen.getByRole("dialog", { name: "لاته" });
-    fireEvent.click(within(dialog).getByRole("button", { name: /بزرگ/ }));
-    fireEvent.click(within(dialog).getByRole("button", { name: /شیر جو دوسر/ }));
-    fireEvent.click(within(dialog).getByRole("button", { name: /شات اضافه/ }));
-    expect(within(dialog).getByText("۲۷۰٬۰۰۰ تومان")).toBeInTheDocument();
-    fireEvent.click(within(dialog).getByRole("button", { name: "افزودن به سفارش میز" }));
-    fireEvent.click(screen.getByRole("button", { name: /سفارش میز/ }));
-    const cart = screen.getByRole("dialog", { name: "سفارش میز ۴" });
-    expect(cart).toHaveTextContent("لاته");
-    expect(cart).toHaveTextContent("شیر جو دوسر");
-    expect(cart).toHaveTextContent("۲۷۰٬۰۰۰ تومان");
-  });
-
-  it("sends a demo table order to the barista queue", () => {
-    render(<App />);
-    const latteRow = screen.getByRole("heading", { name: "لاته" }).closest(".menu-row");
-    fireEvent.click(within(latteRow).getByRole("button", { name: /سفارشی‌سازی/ }));
-    const dialog = screen.getByRole("dialog", { name: "لاته" });
-    fireEvent.click(within(dialog).getByRole("button", { name: "افزودن به سفارش میز" }));
-    fireEvent.click(screen.getByRole("button", { name: /سفارش میز/ }));
-    fireEvent.click(screen.getByRole("button", { name: "ارسال سفارش به باریستا" }));
-    expect(screen.getByRole("dialog", { name: "سفارش آماده‌ی ارسال است." })).toHaveTextContent("میز ۴");
-  });
+const modifiers=[{id:"small",group:"size",name:"کوچک",priceDelta:-20000},{id:"medium",group:"size",name:"متوسط",priceDelta:0},{id:"large",group:"size",name:"بزرگ",priceDelta:35000},{id:"milk",group:"milk",name:"شیر معمولی",priceDelta:0},{id:"oat",group:"milk",name:"شیر جو دوسر",priceDelta:35000},{id:"sugar",group:"sweetness",name:"معمولی",priceDelta:0},{id:"shot",group:"extras",name:"شات اضافه",priceDelta:45000}];
+const menu={cafe:{name:"کافه‌نگار",slug:"cafe-negar"},table:{id:"t4",label:"04"},menuItems:[{id:"latte",name:"لاته",category:"قهوه گرم",description:"اسپرسو با شیر و فوم لطیف",note:"نرم و شیری",price:155000,modifiers},{id:"coldbrew",name:"کلدبرو",category:"قهوه سرد",description:"دم‌آوری سرد",note:"خنک",price:165000,modifiers:[]}]};
+function installFetch(){globalThis.fetch=vi.fn(async(url,options={})=>{if(String(url).includes("/menu"))return {ok:true,json:async()=>menu};if(String(url).endsWith("/api/v1/orders")){const p=JSON.parse(options.body);return {ok:true,json:async()=>({order:{id:"order-123",tableLabel:"04",status:"received",paymentStatus:"unpaid",total:p.items.length*235000}})};}throw Error("Unexpected URL");});}
+describe("Cafe Negar QR menu",()=>{beforeEach(()=>{window.history.replaceState({},"","/?table=07");installFetch();});afterEach(()=>vi.restoreAllMocks());
+ it("loads the API-backed Persian RTL menu and table",async()=>{render(<App/>);expect(await screen.findByRole("heading",{name:/چند دقیقه/})).toBeInTheDocument();expect(screen.getByRole("heading",{name:"لاته"})).toBeInTheDocument();expect(fetch).toHaveBeenCalledWith(expect.stringContaining("cafenegar-table-07-qr/menu"));});
+ it("filters and searches menu items",async()=>{render(<App/>);await screen.findByRole("heading",{name:"لاته"});fireEvent.click(screen.getByRole("button",{name:"قهوه سرد"}));expect(document.querySelectorAll(".menu-row")).toHaveLength(1);fireEvent.click(screen.getByRole("button",{name:"همه"}));fireEvent.change(screen.getByRole("textbox",{name:"جست‌وجو در منو"}),{target:{value:"فوم لطیف"}});expect(screen.getByRole("heading",{name:"لاته"})).toBeInTheDocument();});
+ it("customizes with server-provided modifiers",async()=>{render(<App/>);const row=(await screen.findByRole("heading",{name:"لاته"})).closest(".menu-row");fireEvent.click(within(row).getByRole("button",{name:/سفارشی‌سازی/}));const dialog=screen.getByRole("dialog",{name:"لاته"});fireEvent.click(within(dialog).getByRole("button",{name:"بزرگ +۳۵٬۰۰۰ تومان"}));fireEvent.click(within(dialog).getByRole("button",{name:"شیر جو دوسر +۳۵٬۰۰۰ تومان"}));fireEvent.click(within(dialog).getByRole("button",{name:"شات اضافه +۴۵٬۰۰۰ تومان"}));expect(within(dialog).getByText("۲۷۰٬۰۰۰ تومان")).toBeInTheDocument();});
+ it("submits IDs and quantities only, then confirms persisted order",async()=>{render(<App/>);const row=(await screen.findByRole("heading",{name:"لاته"})).closest(".menu-row");fireEvent.click(within(row).getByRole("button",{name:/سفارشی‌سازی/}));fireEvent.click(screen.getByRole("button",{name:"افزودن به سفارش میز"}));fireEvent.click(screen.getByRole("button",{name:/سفارش میز/}));fireEvent.click(screen.getByRole("button",{name:"ارسال سفارش به باریستا"}));expect(await screen.findByRole("heading",{name:"سفارش ثبت شد."})).toBeInTheDocument();const call=fetch.mock.calls.find(([url])=>String(url).endsWith("/api/v1/orders"));expect(JSON.parse(call[1].body)).toEqual({tableToken:"cafenegar-table-07-qr",items:[{menuItemId:"latte",quantity:1,modifierIds:["medium","milk","sugar"]}]});});
+ it("shows a retryable unknown-table error",async()=>{fetch.mockImplementationOnce(async()=>({ok:false,json:async()=>({error:"TABLE_NOT_FOUND"})}));render(<App/>);expect(await screen.findByRole("alert")).toHaveTextContent("میز پیدا نشد");});
 });

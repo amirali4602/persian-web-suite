@@ -10,6 +10,17 @@ const applications = [
 
 for (const app of applications) {
   test(`${app.name} frontend and API start together with Persian RTL`, async ({ page }) => {
+    if (app.name === "cafe") {
+      await page.route("**/api/v1/tables/**/menu", (route) => route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          cafe: { name: "کافه‌نگار", slug: "cafe-negar" },
+          table: { id: "e2e-table", label: "04" },
+          menuItems: [{ id: "e2e-latte", name: "لاته", category: "قهوه گرم", description: "قهوه و شیر", note: "کلاسیک", price: 155000, modifiers: [] }]
+        })
+      }));
+    }
     await page.goto(`http://127.0.0.1:${app.port}`);
     await expect(page.locator("html")).toHaveAttribute("lang", "fa");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");

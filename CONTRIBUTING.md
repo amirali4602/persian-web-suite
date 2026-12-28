@@ -1,3 +1,33 @@
+## Live engineering update — 2026-12-28 (Cafe Negar implementation correction)
+
+- Current base main remains `70ca8990011ee7702dc698c77f7755f9764cb2cf`; main CI run [52243837133](https://github.com/amirali4602/persian-web-suite/actions/runs/52243837133) passed 7/7 on that SHA.
+- PR #36 is open on `feat/cafe-negar-qr-table-orders`. The last CI run [52246308012](https://github.com/amirali4602/persian-web-suite/actions/runs/52246308012) failed on head `a6aac2db66ab58114a0725e6f73c6a07bcf9f107`: its Cafe backend job could not find `prisma/seed.js`. The other six jobs passed, including Playwright.
+- Root cause was substantive: the initial branch had a package seed command but no actual seed file, and the Cafe schema/API still needed the real persisted domain implementation. This has now been corrected in the branch: relational modifier and order-item schema; transactional QR menu/order APIs; deterministic `prisma/seed.js`; and package script alignment.
+- Current Cafe model supports Cafe, CafeTable, CafeMenuItem, item-specific Modifier, CafeOrder and immutable CafeOrderItem configuration/price snapshots. API validates QR table, same-cafe available items and modifiers, quantity and modifier groups, calculates prices server-side, and persists received/unpaid orders.
+- Frontend tests/build passed on the prior run; Playwright passed. The new schema, API and seed changes still require a fresh exact-head CI run including PostgreSQL integration.
+- PR #36 is not merged. Do not merge until all seven jobs pass on the exact latest head, reviews/threads are clean and GitHub confirms mergeability. Existing five designs remain unchanged; no Figma work.
+
+## Cafe Negar ordering checks
+
+Run `npm run db:seed` from apps/cafe/backend against a database with the Prisma schema applied. Seed uses stable upserts. Verify menu lookup, modifier ownership, duplicate group rules, server pricing, immutable snapshots, received/unpaid state, frontend regression tests and Playwright on the exact PR head. Replace demo QR tokens before production.
+
+## Live engineering update — 2026-12-28 (Cafe Negar QR/table ordering)
+
+- Baseline main SHA: `70ca8990011ee7702dc698c77f7755f9764cb2cf`; post-merge main CI run [52243837133](https://github.com/amirali4602/persian-web-suite/actions/runs/52243837133) passed all seven jobs on that exact SHA.
+- No open PRs at baseline refresh. Issue #2 remains open as a deferred Figma audit; keep the existing designs unchanged.
+- Branch `feat/cafe-negar-qr-table-orders` adds Cafe Negar schema relations, deterministic seed data, QR-token menu lookup, server-priced transactional table orders, order-item/configuration snapshots and frontend API integration.
+- Orders start received/unpaid. Client totals are ignored. No payment gateway or unauthenticated staff mutation API.
+- Backend unit/PostgreSQL integration tests, frontend regression tests, OpenAPI and README are updated. CI seeds the cafe before running the PostgreSQL integration test.
+- PR #36 is the intended pull request. Refresh exact latest head and all seven Actions jobs before any merge decision; work is not merged yet.
+
+## Cafe Negar workflow checks
+
+- Customer order requests submit only table token, menu item identifiers, quantities and allowed modifier identifiers; server computes prices.
+- Persist immutable item/configuration snapshots so later menu edits do not rewrite historic order details.
+- Keep table QR lookup separate from staff authorization. Do not add staff status mutation without authentication.
+- Do not imply payment integration; orders begin received/unpaid.
+- Deterministic demo QR tokens must be replaced with unguessable values before production QR codes are printed.
+
 ## Live engineering update — 2026-12-28 (post-PR #34)
 
 - User instruction: keep the current five designs. Do not inspect, edit or redesign Figma during this development phase.

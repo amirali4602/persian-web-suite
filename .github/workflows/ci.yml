@@ -81,6 +81,12 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=${{ matrix.app }}
         run: npx prisma db push --skip-generate
+      - name: Seed Cafe Negar integration fixtures
+        if: matrix.app == 'cafe'
+        working-directory: apps/cafe/backend
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/persian_suite?schema=cafe
+        run: npm run db:seed
       - name: Test API, including real PostgreSQL readiness
         working-directory: apps/${{ matrix.app }}/backend
         env:
