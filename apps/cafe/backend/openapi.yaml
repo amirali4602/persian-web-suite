@@ -28,7 +28,13 @@ paths:
   /api/v1/orders:
     post:
       summary: Create persisted table order
-      description: Server calculates all prices from database menu and allowed modifiers; client totals are ignored.
+      description: Server calculates all prices from database menu and allowed modifiers; client totals are ignored. The required Idempotency-Key header is hashed before storage; same-key/same-payload retries replay the original order, while a changed payload returns 409. The key hash is retained with the order and no request payload is stored.
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          description: Client-generated random key, reused unchanged when retrying the same checkout payload.
+          schema: {type: string, minLength: 16, maxLength: 128}
       requestBody:
         required: true
         content:
@@ -51,7 +57,7 @@ paths:
                       modifierIds: {type: array, items: {type: string}}
       responses:
         "201": {description: Received/unpaid persisted order with snapshots.}
-        "400": {description: Invalid order shape or duplicate selection.}
+        "400": {description: Invalid order shape, duplicate selection or missing/invalid idempotency key.}
         "404": {description: Unknown table token.}
-        "409": {description: Unavailable item or invalid modifier.}
+        "409": {description: Unavailable item, invalid modifier or idempotency key reused with a different payload.}
         "429": {description: Public write rate limit exceeded; retry after the supplied Retry-After interval.}
