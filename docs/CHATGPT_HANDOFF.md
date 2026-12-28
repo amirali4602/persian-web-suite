@@ -1,3 +1,70 @@
+## Live engineering update — 2026-12-28 (Ketabkhane database-backed catalogue and checkout)
+
+- PR #37 is merged at main SHA `8e0962dea7cb567232151bcab8e29b30e7afdc96`; exact-head CI run [52248490020](https://github.com/amirali4602/persian-web-suite/actions/runs/52248490020) passed 7/7.
+- Post-merge main CI run [52250721441](https://github.com/amirali4602/persian-web-suite/actions/runs/52250721441) passed all seven jobs on exact SHA `8e0962dea7cb567232151bcab8e29b30e7afdc96`.
+- PR #38 is open: [Ketabkhane database-backed catalogue and checkout](https://github.com/amirali4602/persian-web-suite/pull/38). Branch `feat/ketabkhane-database-catalogue-checkout`; last known head `cc1af44fe1794fd4a6c9e595186039c208ae6558`. Refresh the exact head and CI before further action.
+- The previous bookstore was only a frontend sample catalogue; its API had no book endpoints or checkout persistence. PR #38 adds relational PostgreSQL catalogue data, deterministic seed, search/filter/sort/detail/category APIs, server-priced transactional checkout, stock validation, immutable order-item snapshots, frontend integration, unit/integration/frontend/Playwright tests and OpenAPI updates.
+- Orders are received/unpaid. Stock is decremented atomically at order creation. No payment gateway, shipping integration, customer order lookup, staff inventory route or unauthenticated staff mutation exists. Reading list remains browser-only.
+- CI now seeds Ketabkhane before real PostgreSQL integration tests and provisions the bookstore database for the browser checkout test.
+- Existing five designs are preserved. No Figma inspection or changes. Issue #2 remains open/deferred.
+- PR #38 CI was not yet visible when this documentation snapshot was written; do not claim tests pass until the exact latest head has all seven jobs green.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER INSTRUCTIONS
+- Preserve the existing five designs. Do not inspect, edit or redesign Figma unless explicitly asked.
+- Keep five independent Persian-first JavaScript ES module applications and RTL.
+- Continue autonomous engineering, but never merge without every documented gate.
+- No TypeScript and no shared business UI/domain abstractions across apps.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live main SHA, open PRs, issues, branches, Actions and exact-head CI.
+2. Verify PR #38's latest CI against its exact latest head SHA, not an earlier commit.
+3. Read PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md, docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md and CONTRIBUTING.md.
+4. Confirm PR #37 remains merged and issue #2 remains open/deferred.
+5. Do not use Figma tools.
+
+LATEST BASELINE
+- Main SHA: 8e0962dea7cb567232151bcab8e29b30e7afdc96.
+- PR #37 merged at main SHA 8e0962dea7cb567232151bcab8e29b30e7afdc96; its exact-head CI run 52248490020 passed 7/7.
+- Post-merge main CI run 52250721441 passed all 7/7 jobs on exact main SHA 8e0962dea7cb567232151bcab8e29b30e7afdc96.
+- PR #38: https://github.com/amirali4602/persian-web-suite/pull/38
+- Branch: feat/ketabkhane-database-catalogue-checkout.
+- Last documented head: cc1af44fe1794fd4a6c9e595186039c208ae6558. Refresh before relying on it.
+- No review submissions or review threads were present at PR creation. Recheck all merge gates.
+
+KETABKHANE WORK COMPLETED ON PR #38 (VALIDATION PENDING)
+- Replaced in-memory sample catalogue with Prisma/PostgreSQL models for books, authors, publishers, categories, orders and immutable order items.
+- Added deterministic idempotent seed data for eight books, eight authors, seven publishers and six categories.
+- Added public read-only APIs for categories, catalogue search/filter/sort and book detail.
+- Added customer checkout API. The client submits only book IDs and quantities; server reads prices and validates stock.
+- Checkout decrements stock and creates the order plus immutable item/price snapshots in a serializable PostgreSQL transaction.
+- Orders are received/unpaid. No payment gateway, shipping integration, staff inventory endpoint or unauthenticated staff mutation was added.
+- Connected the existing Persian RTL search-first storefront to the API while preserving its existing visual design.
+- Reading list remains browser-only; cart is client-side until checkout.
+- Added unit tests, real PostgreSQL catalogue/checkout integration coverage, frontend regression tests, OpenAPI documentation and Playwright checkout flow.
+- Updated CI to seed Ketabkhane before its API integration tests and provision seeded PostgreSQL for the browser checkout test.
+- Verify npm tests/builds, Prisma schema, seed idempotency, exact-head CI and security boundaries. Fix any failures before merge.
+
+GITHUB WORKFLOW
+- Use PR #38 only; no merge while CI is pending/failed/stale.
+- Merge only when all seven CI jobs pass on exact latest PR head, reviews are clean, no unresolved threads/material risks remain, GitHub confirms mergeability/no conflicts, and PR is non-draft/non-stale.
+- After merge, verify main CI on the exact merge SHA.
+
+WORKING AGREEMENT
+- JavaScript ES modules only, no TypeScript.
+- Keep each app's domain, UI, schema, API and tests independent.
+- Never trust frontend-submitted prices or stock claims.
+- No payment gateway unless actually implemented.
+- Never expose unauthenticated staff mutations.
+- Update all seven docs after meaningful milestones.
+- Every work session must end with a complete ready-to-copy continuation prompt.
+```
+
 ## Live engineering update — 2026-12-28 (Cafe Negar QR ordering merged)
 
 - Main now points to merge commit `923428e877aeb86e6d69fe509bf71ed35d2f82d5`. PR #36 was merged by squash from exact head `7cd507b6f25a1ea3954e0a60552fb052e2eaf474`.
