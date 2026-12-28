@@ -1,3 +1,86 @@
+## Live engineering update — 2026-12-28 (Pooshak merged)
+
+PR #40 is merged at main SHA `2ce9519c31e636ce546a245102f1559463f8ec8c`. Its exact-head CI run 52254031027 passed all seven jobs on `4d63ce95c529665db48a7da02cc13bf5a34fc30e`. Post-merge main CI run 52254423645 was queued at the last refresh and must be checked against the exact merge SHA. PR #39 is also merged and verified 7/7. Pooshak's database catalogue, variant inventory, repeatable seed, search/filter/sort/detail APIs and transactional received/unpaid checkout are implemented; the existing editorial Persian RTL design is preserved. No Figma work; issue #2 remains deferred.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER INSTRUCTIONS
+- Preserve all five existing designs.
+- Do not inspect or modify Figma unless explicitly asked.
+- Maintain five independent Persian-first JavaScript ES module applications.
+- No TypeScript; keep app domains, APIs, schemas, tests and UI implementations independent.
+- Continue autonomous implementation and verification.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live main SHA, open PRs, issues, branches and Actions.
+2. Verify post-merge main CI run 52254423645 against exact merge SHA
+   2ce9519c31e636ce546a245102f1559463f8ec8c; it was queued at last refresh.
+3. Read all seven project documents:
+   PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md,
+   docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md,
+   CONTRIBUTING.md.
+4. Confirm PR #39 and PR #40 are merged, and issue #2 remains open/deferred.
+5. Do not use Figma tools.
+
+LATEST VERIFIED STATE
+- PR #39 merged at 286231c009775f1fcd9bdc43f16a0c00b6792d6d.
+  Exact-head CI 52252451192 passed 7/7; post-merge main CI 52253147122 passed 7/7.
+- PR #40 (Pooshak Fashion) merged at
+  2ce9519c31e636ce546a245102f1559463f8ec8c.
+- PR #40 exact-head CI run 52254031027 passed all seven jobs on
+  4d63ce95c529665db48a7da02cc13bf5a34fc30e.
+- PR #40 merge commit is the current main SHA. Post-merge main CI run
+  52254423645 was queued at last refresh; verify its final result before
+  declaring the post-merge verification complete.
+- Issue #2 remains open/deferred for Figma audit.
+- Preserve all five existing designs. No Figma files were inspected or changed.
+
+COMPLETED POOSHAK SCOPE
+- Independent PostgreSQL/Prisma Collection, FashionProduct, ProductVariant,
+  Campaign, FashionOrder and FashionOrderItem models.
+- Six products, three collections and deterministic repeatable seed data.
+  Seed reruns preserve mutable variant stock.
+- Public collection, product list/search/filter/sort and product detail APIs.
+- Checkout accepts customer contact and variant IDs/quantities only; server
+  validates stock and calculates prices, conditionally decrements variant
+  stock in a serializable transaction, and persists immutable item snapshots.
+- Orders are received/unpaid. No payment gateway, shipping integration,
+  customer order lookup or unauthenticated staff mutation endpoints.
+- Existing editorial Persian RTL storefront retained and connected to APIs.
+- Backend unit tests, real PostgreSQL integration tests, frontend regression
+  tests, OpenAPI and five-app Playwright checkout coverage.
+- CI seeds Pooshak and runs its backend/database and browser workflows.
+- Windows-compatible seed entrypoint.
+
+NEXT ACTIONS
+1. Verify run 52254423645 and exact main SHA 2ce9519c31e636ce546a245102f1559463f8ec8c.
+2. Refresh the full live repository state and inspect the seven project docs.
+3. Review ROADMAP and remaining application gaps; select the next focused app
+   domain/sprint without changing any existing design or using Figma.
+4. Before coding, inspect that app's full frontend, backend, schema, tests,
+   OpenAPI, runtime config and CI coverage.
+5. Implement a focused independent vertical slice with server-authoritative
+   business rules, real PostgreSQL integration tests, frontend regression
+   tests and Playwright coverage where applicable.
+6. Update all seven documents and include a ready-to-copy continuation prompt.
+7. Open a focused PR. Verify all seven jobs on the exact latest head SHA.
+8. Merge only when all seven jobs pass, reviews/threads are clean, GitHub
+   confirms mergeability/no conflicts, and the PR is non-draft/non-stale.
+9. Verify post-merge main CI on the exact merge SHA.
+
+WORKING AGREEMENT
+- Never merge with pending, failed, stale or incomplete exact-head CI.
+- Never claim tests passed without exact SHA evidence.
+- Never expose unauthenticated staff inventory/order mutations.
+- Never claim payment/shipping integrations unless implemented.
+- Keep the five application domains independent.
+- Every work session must end with a complete continuation prompt.
+```
+
 ## Live engineering update — 2026-12-28 (Pooshak implementation in progress)
 
 PR #39 is merged at `286231c009775f1fcd9bdc43f16a0c00b6792d6d`; exact-head CI 52252451192 and post-merge main CI 52253147122 both passed 7/7. Pooshak PR #40 now contains a PostgreSQL-backed product/collection/variant catalogue, deterministic seed, server-priced transactional checkout, received/unpaid orders, immutable order-item snapshots, frontend integration and expanded CI coverage. Existing visual identity and RTL are preserved. No Figma work was performed; issue #2 remains deferred.
