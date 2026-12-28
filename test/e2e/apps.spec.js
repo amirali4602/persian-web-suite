@@ -109,6 +109,8 @@ test("Pooshak reads seeded fashion variants and creates a server-priced unpaid o
   await expect(page.getByRole("heading", { name: "پیراهن اورسایز" })).toBeVisible();
   await page.getByRole("button", { name: "مشاهده‌ی پیراهن اورسایز" }).click();
   const product = page.getByRole("dialog", { name: "پیراهن اورسایز" });
+  await product.getByRole("button", { name: "S" }).click();
+  await product.getByRole("button", { name: "شیری" }).click();
   await expect(product.getByText(/OS-S-CRM/)).toBeVisible();
   await product.getByRole("button", { name: "افزودن به سبد" }).click();
   await page.getByRole("button", { name: /سبد خرید/ }).click();

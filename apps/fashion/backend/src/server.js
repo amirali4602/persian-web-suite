@@ -21,7 +21,11 @@ function fail(res, status, code, message) {
   return res.status(status).json({ error: code, message });
 }
 function normalizeProduct(product) {
-  return { ...product, price: product.variants.length ? Math.min(...product.variants.map((item) => item.price)) : 0 };
+  const sizeRank = { XS: 0, S: 1, M: 2, L: 3, XL: 4, XXL: 5, ONE: 6 };
+  const variants = [...product.variants].sort((a, b) =>
+    (sizeRank[a.size] ?? 99) - (sizeRank[b.size] ?? 99) || a.color.localeCompare(b.color, "fa")
+  );
+  return { ...product, variants, price: variants.length ? Math.min(...variants.map((item) => item.price)) : 0 };
 }
 function validateCheckout(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return "بدنه‌ی سفارش نامعتبر است.";
