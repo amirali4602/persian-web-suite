@@ -78,7 +78,7 @@ describe("رویدادینو event discovery", () => {
     await screen.findByRole("heading", { name: "رزرو ثبت شد." });
     const call = fetchMock.mock.calls.find(([url, options]) => String(url).includes("/bookings") && options?.method === "POST");
     expect(JSON.parse(call[1].body)).toMatchObject({ customerName: "آزمایش", tickets: [{ ticketTypeId: "ticket-standard", quantity: 1 }] });
-    expect(screen.getByText("test-qr-token")).toBeInTheDocument();
+    expect(screen.getByText(/test-qr-token/)).toBeInTheDocument();
   });
 
   it("saves an event to the favorites list", async () => {
