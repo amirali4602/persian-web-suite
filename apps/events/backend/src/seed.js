@@ -3,8 +3,6 @@ import { PrismaClient } from "@prisma/client";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-const prisma = new PrismaClient();
-
 const events = [
   { id: "event-indie", slug: "indie-night", title: "شب موسیقی مستقل", category: "موسیقی", description: "یک شب برای صداهای تازه؛ اجرای زنده‌ی چهار گروه مستقل با حال‌وهوای متفاوت.", startsAt: "2027-01-03T20:30:00+03:30", artwork: "coral", featured: true, organizer: ["org-seda", "استودیو صدا", "events@seda.example"], venue: ["venue-roberoo", "عمارت روبه‌رو", "roberoo", "تهران، خیابان انقلاب", "تهران"], tickets: [["ticket-indie-standard", "عادی", 750000, 120], ["ticket-indie-vip", "ویژه", 1200000, 24]] },
   { id: "event-theatre", slug: "the-last-room", title: "اتاق آخر", category: "تئاتر", description: "نمایشی درباره‌ی خاطره، انتخاب و گفت‌وگوهایی که دیر گفته می‌شوند.", startsAt: "2027-01-04T19:00:00+03:30", artwork: "violet", featured: true, organizer: ["org-scene", "گروه صحنه", "scene@example.test"], venue: ["venue-city-theatre", "سالن تئاتر شهر", "city-theatre", "رشت، میدان فرهنگ", "رشت"], tickets: [["ticket-theatre-balcony", "بالکن", 420000, 45], ["ticket-theatre-floor", "همکف", 650000, 30]] },
@@ -14,7 +12,7 @@ const events = [
   { id: "event-family", slug: "colorful-stories", title: "قصه‌های رنگی", category: "خانواده", description: "نمایش تعاملی و موسیقی برای کودکان و خانواده‌ها.", startsAt: "2027-01-03T17:00:00+03:30", artwork: "pink", featured: false, organizer: ["org-play", "گروه بازی", "play@example.test"], venue: ["venue-baran", "تالار باران", "baran", "رشت، بلوار گیلان", "رشت"], tickets: [["ticket-family", "بلیت خانواده", 600000, 60]] }
 ];
 
-export async function seed(client = prisma) {
+export async function seed(client) {
   for (const item of events) {
     const [organizerId, organizerName, organizerEmail] = item.organizer;
     await client.organizer.upsert({
@@ -54,6 +52,7 @@ export async function seed(client = prisma) {
 
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : "";
 if (invokedPath && import.meta.url === pathToFileURL(invokedPath).href) {
-  seed().catch((error) => { console.error(error); process.exitCode = 1; })
+  const prisma = new PrismaClient();
+  seed(prisma).catch((error) => { console.error(error); process.exitCode = 1; })
     .finally(() => prisma.$disconnect());
 }
