@@ -1,3 +1,117 @@
+## Live engineering update — 2026-12-28 (Roydadino merged)
+
+- PR #42 merged by squash at main SHA `2b0e24798d22e720d8de89ebd4ba164dd763b7ca`.
+- Exact PR head `6ea4170267b07736f5b03d8f7f67bbc7a79a8234`; exact-head CI run [52257900110](https://github.com/amirali4602/persian-web-suite/actions/runs/52257900110) passed all seven jobs.
+- Post-merge main CI run [52258305582](https://github.com/amirali4602/persian-web-suite/actions/runs/52258305582) was queued on the exact merge SHA; refresh its final status before calling post-merge verification complete.
+- PR #41 docs handoff merged at `19f761d68c74d75fb5ff9c92ac1a1f32cdf03205`; exact-head CI 52254560390 and post-merge main CI 52257014261 both passed 7/7.
+- Roydadino now has a PostgreSQL-backed event catalogue, organizer/venue/ticket data, repeatable seed, search/filter/detail APIs, transactional capacity-reserving bookings, immutable ticket snapshots and one unique random bearer QR token per ticket. Reservations remain unpaid. No payment gateway, organizer dashboard, staff mutation, ticket lookup or attendee check-in route exists.
+- Existing event-led Persian RTL design preserved. Favorites and pre-checkout basket remain browser-only. One booking covers one event. No Figma files were inspected or changed; issue #2 remains open/deferred.
+- Core database-backed workflows now exist across all five app domains. Next focus is an evidence-based cross-application quality and production-readiness audit, followed by one bounded high-impact fix.
+
+## Authoritative next-session prompt
+
+```text
+Continue Persian Web Suite development:
+https://github.com/amirali4602/persian-web-suite
+
+USER RULES
+- Preserve the existing five visual designs. Do not inspect, edit or redesign Figma unless explicitly asked.
+- Keep five independent Persian-first JavaScript ES module applications and RTL.
+- No TypeScript and no shared business UI/domain abstractions.
+- Continue autonomous implementation; user authorizes automatic PR merge only after every documented gate passes.
+- Verify every CI result against the exact current commit SHA.
+- End every session with a complete ready-to-copy continuation prompt.
+
+MANDATORY FIRST ACTIONS
+1. Refresh live main SHA, open PRs, issues, branches and Actions.
+2. Verify post-merge main CI run 52258305582 on exact merge SHA
+   2b0e24798d22e720d8de89ebd4ba164dd763b7ca. It was queued at last refresh.
+3. Read all seven project documents:
+   PROJECT_STATE.md, docs/PROJECT_CONTEXT.md, docs/CHATGPT_HANDOFF.md,
+   docs/SPRINT_STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md,
+   CONTRIBUTING.md.
+4. Confirm PR #42 is merged and issue #2 remains open/deferred.
+5. Do not use Figma tools.
+
+LATEST VERIFIED MILESTONE
+- PR #42 (Roydadino persisted event ticket booking) merged by squash at
+  2b0e24798d22e720d8de89ebd4ba164dd763b7ca.
+- Exact PR head: 6ea4170267b07736f5b03d8f7f67bbc7a79a8234.
+- Exact-head CI run 52257900110 passed all 7/7 jobs.
+- It includes events frontend tests/build, backend tests with real PostgreSQL,
+  schema validation, event seed, dependency audit and five-app Playwright.
+- Playwright verified seeded event discovery, ticket selection, two-ticket
+  booking, booking reference and unpaid status.
+- Post-merge main CI run 52258305582 was queued on the exact merge SHA;
+  refresh before claiming post-merge main CI passed.
+- PR #41 documentation handoff merged at 19f761d68c74d75fb5ff9c92ac1a1f32cdf03205.
+  Its exact-head CI run 52254560390 passed 7/7; post-merge main CI 52257014261
+  passed 7/7 on that exact SHA.
+- Issue #2 remains open as deferred Figma audit. Preserve all designs.
+
+ROYDADINO IMPLEMENTATION
+- PostgreSQL/Prisma-backed Organizer, Venue, Event, TicketType, Booking and
+  BookingTicket models.
+- Six deterministic events, organizer and venue records, ticket types.
+- Repeatable seed upserts event metadata but never resets mutable availableCount.
+- Public event list/search/filter by category/date/city, plus detail endpoint.
+- Booking accepts customer name/email and ticket type IDs/quantities only.
+- Server validates event ownership, quantity limits and remaining capacity;
+  calculates authoritative totals and atomically decrements availability in
+  a serializable PostgreSQL transaction.
+- Persisted booking and immutable ticket snapshots.
+- One cryptographically random unique bearer QR token per ticket.
+- Reservations are reserved/unpaid. No payment gateway, organizer dashboard,
+  staff mutation endpoint, ticket lookup or attendee check-in/redemption route.
+- Existing vibrant Persian RTL design preserved and API-connected.
+- Favorites and pre-checkout basket remain browser-only; one booking is for
+  one event to keep each reservation atomic.
+- Backend unit and PostgreSQL integration tests, frontend regression tests,
+  OpenAPI and five-app Playwright booking scenario.
+- CI seeds events for app integration and browser workflows.
+- Root dev orchestration isolates the events PostgreSQL schema.
+
+NEXT FOCUS: CROSS-APPLICATION QUALITY AND PRODUCTION-READINESS AUDIT
+1. First verify the queued post-merge main CI run.
+2. Inspect all five app implementations, APIs, schemas, README/OpenAPI,
+   seed scripts, security controls and tests.
+3. Build an evidence-based gap matrix across:
+   - server-side validation and authoritative pricing/stock/capacity;
+   - concurrency and idempotency/retry behaviour;
+   - customer data exposure and booking/order lookup privacy;
+   - authentication boundaries for staff/organizer operations;
+   - CORS, rate limiting, error handling and security headers;
+   - accessibility, keyboard/dialog behavior, responsive RTL UX;
+   - deterministic seeds, database isolation and CI reliability;
+   - OpenAPI accuracy and operational setup docs.
+4. Do not add payment gateways or claim payment integration.
+5. Do not expose unauthenticated staff/organizer mutations.
+6. Do not start a public deployment or add production credentials.
+7. Choose one high-impact, bounded issue from the audit and implement it
+   on a focused branch with tests. Keep each app domain independent.
+8. Add regression tests and update CI if needed.
+9. Update all seven docs after the next milestone.
+10. Open a PR and verify all seven jobs on the exact latest head.
+11. Merge only when exact-head CI is 7/7, reviews and threads are clean,
+    GitHub confirms mergeability/no conflicts, and the PR is non-draft/non-stale.
+12. Verify post-merge main CI.
+
+GITHUB MERGE GATES
+- No merge with pending, failed, stale or incomplete exact-head CI.
+- Reviews must be clean; no unresolved review threads or material risks.
+- PR must be mergeable, conflict-free, non-draft and not behind main.
+- Verify the exact merge SHA's main CI after merging.
+
+WORKING AGREEMENT
+- Five independent JavaScript ES module apps, Persian-first RTL.
+- Preserve each app's distinct visual identity.
+- No Figma access/work unless explicitly requested.
+- No TypeScript.
+- No unauthenticated staff mutations.
+- No invented payment, shipping, QR scan or organizer integrations.
+- Update project docs and handoff prompt every milestone.
+```
+
 ## Pooshak architecture status — merged 2026-12-28
 
 The Pooshak architecture described below is now merged on main at `2ce9519c31e636ce546a245102f1559463f8ec8c`; exact-head CI 52254031027 passed 7/7. Post-merge main CI run 52254423645 was queued at last refresh.
