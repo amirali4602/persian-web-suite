@@ -23,6 +23,7 @@ model Branch {
   reservationCapacity Int @default(40)
   reservationDurationMinutes Int @default(90)
   reservations Reservation[]
+  orders       DiningOrder[]
 
   @@index([restaurantId])
 }
@@ -35,6 +36,7 @@ model MenuItem {
   price        Int
   available    Boolean    @default(true)
   createdAt    DateTime   @default(now())
+  orderItems   OrderItem[]
 
   @@index([restaurantId, available])
 }
@@ -51,9 +53,33 @@ model Reservation {
   @@index([branchId, startsAt])
 }
 model DiningOrder {
-  id           String   @id @default(cuid())
-  customerName String
-  status       String   @default("received")
-  total        Int
-  createdAt    DateTime @default(now())
+  id                String      @id @default(cuid())
+  branchId          String
+  branch            Branch      @relation(fields: [branchId], references: [id])
+  customerName      String
+  customerPhone     String
+  fulfillmentMethod String      @default("pickup")
+  deliveryAddress   String?
+  status            String      @default("received")
+  paymentStatus     String      @default("unpaid")
+  subtotal          Int
+  total             Int
+  createdAt         DateTime    @default(now())
+  items             OrderItem[]
+
+  @@index([branchId, createdAt])
+}
+
+model OrderItem {
+  id         String     @id @default(cuid())
+  orderId    String
+  order      DiningOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String?
+  menuItem   MenuItem?  @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+  itemName   String
+  unitPrice  Int
+  quantity   Int
+  lineTotal  Int
+
+  @@index([orderId])
 }
