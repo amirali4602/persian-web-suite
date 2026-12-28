@@ -46,6 +46,10 @@ function App() {
   const [reservationError, setReservationError] = useState("");
   const [reservationSubmitting, setReservationSubmitting] = useState(false);
   const [notice, setNotice] = useState("");
+  const [checkoutForm, setCheckoutForm] = useState({ customerName: "", customerPhone: "" });
+  const [checkoutError, setCheckoutError] = useState("");
+  const [checkoutSubmitting, setCheckoutSubmitting] = useState(false);
+  const [orderConfirmation, setOrderConfirmation] = useState(null);
 
   async function loadCatalogue(signal) {
     setCatalogueLoading(true);
@@ -92,10 +96,25 @@ function App() {
   }
 
   function addToCart(restaurant, menuItem) {
+    const branchId = restaurant.branches?.[0]?.id;
+    if (!branchId) {
+      setNotice("برای این رستوران شعبه‌ی قابل سفارش ثبت نشده است.");
+      return;
+    }
+    if (cart.length > 0 && cart[0].restaurantSlug !== restaurant.slug) {
+      setNotice("هر سفارش باید از یک رستوران باشد؛ ابتدا سبد فعلی را خالی کن.");
+      return;
+    }
     setCart((current) => {
       const existing = current.find((item) => item.id === menuItem.id);
       if (existing) return current.map((item) => item.id === menuItem.id ? { ...item, quantity: item.quantity + 1 } : item);
-      return [...current, { ...menuItem, restaurant: restaurant.name, quantity: 1 }];
+      return [...current, {
+        ...menuItem,
+        restaurant: restaurant.name,
+        restaurantSlug: restaurant.slug,
+        branchId,
+        quantity: 1
+      }];
     });
     setNotice(`${menuItem.name} به سبد اضافه شد`);
   }
@@ -134,6 +153,42 @@ function App() {
           : messageForError(error));
     } finally {
       setReservationSubmitting(false);
+    }
+  }
+
+  async function submitOrder(event) {
+    event.preventDefault();
+    setCheckoutError("");
+    if (cart.length === 0 || !cart[0].branchId) {
+      setCheckoutError("سبد سفارش یا شعبه‌ی انتخاب‌شده معتبر نیست.");
+      return;
+    }
+    setCheckoutSubmitting(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/orders`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          branchId: cart[0].branchId,
+          customerName: checkoutForm.customerName.trim(),
+          customerPhone: checkoutForm.customerPhone.trim(),
+          fulfillmentMethod: "pickup",
+          items: cart.map((item) => ({ menuItemId: item.id, quantity: item.quantity }))
+        })
+      });
+      const body = await readJson(response);
+      setOrderConfirmation(body.data);
+      setCart([]);
+      setCartOpen(false);
+      setNotice("سفارش با موفقیت در چاشنی ثبت شد.");
+    } catch (error) {
+      setCheckoutError(error.status === 409
+        ? "یکی از غذاها دیگر موجود نیست؛ منو را بررسی و دوباره تلاش کن."
+        : error.status === 400
+          ? "اطلاعات تماس یا سبد سفارش معتبر نیست."
+          : messageForError(error));
+    } finally {
+      setCheckoutSubmitting(false);
     }
   }
 
@@ -193,7 +248,8 @@ function App() {
 
     {reservation?.confirmed && <div className="modal-backdrop"><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="confirmed-title"><button className="modal-close" onClick={() => setReservation(null)} aria-label="بستن">×</button><span className="eyebrow">درخواست ثبت شد · کد {reservation.data?.id}</span><h2 id="confirmed-title">ممنون، {reservation.data?.guestName}!</h2><p>درخواست شما برای {reservation.restaurant} در تاریخ {new Date(reservation.data.startsAt).toLocaleString("fa-IR")} و برای {reservation.data.partySize.toLocaleString("fa-IR")} نفر در سامانه ثبت شد. وضعیت فعلی: در انتظار تأیید رستوران.</p><button className="primary" onClick={() => setReservation(null)}>متوجه شدم</button></section></div>}
 
-    {cartOpen && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}><section className="detail-modal cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title"><button className="modal-close" onClick={() => setCartOpen(false)} aria-label="بستن">×</button><span className="eyebrow">انتخاب‌های خوشمزه</span><h2 id="cart-title">سبد سفارش</h2>{cart.length === 0 ? <p>سبدت هنوز خالی است. از منوی رستوران‌ها چیزی انتخاب کن.</p> : <>{cart.map((item) => <article className="cart-item" key={item.id}><div><strong>{item.name}</strong><small>{item.restaurant} · {formatPrice(item.price)}</small></div><div className="quantity"><button aria-label={`کم کردن ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button><span>{item.quantity.toLocaleString("fa-IR")}</span><button aria-label={`زیاد کردن ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button></div></article>)}<div className="cart-total"><span>جمع سفارش</span><strong>{formatPrice(cartTotal)}</strong></div><p className="prototype-note">این سبد در حال حاضر نمایشی است و به درگاه پرداخت متصل نیست.</p></>}</section></div>}
+    {cartOpen && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false); }}><section className="detail-modal cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title"><button className="modal-close" onClick={() => setCartOpen(false)} aria-label="بستن">×</button><span className="eyebrow">انتخاب‌های خوشمزه</span><h2 id="cart-title">سبد سفارش</h2>{cart.length === 0 ? <p>سبدت هنوز خالی است. از منوی رستوران‌ها چیزی انتخاب کن.</p> : <>{cart.map((item) => <article className="cart-item" key={item.id}><div><strong>{item.name}</strong><small>{item.restaurant} · {formatPrice(item.price)}</small></div><div className="quantity"><button aria-label={`کم کردن ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button><span>{item.quantity.toLocaleString("fa-IR")}</span><button aria-label={`زیاد کردن ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button></div></article>)}<div className="cart-total"><span>جمع سفارش</span><strong>{formatPrice(cartTotal)}</strong></div><form className="reservation-form checkout-form" onSubmit={submitOrder}><span className="eyebrow">ثبت سفارش · تحویل حضوری</span><label>نام شما<input required minLength="2" maxLength="100" value={checkoutForm.customerName} onChange={(event) => setCheckoutForm({ ...checkoutForm, customerName: event.target.value })} placeholder="نام و نام خانوادگی" /></label><label>شماره تماس<input required type="tel" minLength="7" maxLength="20" value={checkoutForm.customerPhone} onChange={(event) => setCheckoutForm({ ...checkoutForm, customerPhone: event.target.value })} placeholder="مثلاً 09121234567" /></label>{checkoutError && <p className="api-error" role="alert">{checkoutError}</p>}<p className="prototype-note">پرداخت آنلاین فعال نیست؛ پرداخت هنگام دریافت سفارش انجام می‌شود.</p><button className="primary submit-reservation" type="submit" disabled={checkoutSubmitting}>{checkoutSubmitting ? "در حال ثبت سفارش…" : "ثبت نهایی سفارش"}</button></form></>}</section></div>}
+    {orderConfirmation && <div className="modal-backdrop"><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="order-confirmed-title"><button className="modal-close" onClick={() => setOrderConfirmation(null)} aria-label="بستن">×</button><span className="eyebrow">سفارش ثبت شد · کد {orderConfirmation.id}</span><h2 id="order-confirmed-title">ممنون، {orderConfirmation.customerName}!</h2><p>سفارش شما با مبلغ {formatPrice(orderConfirmation.total)} ثبت شد. وضعیت سفارش: دریافت‌شده؛ وضعیت پرداخت: پرداخت‌نشده. هزینه را هنگام دریافت حضوری پرداخت می‌کنی.</p><button className="primary" onClick={() => setOrderConfirmation(null)}>متوجه شدم</button></section></div>}
     {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice("")} aria-label="بستن پیام">×</button></div>}
   </main>;
 }
