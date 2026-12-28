@@ -14,7 +14,7 @@ The Persian RTL customer experience now reads its restaurant catalogue from the 
 - Search and category filters operate on the API-backed catalogue; menu items added to the basket use persisted API identifiers and prices.
 - The frontend displays loading, retryable API failure and empty-menu states.
 
-The basket remains browser-memory state and checkout/order persistence is not implemented.
+The basket is browser-memory state until checkout. Checkout is limited to one restaurant per order and creates a persisted pickup order through `POST /api/v1/orders`. The API validates the branch, customer contact details and requested menu items, recalculates prices from currently available database menu items, and stores order-item price/name snapshots in PostgreSQL. Orders start as `received` with payment status `unpaid`; no payment gateway or online card capture is integrated.
 
 ## Reservations
 
