@@ -134,7 +134,7 @@ describe("چاشنی customer discovery and API integration", () => {
     fireEvent.change(within(cartDialog).getByLabelText("نام شما"), { target: { value: "آزمایش" } });
     fireEvent.change(within(cartDialog).getByLabelText("شماره تماس"), { target: { value: "09121234567" } });
     fireEvent.click(within(cartDialog).getByRole("button", { name: "ثبت نهایی سفارش" }));
-    expect(await screen.findByRole("dialog", { name: /ممنون، آزمایش/ })).toHaveTextContent("370");
+    expect(await screen.findByRole("dialog", { name: /ممنون، آزمایش/ })).toHaveTextContent("۳۷۰");
     const request = fetch.mock.calls.find(([url, options]) => url.endsWith("/api/v1/orders") && options.method === "POST");
     expect(request).toBeTruthy();
     expect(JSON.parse(request[1].body)).toMatchObject({
