@@ -1,5 +1,11 @@
 ## Live engineering context — 2026-12-28
 
+PR #39 and PR #40 are merged. PR #40 (Pooshak) landed at main SHA `2ce9519c31e636ce546a245102f1559463f8ec8c`; exact-head CI run 52254031027 passed 7/7 on `4d63ce95c529665db48a7da02cc13bf5a34fc30e`. Post-merge main CI run 52254423645 was queued at last refresh and must be verified.
+
+Pooshak now uses its independent PostgreSQL-backed catalogue, collections, size/color variants, per-variant stock and pricing, deterministic seed, public catalogue APIs and server-authoritative transactional checkout. Orders are persisted as received/unpaid with immutable item snapshots. Existing editorial Persian RTL design is preserved. No Figma files were inspected or changed; issue #2 remains open/deferred.
+
+## Live engineering context — 2026-12-28
+
 PR #39 (documentation handoff after Ketabkhane) is merged at `286231c009775f1fcd9bdc43f16a0c00b6792d6d`. Its exact-head CI and post-merge main CI both passed 7/7. Issue #2 remains open/deferred for Figma audit; preserve all five existing designs and do not inspect or modify Figma.
 
 Pooshak (apps/fashion) is the current app-domain target. PR #40 at `8f9b3a6c331cc16449dd049640d29447ee728b49` introduces PostgreSQL-backed catalogue and variant data, deterministic seed, search/filter/sort/detail APIs, server-authoritative transactional checkout and received/unpaid orders with immutable item snapshots. The existing fashion editorial Persian RTL layout is retained. The previous CI run was on stale head and had a single Playwright assertion failure caused by variant ordering; that is corrected and requires fresh exact-head CI.

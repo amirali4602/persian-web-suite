@@ -1,3 +1,9 @@
+## Pooshak architecture status — merged 2026-12-28
+
+The Pooshak architecture described below is now merged on main at `2ce9519c31e636ce546a245102f1559463f8ec8c`; exact-head CI 52254031027 passed 7/7. Post-merge main CI run 52254423645 was queued at last refresh.
+
+Pooshak remains an independent JavaScript ES-module React/Vite frontend, Express API and Prisma/PostgreSQL schema in `apps/fashion/`. Collection, FashionProduct, ProductVariant, Campaign, FashionOrder and FashionOrderItem models support variant-specific SKU/size/color/price/stock and immutable order snapshots. Checkout rejects client prices/totals and uses a serializable transaction with conditional stock decrements. Orders are received/unpaid. No payment, shipping, staff mutation or customer order lookup API exists.
+
 ## Pooshak architecture update — 2026-12-28
 
 Pooshak remains an independent JavaScript ES-module React/Vite frontend, Express API and Prisma/PostgreSQL schema in `apps/fashion/`.

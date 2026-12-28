@@ -1,5 +1,14 @@
 ## Live sprint status — 2026-12-28
 
+- PR #39 merged at `286231c009775f1fcd9bdc43f16a0c00b6792d6d`; exact-head CI and post-merge main CI passed 7/7.
+- PR #40 (Pooshak Fashion) merged at `2ce9519c31e636ce546a245102f1559463f8ec8c`.
+- PR #40 exact-head CI run 52254031027 passed all seven jobs on `4d63ce95c529665db48a7da02cc13bf5a34fc30e`.
+- Post-merge main CI run 52254423645 was queued at last refresh; verify exact merge SHA before closing the sprint.
+- Pooshak catalogue, variant stock/pricing, repeatable seed, APIs, transactional received/unpaid checkout, immutable order snapshots, frontend integration and CI/browser coverage are implemented.
+- Existing five designs remain unchanged. No Figma inspection/modification; issue #2 stays deferred.
+
+## Live sprint status — 2026-12-28
+
 - PR #39 merged at `286231c009775f1fcd9bdc43f16a0c00b6792d6d`; exact-head run 52252451192 and post-merge main run 52253147122 both passed 7/7.
 - Current sprint target: Pooshak Fashion database-backed catalogue and checkout (PR #40).
 - PR #40 latest head: `8f9b3a6c331cc16449dd049640d29447ee728b49`. Backend schema/seed/API, frontend integration, unit/integration tests, OpenAPI and CI changes are in place.
