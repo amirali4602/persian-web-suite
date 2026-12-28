@@ -277,7 +277,8 @@ export function createApp({ prismaClient = prisma } = {}) {
       return res.status(500).json({ error: "INTERNAL_ERROR" });
     }
   });
-\n  app.use((req, res) => res.status(404).json({ error: "NOT_FOUND", path: req.path }));
+
+  app.use((req, res) => res.status(404).json({ error: "NOT_FOUND", path: req.path }));
   return app;
 }
 
