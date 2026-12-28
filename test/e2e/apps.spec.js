@@ -104,6 +104,7 @@ test("Ketabkhane reads seeded books and creates a server-priced unpaid order", a
 });
 
 test("Pooshak reads seeded fashion variants and creates a server-priced unpaid order", async ({ page }) => {
+  await expect.poll(async () => (await page.request.get("http://127.0.0.1:41004/api/health")).status()).toBe(200);
   await page.goto("http://127.0.0.1:5176");
   await expect(page.getByRole("heading", { name: "پیراهن اورسایز" })).toBeVisible();
   await page.getByRole("button", { name: "مشاهده‌ی پیراهن اورسایز" }).click();
